@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>CANNBot CLI 设计模式</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,8 +41,47 @@
 body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+
+/* 报告顶部的站点导航 */
+:root{--lab-bar-height:44px}
+.lab-bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  display:flex;align-items:center;gap:8px;min-height:var(--lab-bar-height);
+  padding:5px clamp(12px,1.6vw,26px);border-bottom:1px solid var(--line-strong);
+  background:var(--card);color:var(--ink);font:13px/1.45 var(--f-sans)
+}
+.lab-bar a,.lab-bar summary{color:inherit;text-decoration:none;border-radius:6px;padding:5px 7px}
+.lab-bar a:hover,.lab-bar summary:hover{background:var(--sunk)}
+.lab-bar :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lab-home,.lab-actions,.lab-path{display:flex;align-items:center}
+.lab-home{gap:7px;font-weight:650;white-space:nowrap}
+.lab-mark{width:18px;height:18px;border-radius:5px;background:#5b34e0;position:relative;flex:none}
+.lab-mark::before,.lab-mark::after{content:"";position:absolute;left:4px;height:3px;border-radius:2px;background:white}
+.lab-mark::before{width:10px;top:5px}.lab-mark::after{width:6px;top:10px;opacity:.75}
+.lab-path{gap:3px;color:var(--ink-2);flex-wrap:wrap}
+.lab-path [aria-current]{padding:0 5px}
+.lab-actions{margin-left:auto;gap:4px;white-space:nowrap}
+.lab-related{position:relative}
+.lab-related summary{cursor:pointer}
+.lab-related ul{
+  position:absolute;top:100%;right:0;width:min(285px,calc(100vw - 32px));margin:4px 0 0;padding:5px;
+  list-style:none;white-space:normal;background:var(--card);border:1px solid var(--line-strong);
+  border-radius:10px;box-shadow:0 4px 18px #0002
+}
+.lab-related a,.lab-related small{display:block}
+.lab-related small{margin-top:3px;color:var(--muted)}
+@media (max-width:760px){
+  .lab-bar{flex-wrap:wrap;gap:0 4px}
+  .lab-path{order:1;flex-basis:100%;font-size:12px}
+  .lab-path>span:first-child{display:none}
+  .lab-actions{position:relative}
+  .lab-related{position:static}
+  .lab-related ul{right:0}
+}
+@media print{.lab-bar{display:none}}
+
 /* sidebar */
-.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:22px 0 40px}
+.side{position:sticky;top:calc(var(--lab-bar-height) + env(safe-area-inset-top,0px));height:calc(100vh - var(--lab-bar-height) - env(safe-area-inset-top,0px));overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:22px 0 40px}
 .brand{display:flex;gap:12px;align-items:center;padding:0 22px 20px;border-bottom:1px solid var(--line)}
 .brand-mark{width:36px;height:36px;border-radius:8px;background:var(--t-bg);color:var(--t-acc);font:700 13px/36px var(--f-mono);text-align:center;flex:none}
 .brand b{display:block;font-size:14px;line-height:1.3}
@@ -258,6 +297,24 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
   <symbol id="i-fork" viewBox="0 0 16 16"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/><path d="M4.5 5.1v5.8M11.5 6.6c0 2.6-2.4 3.4-6.2 4.6"/></symbol>
   <symbol id="i-fold" viewBox="0 0 16 16"><path d="M4.5 6.2L8 9.8l3.5-3.6"/></symbol>
 </svg>
+<nav class="lab-bar" aria-label="CANNBot Design Lab 导航">
+  <a class="lab-home" href="../../" aria-label="返回 CANNBot Design Lab 首页"><span class="lab-mark" aria-hidden="true"></span>CANNBot Design Lab</a>
+  <div class="lab-path" role="group" aria-label="对象路径">
+    <span aria-hidden="true">/</span><a href="../../?tab=design&amp;sub=report">设计方案</a>
+    <span aria-hidden="true">/</span><span>设计报告</span>
+    <span aria-hidden="true">/</span><span aria-current="page">CANNBot CLI 设计模式</span>
+  </div>
+  <div class="lab-actions">
+    <details class="lab-related">
+      <summary>相关条目</summary>
+      <ul>
+        <li><a href="https://wangnaiyu.github.io/pto-design-lab/design/agent-in-the-loop/">Agent in the loop：把建议组织成可检查的实验<small>PTO Design Lab · 设计报告</small></a></li>
+        <li><a href="https://wangnaiyu.github.io/pto-design-lab/design/ide-embedded-skills/">IDE 内嵌 Skills：让选区成为可追问的上下文<small>PTO Design Lab · 设计报告</small></a></li>
+      </ul>
+    </details>
+    <a href="https://github.com/wangnaiyu/cannbot-design-lab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</nav>
 <div class="shell">
 <aside class="side">
   <div class="brand"><div class="brand-mark">⌁_</div><div><b>CANNBot CLI 设计模式</b><small>多 Agent 终端工作台 · UX Pattern</small></div></div>
@@ -1737,6 +1794,16 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 
 <script>
 (function(){
+  var related = document.querySelector(".lab-related");
+  document.addEventListener("click", function(event){
+    if (related.open && !related.contains(event.target)) related.open = false;
+  });
+  related.addEventListener("keydown", function(event){
+    if (event.key === "Escape" && related.open) {
+      related.open = false;
+      related.querySelector("summary").focus();
+    }
+  });
   var order=["overview","p01","p02","p03","p04","p05","p06","p07","p08","p09"];
   var names={overview:"领域总览与设计原则",p01:"常驻指令台",p02:"发送即下钻",p03:"会话舱 · 分组列表",p04:"字形状态语言",p05:"注意力召回队列",p06:"焦点感知与键盘导航",p07:"情境快捷键栏",p08:"字符码装饰体系",p09:"图标三级降级"};
   var ids={overview:"00",p01:"P01",p02:"P02",p03:"P03",p04:"P04",p05:"P05",p06:"P06",p07:"P07",p08:"P08",p09:"P09"};

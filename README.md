@@ -6,7 +6,7 @@
 
 ## 设计方案
 
-[![CANNBot CLI 常驻指令台与并行会话列表](design/cannbot-cli-patterns/assets/cover.png)](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/)
+<!-- README 封面仅用于 Demo；设计报告保留文字入口。 -->
 
 [CANNBot CLI 设计模式](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/) 从一个问题出发：在同一个终端里运行多个编码 Agent 时，开发者如何发起任务、发现需要处理的会话，再回到工作现场？设计稿用 9 个模式说明指令台、会话分组、注意力召回、焦点导航与终端视觉语言，并附上终端界面示例。
 
