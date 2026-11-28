@@ -1,0 +1,1795 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>CANNBot CLI 设计模式</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: 左侧目录 + 右侧单模式阅读区（hash 路由），终端示意图统一用深色字符画面 */
+:root{
+  --paper:#EEF0F1; --card:#F8F9F9; --sunk:#E4E7E8;
+  --ink:#16191B; --ink-2:#3B4145; --muted:#686F74;
+  --line:#DDE1E3; --line-strong:#C6CCCF;
+  --accent:#0E7486; --accent-l:#DDEFF2;
+  --do:#2F7D4F; --dont:#B4453A;
+  /* 终端画面：两种主题下都保持深色，像真实终端 */
+  --t-bg:#111416; --t-bg2:#171B1E; --t-fg:#D3D8DC; --t-dim:#6A737A; --t-faint:#3A4247;
+  --t-acc:#6CCBDD; --t-sel:#1F2A2F;
+  --t-run:#8CCB92; --t-wait:#E5C25C; --t-appr:#E8955A; --t-err:#E36F6F;
+  --f-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1112; --card:#15191B; --sunk:#1C2124;
+  --ink:#E6EAEC; --ink-2:#BFC6CA; --muted:#8A9399;
+  --line:#262C30; --line-strong:#353D42;
+  --accent:#62C3D5; --accent-l:#15323A;
+  --do:#6CC08C; --dont:#E4877C;
+  --t-bg:#0A0C0D; --t-bg2:#101315; --t-sel:#1A262B;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1112; --card:#15191B; --sunk:#1C2124;
+  --ink:#E6EAEC; --ink-2:#BFC6CA; --muted:#8A9399;
+  --line:#262C30; --line-strong:#353D42;
+  --accent:#62C3D5; --accent-l:#15323A;
+  --do:#6CC08C; --dont:#E4877C;
+  --t-bg:#0A0C0D; --t-bg2:#101315; --t-sel:#1A262B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:22px 0 40px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 22px 20px;border-bottom:1px solid var(--line)}
+.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--t-bg);color:var(--t-acc);font:700 13px/36px var(--f-mono);text-align:center;flex:none}
+.brand b{display:block;font-size:14px;line-height:1.3}
+.brand small{color:var(--muted);font-size:12px}
+.navgrp{padding:18px 0 4px}
+.navgrp h4{margin:0 22px 6px;font-size:12px;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between}
+.navgrp h4 span{font:400 11px var(--f-mono);color:var(--muted)}
+.navgrp a{display:flex;gap:12px;padding:6px 22px;text-decoration:none;font-size:13.5px;color:var(--ink-2);border-left:2px solid transparent;line-height:1.45}
+.navgrp a code{font:500 11.5px/1.7 var(--f-mono);color:var(--muted);flex:none;width:28px}
+.navgrp a:hover{background:var(--sunk)}
+.navgrp a.on{color:var(--accent);border-left-color:var(--accent);background:var(--accent-l)}
+.navgrp a.on code{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* main */
+main{padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+article{max-width:880px;margin:0 auto}
+.eyebrow{display:flex;justify-content:space-between;font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.02em}
+.eyebrow b{color:var(--accent);font-weight:500}
+h1{font-size:34px;line-height:1.25;margin:18px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.meta .tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.meta .tag::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.lede{font-size:16px;color:var(--ink-2);max-width:68ch;margin:18px 0 0}
+section{margin-top:56px}
+.secno{font:500 12px var(--f-mono);color:var(--muted)}
+h2{font-size:24px;margin:4px 0 16px;line-height:1.3}
+h3{font-size:17px;margin:36px 0 10px}
+h3 .k{font:500 12px var(--f-mono);color:var(--accent);margin-right:8px}
+p{margin:0 0 12px;max-width:72ch}
+.muted{color:var(--muted)}
+/* scene definition */
+.scene{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.scene>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 18px;border-top:1px solid var(--line)}
+.scene>div:first-child{border-top:0}
+.scene dt{font:500 12px/1.9 var(--f-mono);color:var(--accent)}
+.scene dd{margin:0;color:var(--ink-2)}
+.ask{margin-top:14px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-l);border-radius:0 8px 8px 0;font-size:15px}
+.ask b{margin-right:12px;font-weight:600}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:12px;font-weight:600;color:var(--muted);background:var(--sunk)}
+td:first-child{font-weight:600;white-space:nowrap;color:var(--ink)}
+td{color:var(--ink-2)}
+td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.cmp td:first-child{width:110px}
+/* terminal */
+.term{background:var(--t-bg);color:var(--t-fg);font:12.5px/1.6 var(--f-mono);border-radius:10px;padding:14px 16px;overflow-x:auto;border:1px solid var(--t-faint)}
+.term-in{min-width:640px}
+.term.sm .term-in{min-width:420px}
+.term.sm{font-size:12px;padding:12px 14px}
+.ln{display:flex;white-space:pre;min-height:1.6em;align-items:baseline}
+.fill{flex:1 1 0;overflow:hidden;min-width:1ch;color:var(--t-faint)}
+.fill::before{content:"────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"}
+.fill.sp::before{content:"                                                                                                                                                                        "}
+.fill.dt::before{content:"┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"}
+.bx{color:var(--t-faint)} .bx.on{color:var(--t-acc)}
+.dim{color:var(--t-dim)} .acc{color:var(--t-acc)} .b{font-weight:700;color:#EEF2F4}
+.g{color:var(--t-run)} .y{color:var(--t-wait)} .o{color:var(--t-appr)} .r{color:var(--t-err)}
+.key{color:var(--t-fg);font-weight:500}
+.cur{background:var(--t-acc);color:var(--t-bg)}
+.sel{background:var(--t-sel)}
+.inv{background:var(--t-fg);color:var(--t-bg);padding:0 .5ch}
+.pop{background:var(--t-bg2)}
+.mk{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--t-acc);color:var(--t-bg);font:700 10px/16px var(--f-mono);text-align:center;margin:0 3px;flex:none;transform:translateY(-1px)}
+.sr{display:grid;grid-template-columns:3ch 2ch 15ch 8ch 12ch 4ch minmax(0,1fr);column-gap:1ch;white-space:pre;line-height:1.6}
+.sr>span{overflow:hidden;text-overflow:ellipsis}
+.sr .t{text-align:right;color:var(--t-dim)}
+.sr.on{background:var(--t-sel)}
+.sr.on>span:first-child{color:var(--t-acc)}
+.native{border-left:1px solid var(--t-faint);margin-left:1ch;padding-left:1.5ch}
+/* callouts */
+.callouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:20px}
+.co{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.co .n{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--card);font:700 11px/20px var(--f-mono);text-align:center;margin-top:3px}
+.co b{display:block;font-size:14.5px}
+.co p{font-size:13.5px;color:var(--ink-2);margin:2px 0 0}
+/* flow */
+.step{margin-top:30px;padding-top:22px;border-top:1px dashed var(--line-strong)}
+.step:first-of-type{border-top:0;padding-top:0}
+.step h4{margin:0 0 12px;font-size:15.5px;display:flex;gap:10px;align-items:baseline}
+.step h4 code{font:500 12px var(--f-mono);color:var(--accent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+.cap{font-size:12.5px;color:var(--muted);margin:0 0 6px;font-family:var(--f-mono)}
+.pair>div{min-width:0}
+.step p{font-size:14px;color:var(--ink-2)}
+/* variants */
+.vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.var{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.var h5{margin:0;font-size:14.5px;display:flex;gap:8px;align-items:baseline}
+.var h5 code{font:500 11.5px var(--f-mono);color:var(--accent)}
+.var p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.var .term{font-size:11.5px;padding:10px 12px}
+.var .term-in{min-width:340px}
+/* guidance */
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dd>div{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px 18px;min-width:0}
+.dd h5{margin:0 0 8px;font-size:13px;font-family:var(--f-mono);font-weight:600}
+.dd .yes h5{color:var(--do)} .dd .no h5{color:var(--dont)}
+.dd ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.dd li{margin:5px 0}
+.spec{margin-top:14px}
+.spec td:first-child{width:150px}
+/* overview */
+.layers{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0;align-items:stretch}
+.layer{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px;min-width:0}
+.layer h5{margin:0 0 4px;font-size:15px}
+.layer .sub{font:12px var(--f-mono);color:var(--muted)}
+.layer ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.arrows{display:flex;flex-direction:column;justify-content:center;gap:14px;font:12px var(--f-mono);color:var(--accent);text-align:center}
+.arrows span{display:block}
+.arrows i{font-style:normal;display:block;color:var(--muted);font-size:11px}
+.tens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ten{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px;min-width:0}
+.ten h5{margin:0 0 6px;font-size:15px}
+.ten .vs{font:12px var(--f-mono);color:var(--accent);display:block;margin-bottom:6px}
+.ten p{font-size:13.5px;color:var(--ink-2);margin:0}
+.map{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.map a{display:grid;grid-template-columns:44px 170px minmax(0,1fr) 80px;gap:14px;padding:13px 18px;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}
+.map a:first-child{border-top:0}
+.map a:hover{background:var(--sunk)}
+.map code{font:500 12px var(--f-mono);color:var(--accent)}
+.map b{font-size:14.5px}
+.map span{font-size:13.5px;color:var(--ink-2)}
+.map em{font-style:normal;font:11.5px var(--f-mono);color:var(--muted);text-align:right}
+.journey{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px;font:12.5px var(--f-mono)}
+.journey span{padding:5px 10px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card)}
+.journey i{font-style:normal;color:var(--muted)}
+.glyphs td:nth-child(1){font:500 18px var(--f-mono);width:56px;text-align:center;background:var(--t-bg);border-top-color:var(--t-faint)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;display:flex;flex-direction:column;font-size:14px;max-width:48%}
+.pager a small{font:12px var(--f-mono);color:var(--muted)}
+.pager a:last-child{text-align:right;margin-left:auto}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* focus & icons */
+.fchip{background:var(--t-sel);color:#F2F5F7;font-weight:700;box-shadow:inset 0 -1px 0 var(--t-acc)}
+.dz{opacity:.34}
+.split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:2ch}
+.split>div{min-width:0}
+.pane{border-left:1px solid var(--t-faint);padding-left:1.5ch}
+.sr.c{grid-template-columns:2ch 2ch 13ch 7ch 4ch minmax(0,1fr)}
+.sr.fx>span:nth-child(n+3){color:#F2F5F7}
+.sr.fx>span:nth-child(3){font-weight:700}
+.sr.fx>span:first-child{color:var(--t-acc)}
+.sub{font-size:14.5px;margin:30px 0 10px;color:var(--ink)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.lvl td{vertical-align:middle}
+.lvl td.tc{font:500 15px/1.4 var(--f-mono);background:var(--t-bg);color:var(--t-fg);text-align:center;border-top-color:var(--t-faint);width:84px}
+.lvl td.tl{font:12.5px/1.6 var(--f-mono);background:var(--t-bg);color:var(--t-fg);border-top-color:var(--t-faint);white-space:pre;width:190px}
+.lvl td.cp{font:12px var(--f-mono);color:var(--muted);white-space:nowrap}
+.tens.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs3 td:nth-child(n+2){width:42%}
+.gtools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.gtools input{flex:1 1 220px;min-width:0;font:13px var(--f-mono);padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);color:var(--ink)}
+.gtools input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.gtools button{font:12.5px var(--f-mono);padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.gtools button:hover{border-color:var(--accent);color:var(--accent)}
+.gtools .st{font:12px var(--f-mono);color:var(--muted);min-height:1em}
+.gmap{font-size:13px;min-width:960px}
+.gmap th{white-space:nowrap}
+.gmap td:last-child{min-width:180px}
+.gmap th,.gmap td{padding:8px 12px}
+.gmap tbody tr:not(.grp){cursor:copy}
+.gmap tbody tr:not(.grp):hover td:not(.tc){background:var(--sunk)}
+.gmap tr.grp td{font:600 12px var(--f-mono);color:var(--accent);background:var(--sunk);padding:7px 12px}
+.gmap td.cn{font:12px var(--f-mono);white-space:nowrap}
+.gmap td.un{font:11px var(--f-mono);color:var(--muted);letter-spacing:.01em;min-width:200px}
+.gmap td.w{font:12px var(--f-mono);text-align:center}
+.gmap td.tc{width:52px}
+.gmap td.as{font-size:12.5px;white-space:nowrap;width:96px;padding:8px 14px}
+.amb{display:inline-block;padding:0 6px;border-radius:4px;background:var(--accent);color:var(--card);font-weight:600}
+.ir{display:grid;grid-template-columns:4ch 2ch 13ch 2ch 8ch 2ch 12ch 4ch minmax(0,1fr);column-gap:.5ch;white-space:pre;line-height:1.9;align-items:center}
+.ir>span{overflow:hidden;text-overflow:ellipsis}
+.ir .gd{box-shadow:inset 1px 0 0 var(--t-faint);padding-left:.6ch}
+.ir .t{text-align:right;color:var(--t-dim)}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 0 6px}
+  .brand{padding:0 16px 12px}
+  .navwrap{display:flex;overflow-x:auto;gap:0;padding:0 8px}
+  .navgrp{padding:10px 0 6px;flex:none}
+  .navgrp h4{margin:0 8px 4px}
+  .navgrp a{padding:5px 8px;border-left:0;border-bottom:2px solid transparent;white-space:nowrap}
+  .navgrp a.on{border-bottom-color:var(--accent)}
+}
+@media (max-width:640px){
+  h1{font-size:27px}
+  .callouts,.pair,.vars,.dd,.tens,.tens.four{grid-template-columns:minmax(0,1fr)}
+  .layers{grid-template-columns:minmax(0,1fr)}
+  .arrows{flex-direction:row;justify-content:center;padding:10px 0}
+  .scene>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .map a{grid-template-columns:40px minmax(0,1fr)}
+  .map a span,.map a em{grid-column:2}
+  .map a em{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-run" viewBox="0 0 16 16"><path d="M8 2.2a5.8 5.8 0 1 1-5.8 5.8"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-appr" viewBox="0 0 16 16"><path d="M8 1.6l5.4 2v4.1c0 3.1-2.2 5.5-5.4 6.7-3.2-1.2-5.4-3.6-5.4-6.7V3.6z" fill="currentColor" stroke="none"/><path d="M8 4.9v3.4M8 10.6v.3" style="stroke:var(--t-bg)" stroke-width="1.7"/></symbol>
+  <symbol id="i-wait" viewBox="0 0 16 16"><path d="M2.5 3.2h11v7.3H7.6l-3.1 2.6v-2.6h-2z"/><path d="M5.6 6.9h.01M8 6.9h.01M10.4 6.9h.01" stroke-width="2"/></symbol>
+  <symbol id="i-err" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="currentColor" stroke="none"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" style="stroke:var(--t-bg)" stroke-width="1.7"/></symbol>
+  <symbol id="i-done" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M5.2 8.3l2 2 3.7-4.1"/></symbol>
+  <symbol id="i-idle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/></symbol>
+  <symbol id="i-start" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" stroke-dasharray="2.2 2.2"/></symbol>
+  <symbol id="i-na" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M4 12l8-8"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 16 16"><rect x="2.8" y="5" width="10.4" height="8" rx="2.2"/><path d="M8 2.6V5"/><circle cx="8" cy="2.2" r=".7" fill="currentColor" stroke="none"/><path d="M6 8.4v1.2M10 8.4v1.2"/></symbol>
+  <symbol id="i-model" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.6"/><rect x="6.4" y="6.4" width="3.2" height="3.2" fill="currentColor" stroke="none"/><path d="M6.2 1.8V4M9.8 1.8V4M6.2 12v2.2M9.8 12v2.2M1.8 6.2H4M1.8 9.8H4M12 6.2h2.2M12 9.8h2.2"/></symbol>
+  <symbol id="i-brand" viewBox="0 0 16 16"><path d="M9.6 1.5L4.2 9h3.9l-1.6 5.5L11.8 7H7.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 16 16"><circle cx="4.5" cy="3.5" r="1.6"/><circle cx="4.5" cy="12.5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/><path d="M4.5 5.1v5.8M11.5 6.6c0 2.6-2.4 3.4-6.2 4.6"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 16 16"><path d="M4.5 6.2L8 9.8l3.5-3.6"/></symbol>
+</svg>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><div class="brand-mark">⌁_</div><div><b>CANNBot CLI 设计模式</b><small>多 Agent 终端工作台 · UX Pattern</small></div></div>
+  <nav class="navwrap" aria-label="模式目录">
+    <div class="navgrp"><h4>整体说明 <span>1</span></h4>
+      <a href="#overview"><code>00</code>领域总览与设计原则</a>
+    </div>
+    <div class="navgrp"><h4>任务发起与穿透 <span>2</span></h4>
+      <a href="#p01"><code>P01</code>常驻指令台</a>
+      <a href="#p02"><code>P02</code>发送即下钻</a>
+    </div>
+    <div class="navgrp"><h4>并行感知与管理 <span>3</span></h4>
+      <a href="#p03"><code>P03</code>会话舱 · 分组列表</a>
+      <a href="#p04"><code>P04</code>字形状态语言</a>
+      <a href="#p05"><code>P05</code>注意力召回队列</a>
+    </div>
+    <div class="navgrp"><h4>交互基座 <span>2</span></h4>
+      <a href="#p06"><code>P06</code>焦点感知与键盘导航</a>
+      <a href="#p07"><code>P07</code>情境快捷键栏</a>
+    </div>
+    <div class="navgrp"><h4>视觉语言 <span>2</span></h4>
+      <a href="#p08"><code>P08</code>字符码装饰体系</a>
+      <a href="#p09"><code>P09</code>图标三级降级</a>
+    </div>
+  </nav>
+</aside>
+
+<main>
+
+<!-- ============ 00 OVERVIEW ============ -->
+<article data-view="overview">
+  <div class="eyebrow"><span><b>00</b> · 整体说明</span><span>01 / 10</span></div>
+  <h1>多 Agent 终端工作台 · 领域总览</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 概念提炼</span><span>对标 agent-deck</span><span>更新 2026/11/27</span></div>
+  <p class="lede">这类产品把 Claude Code、Codex、Gemini CLI 等多个编码 agent 收进同一个终端，让开发者并行运行、集中感知、随时进出。CANNBot CLI 的差异在于把"输入任务"放在首屏焦点：底部快捷键栏上方常驻一个输入框，边框上直接选 agent 和模型，发送后下钻进入对应 agent 的原生界面；视觉上以字符码作为装饰与结构材料；交互上可以完全用键盘控制焦点，并有明确的焦点反馈；图标按终端能力从切图逐级降到基础字符。本页先说明这类"外壳"产品为什么会出现、和单 Agent CLI 有什么不同，再拆解产品形态与体验张力，最后给出 9 个可复用的设计模式。</p>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>为什么需要"外壳"：与单 Agent CLI 的区别</h2>
+    <p>Claude Code、Codex、Gemini CLI 这类单 Agent CLI 是"一个 agent 的完整工作环境"；CANNBot CLI、agent-deck 这类产品不生产智能，而是架在多个 agent 之上，负责发起、并行、切换与召回。两者不是替代关系：单 Agent CLI 比的是<b>这个 agent 有多能干</b>，外壳比的是<b>同时用好几个 agent 有多轻松</b>。</p>
+    <div class="tbl"><table class="cmp vs3">
+      <thead><tr><th>维度</th><th>单 Agent CLI<br><span class="muted">Claude Code · Codex · Gemini CLI</span></th><th>多 Agent 外壳<br><span class="muted">agent-deck · CANNBot CLI</span></th></tr></thead>
+      <tbody>
+        <tr><td>产品定位</td><td>单个 agent 的工作环境。厂商把自家模型能力做深：工具调用、上下文管理、权限、记忆。</td><td>多个 agent 之上的调度与感知层。不替代任何 agent，只管理它们：从哪发起、谁在跑、谁在等、怎么进出。</td></tr>
+        <tr><td>核心价值</td><td>单个任务的完成质量</td><td>跨 agent 的吞吐量、注意力效率与成本效率</td></tr>
+        <tr><td>目标用户</td><td>刚开始用 AI 编码的开发者；与某一家模型深度绑定的个人或团队</td><td>已重度使用 AI 编码、同时在用 2 个以上 agent 的开发者；需要给成员统一入口、统一模型与目录配置的团队或平台</td></tr>
+        <tr><td>使用场景</td><td><b>结对式</b>：一个任务从提问到合入，人全程盯着对话与 diff</td><td><b>指挥式</b>：同时派出修 bug、补测试、查文档等多个任务，在它们之间轮流审批、补充输入、验收</td></tr>
+        <tr><td>人与 agent</td><td>围绕一个 agent 协作，人是操作者</td><td>同时调度多个不同厂商的 agent，人是调度者与审核者</td></tr>
+        <tr><td>并行方式</td><td>同一 agent 内部并行：后台任务、子 agent、云端任务</td><td>跨 agent、跨模型并行，状态与召回统一在一处</td></tr>
+        <tr><td>成本结构</td><td>单一厂商的价目表与用量额度</td><td>按任务难度跨厂商选模型，多份额度互补，花费集中可见</td></tr>
+        <tr><td>界面重心</td><td>对话流、代码 diff、工具调用过程</td><td>入口、状态、等待队列；进入后让位给原生界面</td></tr>
+        <tr><td>与模型厂商</td><td>绑定自家或少数模型</td><td>中立，按任务选 agent 与模型</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4 class="sub">市场为什么会出现这类产品</h4>
+    <div class="tens four">
+      <div class="ten"><span class="vs">一家价目 → 按任务选价</span><h5>模型价格分层，任务难度也分层</h5><p>改文案、补注释不需要旗舰模型，架构设计和疑难排障才值得多花钱。单 Agent CLI 只能在自家价目表里挑，外壳可以跨厂商按任务难度分配模型，并把额度和花费放在一处看（见下方价格分析）。</p></div>
+      <div class="ten"><span class="vs">单一 → 组合</span><h5>agent 分化，没有全能选手</h5><p>不同 agent 与模型在推理深度、速度、成本、上下文长度、工具生态上各有长短，用户会按任务挑选，手上同时装着好几个 CLI。厂商没有动力集成竞品，于是出现了中立的整合层。</p></div>
+      <div class="ten"><span class="vs">同一家并行 → 跨 agent 并行</span><h5>跨 agent 之后，状态散落各处</h5><p>单 Agent CLI 也能在自家产品里并行多个任务（后台任务、子 agent、云端任务），"能并行"本身不是外壳的优势。差别出现在同时用到两家以上的 agent 时：状态分散在不同窗口和产品里，谁在等审批、谁出错了只能挨个切过去看。外壳把不同 agent 的状态集中到一处，并按需召回注意力（P04、P05）。</p></div>
+      <div class="ten"><span class="vs">操作者 → 调度者</span><h5>开发者的角色在变</h5><p>agent 承担的执行越多，开发者的工作越偏向拆任务、派任务、审批和验收。单 Agent CLI 的界面以对话流为中心，管理多家执行者需要另一种以入口、状态和成本为中心的界面。</p></div>
+    </div>
+    <h4 class="sub">从模型价格看：成本是外壳的另一条价值线</h4>
+    <p>多 agent 并用的动机除了能力互补，还有成本。模型价格按档位分得很开，而开发任务的难度同样分档；把两者对上，是单一厂商产品给不了的选择空间。</p>
+    <div class="tbl"><table class="cmp">
+      <thead><tr><th>档位</th><th>典型任务</th><th>选择逻辑</th></tr></thead>
+      <tbody>
+        <tr><td>轻量档</td><td>改文案、重命名、补注释、格式化、跑已有测试</td><td>结果容易验证、做错代价低，选单价最低、响应最快的轻量或开源模型</td></tr>
+        <tr><td>标准档</td><td>实现函数、补单测、修复路径明确的 bug、写文档</td><td>各家默认模型，质量与价格平衡</td></tr>
+        <tr><td>旗舰档</td><td>架构设计、跨模块重构、疑难排障、性能调优</td><td>单价高，但一次做对能省下多轮返工和人工审查时间，总成本未必更高</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tens" style="margin-top:14px">
+      <div class="ten"><span class="vs">价差</span><h5>价差大到值得分配</h5><p>同一厂商旗舰与轻量模型的 token 单价常相差数倍到一个数量级，开源与自部署模型更低。任务量上去之后，"所有任务都用最好的模型"会变成明显的成本项。</p></div>
+      <div class="ten"><span class="vs">计费</span><h5>计费方式不同，额度可以互补</h5><p>有的按月订阅，有的按 token 计费，各自还有速率与用量上限。重度用户常同时持有多份订阅；一家限流或额度用尽时切到另一家继续，比停下来等更划算。</p></div>
+      <div class="ten"><span class="vs">可见</span><h5>成本需要被看见</h5><p>每个单 Agent CLI 只报告自家用量，多家并用时花费散落在不同账单里。外壳是唯一能看到全部会话的位置，适合按会话、按模型汇总花费。</p></div>
+    </div>
+    <p class="note">对 CANNBot 的设计启示：P01 的模型选择器可以标注相对价格档位（<code>$</code> / <code>$$</code> / <code>$$$</code>）与剩余额度；某家额度不足时在标签上提示，并建议可替代的 agent；P03 会话舱在宽屏下可增加花费列。外壳只做提示和建议，不替用户自动换模型。</p>
+
+    <p class="note">这也划出了外壳的设计边界：<b>管调度，不管智能</b>。外壳越想复刻 agent 内部的交互，就越追不上各家版本，也越会挡住原生能力。下面的两层结构和 P02 都基于这个判断。</p>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>产品形态：两层结构</h2>
+    <p>多 Agent 工作台本质上是一个"调度外壳"套在若干"原生 agent"之外。外壳负责发起、感知、切换；原生层保留每个 agent 自己的完整交互。体验设计的核心是处理好两层之间的进出关系。</p>
+    <div class="layers">
+      <div class="layer"><h5>调度层 · Deck</h5><div class="sub">CANNBot 自己的界面</div>
+        <ul><li>常驻指令台：选 agent、选模型、输入任务</li><li>会话舱：分组列表、状态、摘要</li><li>注意力队列：谁在等我</li><li>全键盘焦点导航与情境快捷键栏</li></ul></div>
+      <div class="arrows"><span>⏎ 发送 ──▶<i>下钻</i></span><span>◀── ⌃Q<i>返回</i></span></div>
+      <div class="layer"><h5>原生层 · Native</h5><div class="sub">各 agent 原本的 TUI</div>
+        <ul><li>Claude Code / Codex / Gemini CLI …</li><li>不重绘、不拦截按键（保留键除外）</li><li>顶部 1 行面包屑：来源、状态、返回键</li><li>后台持续运行，可随时回来</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>与 agent-deck 的体验差异</h2>
+    <p>agent-deck 是以会话管理为中心的终端会话管理器（基于 tmux），CANNBot CLI 在同一产品类型上把重心前移到"任务发起"。</p>
+    <div class="tbl"><table class="cmp">
+      <thead><tr><th>维度</th><th>agent-deck</th><th>CANNBot CLI</th></tr></thead>
+      <tbody>
+        <tr><td>首屏焦点</td><td>会话列表，<code>n</code> 打开新建对话框</td><td>底部常驻指令台，光标默认在输入框</td></tr>
+        <tr><td>发起任务</td><td>对话框中填写目录、工具、分组、名称后创建</td><td>直接输入任务；agent、模型、目录作为边框上的预填参数</td></tr>
+        <tr><td>进入 agent</td><td>选中会话 → <code>⏎</code> attach 到原生界面</td><td>发送即下钻，首条消息已注入，落地时 agent 已在工作</td></tr>
+        <tr><td>返回</td><td><code>⌃Q</code> detach 回到列表</td><td><code>⌃Q</code> 返回，列表定位到刚离开的会话，指令台切到续写</td></tr>
+        <tr><td>状态感知</td><td>● ◐ ○ ✕ 四态；tmux 状态栏列出等待中的会话</td><td>扩展字形体系；原生界面面包屑内显示待处理计数，<code>⌃]</code> 直跳</td></tr>
+        <tr><td>焦点控制</td><td>以列表为主，<code>j/k</code>、方向键移动选中行</td><td>多区域全键盘焦点：方向键区内移动、<code>⇥</code> 顺序遍历、<code>⌃</code>+方向键跨区；背景、文字、行首标识、周边变暗多重反馈</td></tr>
+        <tr><td>视觉语言</td><td>彩色边框与色块区分区域</td><td>字符码作为装饰与结构，留白分区，单一强调色</td></tr>
+        <tr><td>图标兼容</td><td>Unicode 字符（● ◐ ○ ✕）</td><td>三级降级：PUA 切图 → 高级字符码 → 基础 ASCII，按终端能力自动选择</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">04</div>
+    <h2>三组核心体验张力</h2>
+    <div class="tens">
+      <div class="ten"><span class="vs">统一 ⇄ 原生</span><h5>外壳要管，又不能挡</h5><p>统一入口带来一致的发起和切换，但重绘 agent 界面会丢功能、追不上版本。解法是外壳只做调度，进入后让出视口（P02）。</p></div>
+      <div class="ten"><span class="vs">并行 ⇄ 专注</span><h5>同时跑多个，只能看一个</h5><p>并行提效的前提是不错过"谁在等我"，但频繁提醒会打断当前协作。解法是分级、排队、可直达的召回（P04、P05）。</p></div>
+      <div class="ten"><span class="vs">密度 ⇄ 简洁</span><h5>信息很多，终端很小</h5><p>会话、状态、模型、摘要都想看，终端只有 80×24 起步。解法是字符级排版、按宽度分档、颜色克制，图标按能力降级（P03、P08、P09）。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="secno">05</div>
+    <h2>领域设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>意图先于导航</td><td>首屏焦点是指令台而不是列表。用户的第一个动作是表达要做的事，会话管理退到第二层。</td></tr>
+        <tr><td>外壳退后，原生在前</td><td>CANNBot 负责调度与状态，不复刻 agent 界面。进入原生层后只保留 1 行面包屑和一个全局返回键。</td></tr>
+        <tr><td>状态先于内容</td><td>任何位置都先回答"谁在跑、谁在等、谁出错"，再展示细节。状态用形状编码，颜色只做强化。</td></tr>
+        <tr><td>焦点始终可感知</td><td>所有可操作对象都能用键盘到达；任何时刻只有一个焦点，并用背景、文字、行首标识与周边变暗多重反馈。</td></tr>
+        <tr><td>字符即界面，能力分级</td><td>结构、状态和品牌都由字符构成，用对齐和留白建立秩序。图标随终端能力从切图降到基础字符，表现降级，含义不降级。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">06</div>
+    <h2>模式地图</h2>
+    <div class="journey"><span>发起 P01</span><i>→</i><span>下钻 P02</span><i>→</i><span>并行感知 P04 · P05</span><i>→</i><span>返回管理 P03</span><i>｜贯穿</i><span>P06 · P07 · P08 · P09</span></div>
+    <div class="map">
+      <a href="#p01"><code>P01</code><b>常驻指令台</b><span>快捷键栏上方的输入框，边框上选 agent / 模型 / 目录</span><em>发起</em></a>
+      <a href="#p02"><code>P02</code><b>发送即下钻</b><span>发送后转场进入 agent 原生界面，⌃Q 原路返回</span><em>穿透</em></a>
+      <a href="#p03"><code>P03</code><b>会话舱 · 分组列表</b><span>一行一会话的字符表格，树线表达分组与派生</span><em>管理</em></a>
+      <a href="#p04"><code>P04</code><b>字形状态语言</b><span>形状编码状态、颜色编码紧急度、动效编码活跃</span><em>感知</em></a>
+      <a href="#p05"><code>P05</code><b>注意力召回队列</b><span>等待中的会话按序排队，不打断当前输入，一键直达</span><em>感知</em></a>
+      <a href="#p06"><code>P06</code><b>焦点感知与键盘导航</b><span>区域与项目两级焦点，全键盘移动，多重视觉反馈</span><em>基座</em></a>
+      <a href="#p07"><code>P07</code><b>情境快捷键栏</b><span>随焦点切换的底部键位提示，高频在前</span><em>基座</em></a>
+      <a href="#p08"><code>P08</code><b>字符码装饰体系</b><span>以 Unicode 字符为唯一装饰材料的视觉语言</span><em>视觉</em></a>
+      <a href="#p09"><code>P09</code><b>图标三级降级</b><span>PUA 切图 → 高级字符码 → 基础字符码，按能力自动选择</span><em>视觉</em></a>
+    </div>
+  </section>
+</article>
+
+<!-- ============ P01 ============ -->
+<article data-view="p01" hidden>
+  <div class="eyebrow"><span><b>P01</b> · 任务发起与穿透</span><span>02 / 10</span></div>
+  <h1>常驻指令台</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>Docked Composer</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>多 Agent 工作台的总览界面中发起新任务、或向已有会话追加指令的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为"想到就说、说完就跑"的高频任务发起而设计，让输入成为首屏第一动作。</dd></div>
+      <div><dt>解决问题</dt><dd>列表型管理器中"新建 → 弹出表单 → 选目录 → 选工具 → 创建 → 再进入"的多步路径，以及填完表单才能开始描述任务的割裂感。</dd></div>
+      <div><dt>区别</dt><dd>和 agent-deck 的 <code>n</code> 新建对话框（模态表单）相比，指令台常驻在快捷键栏正上方，无需切换模式；agent 与模型是输入框的修饰参数而非前置必填字段，输入内容本身就是会话的第一条消息。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>如何不离开会话总览，用一句话把任务交给合适的 agent 和模型？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>意图先行，参数后置</td><td>输入区是第一焦点，agent、模型、目录以默认值预填。参数可改但不阻断输入，用户先说要做什么，再决定交给谁。</td></tr>
+        <tr><td>上下文常显，所见即可改</td><td>当前 agent、模型、工作目录始终标注在输入框边框上，按 <code>⇥</code> 把焦点移到标签上即可切换，避免发出去才发现选错。</td></tr>
+        <tr><td>锚点恒定，建立肌肉记忆</td><td>指令台固定在快捷键栏正上方，不随列表滚动或视图切换移动。任何时刻按 <code>i</code> 或直接打字都能回到输入。</td></tr>
+        <tr><td>渐进披露</td><td>默认单行，多行内容自动增高。worktree、沙箱、分组等低频参数通过 <code>/</code> 指令唤起，不占常驻空间。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <p class="muted">指令台由带标签的圆角边框、输入区和辅助行组成，紧贴底部快捷键栏。下图为总览界面，焦点在指令台。</p>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="acc b"> ⌁ CANNBot</span><span class="dim">  ~/cann</span><span class="fill sp"></span><span class="g">⠋ 2</span><span>  </span><span class="y">◐ 1</span><span>  </span><span class="o">◆ 1</span><span>  </span><span class="dim">○ 2 </span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="dim"> ▾ </span><span>cann-ops</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="g spin">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest -k fp16 …</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5-codex</span><span class="t">3m</span><span class="dim">请求执行 rm -rf build/</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="y">◐</span><span>api-docs</span><span class="dim">gemini</span><span class="dim">gemini-3-pro</span><span class="t">8m</span><span class="dim">需要确认：文档用中文还是英文？</span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="bx on">╭─ </span><span class="mk">1</span><span class="acc">claude ▾</span><span class="bx on"> ─ </span><span class="mk">2</span><span>sonnet-5.5 ▾</span><span class="bx on"> </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> </span><span class="mk">3</span><span class="dim">~/cann/ops-add</span><span class="bx on"> ─╮</span></div>
+      <div class="ln"><span class="bx on">│ </span><span class="mk">4</span><span class="acc">› </span><span>给 add 算子补充 fp16 单测，并跑一遍</span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+      <div class="ln"><span class="bx on">╰─ </span><span class="mk">5</span><span class="dim">@ 上下文  / 指令</span><span class="bx on"> </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> </span><span class="mk">6</span><span>⏎ 发送并进入</span><span class="bx on"> ─╯</span></div>
+      <div class="ln"><span class="mk">7</span><span class="key">⏎</span><span class="dim"> 发送并进入  </span><span class="key">⌥⏎</span><span class="dim"> 后台发送  </span><span class="key">⇥</span><span class="dim"> agent/模型  </span><span class="key">⌃↑</span><span class="dim"> 回到列表  </span><span class="key">⎋</span><span class="dim"> 退出输入  </span><span class="key">?</span><span class="dim"> 帮助</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>Agent 选择器</b><p>边框左上第一个标签，显示当前 agent。从输入区按 <code>⇥</code> 把焦点移到该标签，<code>↑↓</code> 原地切换，<code>⏎</code> 展开列表。未安装或未登录的 agent 标为 ⊘。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>模型选择器</b><p>紧跟 agent 标签，再按一次 <code>⇥</code> 聚焦。只列出当前 agent 支持的模型。切换 agent 时自动换成该 agent 上次使用的模型。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>工作目录</b><p>边框右上，继承列表中选中会话所在目录；过长时从左侧截断为 <code>…/ops-add</code>。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>输入区</b><p><code>›</code> 提示符 + 块状光标。单行起步，超出宽度自动换行增高，最多 6 行后内部滚动。</p></div></div>
+      <div class="co"><div class="n">5</div><div><b>辅助指令</b><p><code>@</code> 引用文件或其他会话的输出作为上下文，<code>/</code> 唤起 worktree、沙箱、分组等低频参数。</p></div></div>
+      <div class="co"><div class="n">6</div><div><b>发送说明</b><p>边框右下直接写明 <code>⏎</code> 的后果是"发送并进入"，让用户在按下前就知道会离开总览。</p></div></div>
+      <div class="co"><div class="n">7</div><div><b>情境快捷键栏</b><p>紧贴指令台下方，内容随焦点变化，详见 P07；焦点反馈规则见 P06。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>交互说明 · 典型使用流程</h3>
+    <div class="step">
+      <h4><code>01</code>从列表回到输入</h4>
+      <div class="pair">
+        <div><p class="cap">之前 · 焦点在列表</p><div class="term sm"><div class="term-in">
+          <div class="sr on"><span> ▌</span><span class="g">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest …</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx">╭─ claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill"></span><span class="bx"> ─╮</span></div>
+          <div class="ln"><span class="bx">│ </span><span class="dim">› 输入任务，⏎ 交给 agent</span><span class="fill sp"></span><span class="bx">│</span></div>
+          <div class="ln"><span class="bx">╰</span><span class="fill"></span><span class="bx">╯</span></div>
+        </div></div></div>
+        <div><p class="cap">之后 · 按 i 或直接打字</p><div class="term sm"><div class="term-in">
+          <div class="sr"><span>  </span><span class="g">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest …</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="acc">claude ▾</span><span class="bx on"> ─ </span><span>sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span>给</span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+          <div class="ln"><span class="bx on">╰</span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">╯</span></div>
+        </div></div></div>
+      </div>
+      <p>列表焦点下按任意可打印字符，字符直接进入指令台，无需先按键切换。边框从暗灰变为强调色，列表选中行退为记忆标记，快捷键栏切到输入语境。完整的焦点反馈与导航规则见 P06。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>选择 agent 与模型</h4>
+      <div class="pair">
+        <div><p class="cap">⇥ 聚焦 agent 标签 · ⏎ 展开列表</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="pop"> ▸ </span><span class="pop acc">claude      </span><span class="pop dim">Claude Code   </span><span class="pop">●</span></div>
+          <div class="ln"><span class="pop">   codex       </span><span class="pop dim">Codex CLI     </span><span class="pop">●</span></div>
+          <div class="ln"><span class="pop">   gemini      </span><span class="pop dim">Gemini CLI    </span><span class="pop">●</span></div>
+          <div class="ln"><span class="pop dim">   opencode    未登录  l 登录  ⊘</span></div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="fchip">claude ▴</span><span class="bx on"> ─ sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span>› 给 add 算子补充 fp16 单测</span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+        <div><p class="cap">再按 ⇥ 聚焦模型标签 · 仅列出该 agent 可用项</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="pop">               </span><span class="pop">   opus-5.5    </span><span class="pop dim">深度推理</span></div>
+          <div class="ln"><span class="pop">               </span><span class="pop acc"> ▸ sonnet-5.5  </span><span class="pop dim">默认    </span></div>
+          <div class="ln"><span class="pop">               </span><span class="pop">   haiku-5.5   </span><span class="pop dim">快速    </span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx on">╭─ claude ▾ ─ </span><span class="fchip">sonnet-5.5 ▴</span><span class="bx on"> </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span>› 给 add 算子补充 fp16 单测</span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+      </div>
+      <p>选择器在指令台上方原位展开，不遮挡已输入内容，输入不会丢失。标签获得焦点时以背景提亮和下划线反馈；焦点停在标签上，<code>↑↓</code> 原地切换适合熟手，<code>⏎</code> 展开列表适合首次使用，<code>⇧⇥</code> 回到输入区。列表最右列用字形显示 agent 可用性，未登录项给出登录键而不是直接隐藏。</p>
+    </div>
+    <div class="step">
+      <h4><code>03</code>发送：进入或留在总览</h4>
+      <div class="pair">
+        <div><p class="cap">⏎ · 发送并下钻（默认）</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">  ⠙ 启动 </span><span class="acc">claude</span><span class="dim"> · sonnet-5.5 · ~/cann/ops-add</span></div>
+          <div class="ln"><span class="dim">  › 给 add 算子补充 fp16 单测，并跑一遍</span></div>
+          <div class="ln"><span class="dim">  ░░░░░░░░▒▒▒▓▓▓</span></div>
+          <div class="ln"><span class="dim">  进入原生界面 …  ⌃Q 可随时返回</span></div>
+        </div></div></div>
+        <div><p class="cap">⌥⏎ · 后台发送，留在总览</p><div class="term sm"><div class="term-in">
+          <div class="sr"><span class="dim"> │</span><span class="dim">◌</span><span class="acc">ops-add-fp16</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">0s</span><span class="dim">启动中 …</span></div>
+          <div class="sr"><span class="dim"> │</span><span class="g">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest …</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx on">╭─ claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+      </div>
+      <p>默认发送进入原生界面（见 P02）。批量派发任务时用 <code>⌥⏎</code>：新会话以 ◌ 插入当前分组顶部，名称根据任务自动生成，指令台清空并保持焦点，可以连续派发下一条。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>新建模式（默认）</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="bx on">╭─ claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ~/cann ─╮</span></div><div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span class="dim">新任务 …</span><span class="fill sp"></span><span class="bx on">│</span></div></div></div>
+        <p>没有选中会话或选中分组头时，发送会创建新会话。边框左上显示 agent 与模型。</p></div>
+      <div class="var"><h5><code>B</code>续写模式</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="bx on">╭─ </span><span class="acc">→ api-docs</span><span class="bx on"> ◐ gemini </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ⎋ 新建 ─╮</span></div><div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span>用中文</span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div></div></div>
+        <p>列表选中会话后按 <code>o</code>，标签变为 <code>→ 会话名</code>，消息追加给该会话。agent 正忙时进入队列，不打断当前轮次。<code>⎋</code> 回到新建模式。</p></div>
+      <div class="var"><h5><code>C</code>对比派发</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="bx on">╭─ </span><span class="acc">claude + codex + gemini</span><span class="bx on"> </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ×3 ─╮</span></div><div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span>实现 matmul 的 tiling</span><span class="fill sp"></span><span class="bx on">│</span></div></div></div>
+        <p>在 agent 列表中用 <code>space</code> 多选，同一任务派发给多个 agent，生成同组会话便于横向比较。此模式下 <code>⏎</code> 默认后台发送。</p></div>
+      <div class="var"><h5><code>D</code>紧凑模式</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="acc">claude·sonnet › </span><span>给 add 算子补充 fp16 单测</span><span class="cur"> </span></div><div class="ln"><span class="key">⏎</span><span class="dim"> 发送  </span><span class="key">⇥</span><span class="dim"> agent  </span><span class="key">?</span><span class="dim"> 更多</span></div></div></div>
+        <p>终端高度少于 20 行时去掉边框和辅助行，参数折叠成提示符前缀，保证列表至少可见 5 行。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>默认值按优先级填充：当前选中会话 &gt; 上次使用 &gt; 全局配置。</li>
+        <li>空输入时 <code>⏎</code> 改为进入选中会话，让同一个键在两种语境下都有意义。</li>
+        <li>发送失败（agent 未安装、目录不存在）时保留输入内容，在边框上标红出错的那个标签。</li>
+        <li>边框标签最多 3 个，超出部分进入 <code>/</code> 指令。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>发送前弹出表单要求确认目录、名称等字段。</li>
+        <li>把模型选择放在发送后的二次确认步骤。</li>
+        <li>指令台随列表滚动或在不同视图中换位置。</li>
+        <li>用占位文案教学快捷键，占位符只说明这里能做什么。</li>
+      </ul></div>
+    </div>
+    <div class="tbl spec"><table>
+      <thead><tr><th>参数</th><th>规范</th></tr></thead>
+      <tbody>
+        <tr><td>位置</td><td>快捷键栏正上方，两者之间不留空行；与列表之间至少留 1 个空行。</td></tr>
+        <tr><td>高度</td><td>默认 3 行（上边框、输入、下边框），输入最多扩展到 6 行。</td></tr>
+        <tr><td>焦点态</td><td>边框与提示符用强调色，失焦时回到 faint 灰；光标为块状。</td></tr>
+        <tr><td>保留键</td><td><code>⏎</code> 发送并进入、<code>⌥⏎</code> 后台发送、<code>⇥</code> / <code>⇧⇥</code> 在输入区与边框标签间移动焦点、<code>⌃↑</code> 回到列表、<code>⌃J</code> 换行、<code>⎋</code> 退出输入。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<!-- ============ P02 ============ -->
+<article data-view="p02" hidden>
+  <div class="eyebrow"><span><b>P02</b> · 任务发起与穿透</span><span>03 / 10</span></div>
+  <h1>发送即下钻</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>Send-to-Dive</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>从调度层进入某个 agent 原生 TUI（Claude Code、Codex、Gemini CLI 等）继续协作，以及在原生界面中返回总览的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为"统一入口、原生体验"而设计：入口和状态由 CANNBot 统一，协作过程完全交给 agent 自己的界面。</dd></div>
+      <div><dt>解决问题</dt><dd>集成产品重绘 agent 界面导致功能缺失、版本滞后、用户已有习惯失效；以及进入后不知道怎么回去、回去后找不到刚才那个会话。</dd></div>
+      <div><dt>区别</dt><dd>和 agent-deck 的"选中会话 → ⏎ attach"相比，CANNBot 把"发起"和"进入"合并为一次动作：首条消息先注入原生界面，用户落地时 agent 已经开始工作，不会面对一个空的输入框。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>发出任务后，如何无缝进入 agent 原本的界面继续协作，又能随时一键回到总览？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>原生优先，外壳退场</td><td>进入后把整个视口让给 agent 原生界面，CANNBot 只保留顶部 1 行可隐藏的面包屑，不拦截除保留键外的任何按键。</td></tr>
+        <tr><td>转场交代空间关系</td><td>下钻用 2～3 帧字符转场说明"从哪里来、到哪里去"，返回时反向。用户由此建立"总览在上、agent 在下"的空间模型。</td></tr>
+        <tr><td>退路唯一且恒定</td><td>全局只有一个返回键 <code>⌃Q</code>，在任何 agent 内都生效，并始终写在面包屑右侧。</td></tr>
+        <tr><td>离开不等于结束</td><td>返回总览后会话继续在后台运行；列表自动定位到刚离开的会话，指令台切到续写模式，方便追加一句话。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <p class="muted">下钻后的原生层界面。上方 1 行属于 CANNBot，下方区域属于 agent，此处以 Claude Code 为例。</p>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="mk">1</span><span class="dim">◂ CANNBot / </span><span>ops-add-fp16</span><span class="dim"> · claude · sonnet-5.5</span><span class="fill sp"></span><span class="mk">3</span><span class="g spin">⠋</span><span class="dim"> running   </span><span class="mk">4</span><span class="y">◐ 1</span><span class="dim"> ⌃] 前往   </span><span class="mk">2</span><span class="key">⌃Q</span><span class="dim"> 返回 </span></div>
+      <div class="ln"><span class="fill dt"></span></div>
+      <div class="native">
+        <div class="ln"><span class="mk">5</span><span class="dim">&gt; </span><span>给 add 算子补充 fp16 单测，并跑一遍</span><span class="dim">   via CANNBot</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="g">● </span><span>先看一下现有的测试结构。</span></div>
+        <div class="ln"><span class="dim">  ⎿ Read tests/ops/test_add.py (128 lines)</span></div>
+        <div class="ln"><span class="g">● </span><span>现有用例只覆盖 fp32，我会新增 fp16 参数化用例并放宽容差到 1e-3。</span></div>
+        <div class="ln"><span class="dim">  ⎿ Edit tests/ops/test_add.py  +24 −2</span></div>
+        <div class="ln"><span class="g spin">⠹</span><span class="dim"> Running pytest -k fp16 …</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="mk">6</span><span class="dim">（以下为 agent 原生输入框与状态栏，CANNBot 不做改动）</span></div>
+      </div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>面包屑</b><p>来源 / 会话名 / agent / 模型。用 dim 灰，不与 agent 自身配色竞争。<code>⌃B</code> 可隐藏，隐藏后保留键仍然有效。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>返回键</b><p>固定在最右侧。首次进入某个 agent 时以强调色闪一次，之后保持静止。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>当前会话状态</b><p>与总览列表使用同一套字形（P04），用户在原生界面中也能看到 CANNBot 判定的状态。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>待处理计数</b><p>其他会话进入等待时只增加计数，不抢焦点，详见 P05。</p></div></div>
+      <div class="co"><div class="n">5</div><div><b>首条消息注入</b><p>指令台内容作为第一条用户消息出现在原生对话中，附 <code>via CANNBot</code> 标记，便于事后追溯来源。</p></div></div>
+      <div class="co"><div class="n">6</div><div><b>原生区</b><p>agent 的完整 TUI，包括它自己的输入框、斜杠命令、权限确认。CANNBot 不重绘、不翻译、不加皮肤。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>交互说明 · 典型使用流程</h3>
+    <div class="step">
+      <h4><code>01</code>下钻转场</h4>
+      <div class="pair">
+        <div><p class="cap">帧 1 · 指令台内容上提</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</span></div>
+          <div class="ln"><span class="acc">  › </span><span>给 add 算子补充 fp16 单测，并跑一遍</span></div>
+          <div class="ln"><span class="dim">  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</span></div>
+          <div class="ln"><span class="dim">  ⠋ claude · sonnet-5.5 启动中</span></div>
+        </div></div></div>
+        <div><p class="cap">帧 2 · 原生界面就位，面包屑淡入</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ CANNBot / ops-add-fp16</span><span class="fill sp"></span><span class="key">⌃Q</span><span class="dim"> 返回</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="dim">&gt; </span><span>给 add 算子补充 fp16 单测，并跑一遍</span></div>
+          <div class="ln"><span class="g spin">⠙</span><span class="dim"> Thinking …</span></div>
+        </div></div></div>
+      </div>
+      <p>转场的关键是让同一句话贯穿两帧：用户在指令台写下的内容，在原生对话里成为第一条消息。总时长不超过 400ms；开启减弱动效时直接切换。agent 启动较慢时停留在帧 1，显示 spinner 和预计步骤，而不是黑屏。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>返回总览</h4>
+      <div class="pair">
+        <div><p class="cap">在原生界面按 ⌃Q</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ CANNBot / ops-add-fp16</span><span class="fill sp"></span><span class="inv">⌃Q</span><span class="dim"> 返回</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="g">● </span><span>fp16 用例 12/12 通过。</span></div>
+          <div class="ln"><span class="dim">&gt; </span><span class="cur"> </span></div>
+        </div></div></div>
+        <div><p class="cap">回到总览 · 定位刚离开的会话</p><div class="term sm"><div class="term-in">
+          <div class="sr on"><span> ▌</span><span class="g">✓</span><span>ops-add-fp16</span><span class="dim">claude</span><span class="dim">sonnet</span><span class="t">2m</span><span class="dim">← 刚离开</span></div>
+          <div class="sr"><span>  </span><span class="g spin">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet</span><span class="t">14m</span><span class="dim">运行 pytest …</span></div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="acc">→ ops-add-fp16</span><span class="bx on"> </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ⎋ 新建 ─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+      </div>
+      <p>返回后选中行停在刚离开的会话并标注"← 刚离开"，指令台自动切到续写模式（P01 变体 B）。用户可以直接补一句"顺便更新 README"再按 <code>⌥⏎</code> 发送，不必重新进入。</p>
+    </div>
+    <div class="step">
+      <h4><code>03</code>原生界面之间直跳</h4>
+      <div class="pair one">
+        <div><p class="cap">⌃] 直接跳到下一个待处理会话，面包屑记录来源</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ CANNBot / </span><span>api-docs</span><span class="dim"> · gemini   </span><span class="acc">↩ 来自 ops-add-fp16  ⌃- 回去</span><span class="fill sp"></span><span class="y">◐</span><span class="dim"> waiting   </span><span class="key">⌃Q</span><span class="dim"> 返回</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="y">? </span><span>文档使用中文还是英文？</span><span class="dim">  (1) 中文  (2) English</span></div>
+        </div></div></div>
+      </div>
+      <p>不必先回总览再进入另一个会话。<code>⌃]</code> 按 P05 的队列顺序跳转，面包屑显示来源会话，<code>⌃-</code> 回到上一个会话，类似浏览器后退。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>全屏下钻（默认）</h5><p>原生界面占满终端，只保留 1 行面包屑。适合需要持续对话、审阅 diff 的深度协作。</p></div>
+      <div class="var"><h5><code>B</code>窥视（Peek）</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="g">⠋ ops-add </span><span class="dim">│ </span><span class="dim">⎿ Edit test_add.py +24</span></div><div class="ln"><span class="y">◐ api-docs</span><span class="dim">│ </span><span class="dim">⠹ Running pytest …</span></div></div></div>
+        <p>总览中按 <code>space</code>，在右侧以只读方式显示原生界面最后若干行，不进入、不接管按键。宽度不足 140 列时改为底部浮层。</p></div>
+      <div class="var"><h5><code>C</code>后台发送</h5><p><code>⌥⏎</code> 发送但不下钻，适合一次派发多个任务。会话进入 ◌ → ⠋，完成或等待时通过 P05 召回。</p></div>
+      <div class="var"><h5><code>D</code>启动失败</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="r">✕ </span><span>codex 启动失败：未登录</span></div><div class="ln"><span class="key">l</span><span class="dim"> 登录  </span><span class="key">r</span><span class="dim"> 重试  </span><span class="key">⇥</span><span class="dim"> 换 agent  </span><span class="key">⎋</span><span class="dim"> 返回</span></div></div></div>
+        <p>停在转场帧显示原因和下一步，指令台内容保留；不要把用户丢进一个报错后的空白终端。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>保留键控制在两组以内：<code>⌃Q</code> 返回、<code>⌃]</code> / <code>⌃-</code> 跳转。</li>
+        <li>首次进入某个 agent 时检测保留键是否与其快捷键冲突，冲突时提示改绑。</li>
+        <li>agent 不支持启动参数注入时，先启动再以粘贴方式写入首条消息，转场中显示"注入首条消息"。</li>
+        <li>返回时恢复总览的滚动位置与折叠状态。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>给原生界面套 CANNBot 的配色或边框。</li>
+        <li>在原生区域内叠加浮层、toast 或弹窗。</li>
+        <li>不同 agent 使用不同的返回键。</li>
+        <li>返回总览时把列表重置到顶部。</li>
+      </ul></div>
+    </div>
+    <div class="tbl spec"><table>
+      <thead><tr><th>参数</th><th>规范</th></tr></thead>
+      <tbody>
+        <tr><td>面包屑高度</td><td>1 行 + 1 行 ┄ 分隔；隐藏后为 0 行。</td></tr>
+        <tr><td>转场时长</td><td>≤ 400ms，2～3 帧；<code>prefers-reduced-motion</code> 或 <code>CANNBOT_NO_ANIM</code> 时直接切换。</td></tr>
+        <tr><td>首次提示</td><td>每个 agent 首次进入时 <code>⌃Q</code> 以强调色高亮 1.5s，之后不再出现。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<!-- ============ P03 ============ -->
+<article data-view="p03" hidden>
+  <div class="eyebrow"><span><b>P03</b> · 并行感知与管理</span><span>04 / 10</span></div>
+  <h1>会话舱 · 分组列表</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 调度层</span><span>Session Deck</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>在总览层管理跨多个项目、多个 agent 的十几个并行会话，从中找到目标并决定进入、追加或清理的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为在一屏内完成"找到 → 了解进展 → 进入或处理"而设计，尽量让用户不进入会话就能判断要不要进入。</dd></div>
+      <div><dt>解决问题</dt><dd>会话变多后名称相近难以分辨、需要逐个进入才知道进展、派生出的会话与原会话关系不清。</dd></div>
+      <div><dt>区别</dt><dd>和 agent-deck 的分组树 + 会话卡片相比，CANNBot 把每个会话压缩为一行按列对齐的字符表格，用树线字符而非色块表达分组与派生；列表让出底部空间给指令台，预览区只在宽终端出现。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>十几个会话同时在跑，怎样快速找到目标，并且不进去就知道它做到哪了？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>一行一会话，对齐即秩序</td><td>状态、名称、agent、模型、时长、摘要按固定列宽对齐。整齐的列本身就是视觉结构，不需要卡片和分割线。</td></tr>
+        <tr><td>进展摘要优于标题</td><td>每行显示 agent 最近一句输出的截断摘要，回答"它现在在干什么"，减少无效进入。</td></tr>
+        <tr><td>关系用字符表达</td><td>树线 <code>│ ├ └</code> 表示分组与派生（fork）关系，缩进层级不超过两级。</td></tr>
+        <tr><td>按宽度分档响应</td><td>终端宽度决定显示哪些列以及是否出现预览，窄屏优先保留状态、名称和摘要。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="mk">1</span><span class="acc b">⌁ CANNBot</span><span class="dim">  6 sessions</span><span class="fill sp"></span><span class="g">⠋ 2</span><span>  </span><span class="y">◐ 1</span><span>  </span><span class="o">◆ 1</span><span>  </span><span class="dim">○ 2   / 搜索 </span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="mk">2</span><span class="dim">▾ </span><span>cann-ops</span><span class="dim">  ~/cann/ops · 4</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="g spin">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest -k fp16 …</span></div>
+      <div class="sr on"><span>▌│</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5-codex</span><span class="t">3m</span><span>请求执行 rm -rf build/</span></div>
+      <div class="sr"><span class="dim"> ├─</span><span class="g spin">⠋</span><span>matmul·fork</span><span class="dim">claude</span><span class="dim">opus-5.5</span><span class="t">1m</span><span class="dim">尝试 tiling 方案 B</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="g">✓</span><span>ops-add-fp16</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">2m</span><span class="dim">fp16 用例 12/12 通过</span></div>
+      <div class="ln"><span class="dim">▾ </span><span>docs</span><span class="dim">  ~/cann/docs · 2</span></div>
+      <div class="sr"><span class="dim"> │</span><span class="y">◐</span><span>api-docs</span><span class="dim">gemini</span><span class="dim">gemini-3-pro</span><span class="t">8m</span><span class="dim">需要确认：中文还是英文？</span></div>
+      <div class="sr"><span class="dim"> └</span><span class="dim">○</span><span class="dim">changelog</span><span class="dim">claude</span><span class="dim">haiku-5.5</span><span class="t">2h</span><span class="dim">已生成 CHANGELOG.md</span></div>
+      <div class="ln"><span class="dim">▸ 已归档 (4)</span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="mk">3</span><span class="dim">   ↑ 状态  名称            agent    模型          时长  </span><span class="mk">4</span><span class="dim">摘要</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>全局摘要栏</b><p>品牌字标 + 会话总数 + 各状态计数。计数本身可以作为过滤入口，例如 <code>/is:waiting</code>。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>分组头</b><p><code>▾ / ▸</code> 折叠展开，后接目录与数量。默认按项目目录分组，<code>1</code>～<code>9</code> 跳到第 N 组。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>会话行</b><p>固定列宽：树线 3 · 状态 2 · 名称 15 · agent 8 · 模型 12 · 时长 4 · 摘要自适应。选中行用左侧 ▌ 与背景微提亮标识。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>摘要列</b><p>取 agent 最近一句有效输出（跳过工具调用噪声），单行截断。待处理状态的摘要显示需要用户回答的问题本身。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>交互说明 · 典型使用流程</h3>
+    <div class="step">
+      <h4><code>01</code>搜索与过滤</h4>
+      <div class="pair">
+        <div><p class="cap">/ 输入关键词，实时过滤</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc">/ </span><span>mat</span><span class="cur"> </span><span class="fill sp"></span><span class="dim">2 / 6</span></div>
+          <div class="sr on"><span> ▌</span><span class="o">◆</span><span>ops-<span class="acc">mat</span>mul</span><span class="dim">codex</span><span class="dim">gpt-5</span><span class="t">3m</span><span class="dim">请求执行 …</span></div>
+          <div class="sr"><span>  </span><span class="g">⠋</span><span><span class="acc">mat</span>mul·fork</span><span class="dim">claude</span><span class="dim">opus</span><span class="t">1m</span><span class="dim">方案 B</span></div>
+        </div></div></div>
+        <div><p class="cap">is: 状态过滤，可与关键词组合</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc">/ </span><span>is:waiting</span><span class="cur"> </span><span class="fill sp"></span><span class="dim">2 / 6</span></div>
+          <div class="sr on"><span> ▌</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5</span><span class="t">3m</span><span class="dim">请求执行 …</span></div>
+          <div class="sr"><span>  </span><span class="y">◐</span><span>api-docs</span><span class="dim">gemini</span><span class="dim">3-pro</span><span class="t">8m</span><span class="dim">中文还是英文？</span></div>
+        </div></div></div>
+      </div>
+      <p>搜索框复用指令台的位置：按 <code>/</code> 后指令台临时变成搜索框，<code>⎋</code> 恢复。这样屏幕上始终只有一个输入焦点。匹配字符用强调色标出，分组在过滤时自动展平。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>派生会话（fork）</h4>
+      <div class="pair">
+        <div><p class="cap">选中会话按 f</p><div class="term sm"><div class="term-in">
+          <div class="sr on"><span> ▌</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5</span><span class="t">3m</span><span class="dim">请求执行 …</span></div>
+          <div class="ln"><span class="dim">   f 派生到新 worktree · fork/ops-matmul-2</span></div>
+          <div class="ln"><span class="dim">   ⏎ 确认   F 更多选项   ⎋ 取消</span></div>
+        </div></div></div>
+        <div><p class="cap">新会话挂在原会话下，用树线连接</p><div class="term sm"><div class="term-in">
+          <div class="sr"><span> │</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5</span><span class="t">3m</span><span class="dim">请求执行 …</span></div>
+          <div class="sr on"><span>▌└─</span><span class="dim">◌</span><span class="acc">matmul·2</span><span class="dim">codex</span><span class="dim">gpt-5</span><span class="t">0s</span><span class="dim">继承上下文，启动中</span></div>
+        </div></div></div>
+      </div>
+      <p>派生会话继承对话上下文与未提交改动，放在独立 worktree 中避免互相覆盖。列表上以 <code>└─</code> 挂在父会话下，名称用 <code>·</code> 连接序号，关系一眼可见。</p>
+    </div>
+    <div class="step">
+      <h4><code>03</code>删除与撤销</h4>
+      <div class="pair one">
+        <div><p class="cap">d 删除后在原位置留下可撤销的占位行</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim"> │ ┄ changelog 已删除</span><span class="fill sp"></span><span class="key">u</span><span class="dim"> 撤销 · 5s</span></div>
+        </div></div></div>
+      </div>
+      <p>删除不弹确认框，改为原位占位 + 5 秒撤销，保持键盘流不被打断。运行中的会话删除前先停止 agent，占位行文案改为"已停止并删除"。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>窄屏 &lt; 80 列</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="o">◆ </span><span>ops-matmul   </span><span class="dim">请求执行 rm -rf …</span></div><div class="ln"><span class="y">◐ </span><span>api-docs     </span><span class="dim">中文还是英文？</span></div></div></div>
+        <p>只保留状态、名称、摘要；agent 与模型在选中时显示于快捷键栏上方。</p></div>
+      <div class="var"><h5><code>B</code>宽屏 ≥ 140 列 · 带预览</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="o">◆ ops-matmul  </span><span class="dim">│ $ rm -rf build/</span></div><div class="ln"><span class="y">◐ api-docs    </span><span class="dim">│ 允许执行？ (y/n)</span></div></div></div>
+        <p>右侧出现只读预览，显示选中会话原生界面的最后若干行（P02 变体 B 常驻化）。</p></div>
+      <div class="var"><h5><code>C</code>按状态分组</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="dim">▾ </span><span class="o">待处理 2</span></div><div class="ln"><span class="dim">▾ </span><span class="g">运行中 2</span></div><div class="ln"><span class="dim">▸ 空闲 2</span></div></div></div>
+        <p><code>g</code> 在"按项目"和"按状态"之间切换。按状态分组时，待处理永远排在最上。</p></div>
+      <div class="var"><h5><code>D</code>空状态</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="dim">还没有会话。</span></div><div class="ln"><span class="dim">在下方输入任务，⏎ 交给 agent。</span></div></div></div>
+        <p>列表区退化为字标与一句引导（见 P08），视线自然落到指令台。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>时长列右对齐并使用等宽数字，单位统一为 s / m / h / d。</li>
+        <li>名称默认由首条消息自动生成（≤ 15 字符），<code>r</code> 可重命名并锁定。</li>
+        <li>待处理会话的摘要用正常亮度，其余摘要用 dim，让需要回答的问题自然突出。</li>
+        <li>分组内排序：待处理 &gt; 运行中 &gt; 已完成未读 &gt; 空闲。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>用高饱和整行色块表示状态；焦点行只做低对比的背景提亮，并与状态色区分（见 P06）。</li>
+        <li>树线超过两级缩进；更深的派生关系平铺并在名称中体现。</li>
+        <li>摘要显示工具调用原文（如 JSON 参数）。</li>
+        <li>为每个会话行加边框做成卡片。</li>
+      </ul></div>
+    </div>
+  </section>
+</article>
+
+<!-- ============ P04 ============ -->
+<article data-view="p04" hidden>
+  <div class="eyebrow"><span><b>P04</b> · 并行感知与管理</span><span>05 / 10</span></div>
+  <h1>字形状态语言</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 视觉基础</span><span>Glyph Status</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>会话列表、面包屑、指令台标签、终端标题与系统通知等需要同时呈现多个 agent 运行状态的位置。</dd></div>
+      <div><dt>为…设计</dt><dd>为在单色或低色彩终端、狭窄的单字符空间里也能快速判读状态而设计。</dd></div>
+      <div><dt>解决问题</dt><dd>只靠颜色区分状态时，色弱用户、自定义终端主题、<code>NO_COLOR</code> 环境下状态无法判读；以及不同位置用不同符号表示同一状态造成的认知负担。</dd></div>
+      <div><dt>区别</dt><dd>agent-deck 使用 ● ◐ ○ ✕ 四态。CANNBot 在此基础上区分"等待输入"与"等待审批"、增加"已完成未读"，并建立"形状编码状态、颜色编码紧急度、动效编码活跃"的三层规则，同一字形在所有位置含义一致。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>扫一眼列表，怎样立刻知道哪些 agent 在干活、哪些在等我、哪些出了错？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>形状承载语义，颜色只做强化</td><td>去掉颜色后每种状态仍可区分。颜色是冗余编码，用来加快判读而不是唯一依据。</td></tr>
+        <tr><td>动静有别</td><td>只有"正在运行"使用动画（盲文点阵 spinner），其他状态全部静止，列表整体保持安静。</td></tr>
+        <tr><td>视觉重量随紧急度递增</td><td>越需要人介入，字形越实、颜色越暖：◆ 实心 &gt; ◐ 半实 &gt; ○ 空心。</td></tr>
+        <tr><td>一处定义，处处一致</td><td>列表、面包屑、标题栏、通知共用一张字形表，不为某个位置单独发明符号。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成 · 字形表</h3>
+    <div class="tbl"><table class="glyphs">
+      <thead><tr><th>字形</th><th>状态</th><th>含义与触发</th><th>颜色 · 动效</th></tr></thead>
+      <tbody>
+        <tr><td class="g spin">⠋</td><td>运行中</td><td>agent 正在思考、调用工具或输出。</td><td>绿 · 10 帧盲文循环，100ms/帧</td></tr>
+        <tr><td class="o">◆</td><td>待审批</td><td>agent 请求执行命令、写文件等需要授权的操作。</td><td>橙 · 静止 · 紧急度最高</td></tr>
+        <tr><td class="y">◐</td><td>等待输入</td><td>agent 提出问题或本轮结束需要用户下一步指示。</td><td>黄 · 静止</td></tr>
+        <tr><td class="r">✕</td><td>出错</td><td>进程退出、鉴权失败、超出上下文等。</td><td>红 · 静止</td></tr>
+        <tr><td class="g">✓</td><td>已完成未读</td><td>本轮完成且用户尚未查看；查看后降为 ○。</td><td>绿 · 静止</td></tr>
+        <tr><td style="color:var(--t-dim)">○</td><td>空闲</td><td>已查看、无待办，随时可继续。</td><td>灰 · 静止</td></tr>
+        <tr><td style="color:var(--t-dim)">◌</td><td>启动中</td><td>进程拉起、注入首条消息阶段。</td><td>灰 · 静止</td></tr>
+        <tr><td style="color:var(--t-dim)">⊘</td><td>不可用</td><td>agent 未安装或未登录，仅出现在选择器中。</td><td>灰 · 静止</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">在列表中：字形固定占 2 个字符宽（字形 + 空格），保证名称列对齐。表中为第二级"高级字符码"形态，PUA 切图与基础字符码两级的对照见 P09。</p>
+
+    <h3><span class="k">3.2</span>交互说明 · 状态流转</h3>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="dim">  ◌ 启动中 ──▶ </span><span class="g">⠋ 运行中</span><span class="dim"> ──┬──▶ </span><span class="o">◆ 待审批</span><span class="dim"> ──(批准/拒绝)──▶ </span><span class="g">⠋</span></div>
+      <div class="ln"><span class="dim">                        ├──▶ </span><span class="y">◐ 等待输入</span><span class="dim"> ──(用户回复)──▶ </span><span class="g">⠋</span></div>
+      <div class="ln"><span class="dim">                        ├──▶ </span><span class="g">✓ 已完成未读</span><span class="dim"> ──(用户查看)──▶ ○ 空闲</span></div>
+      <div class="ln"><span class="dim">                        └──▶ </span><span class="r">✕ 出错</span><span class="dim"> ──(r 重启)──▶ ◌</span></div>
+    </div></div>
+    <div class="step" style="margin-top:22px">
+      <h4><code>01</code>判读：去色后仍可区分</h4>
+      <div class="pair">
+        <div><p class="cap">彩色终端</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="g">⠋ </span><span>ops-add</span></div><div class="ln"><span class="o">◆ </span><span>ops-matmul</span></div><div class="ln"><span class="y">◐ </span><span>api-docs</span></div><div class="ln"><span class="r">✕ </span><span>bench</span></div><div class="ln"><span class="dim">○ changelog</span></div>
+        </div></div></div>
+        <div><p class="cap">NO_COLOR · 字形 + 文字标签</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span>⠋ ops-add      </span><span class="dim">run</span></div><div class="ln"><span>◆ ops-matmul   </span><span class="dim">approve</span></div><div class="ln"><span>◐ api-docs     </span><span class="dim">input</span></div><div class="ln"><span>✕ bench        </span><span class="dim">error</span></div><div class="ln"><span>○ changelog    </span><span class="dim">idle</span></div>
+        </div></div></div>
+      </div>
+      <p>检测到 <code>NO_COLOR</code> 或 256 色以下终端时，在摘要列前追加简短英文标签，避免仅靠字形细节区分 ◐ 与 ○。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>完整（列表）</h5><p>字形 + 颜色 + 运行动画，用于会话舱和面包屑。</p></div>
+      <div class="var"><h5><code>B</code>聚合计数</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="g">⠋ 2</span><span>  </span><span class="o">◆ 1</span><span>  </span><span class="y">◐ 1</span><span>  </span><span class="dim">○ 2</span></div></div></div>
+        <p>用于全局摘要栏与终端标题。计数为 0 的状态整项隐藏。</p></div>
+      <div class="var"><h5><code>C</code>ASCII 回退</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span>*  run   !  approve   ?  input</span></div><div class="ln"><span>x  error +  done   -  idle</span></div></div></div>
+        <p>即第三级"基础字符码"。终端不支持 Unicode 时自动启用，也可通过 <code>--icons=ascii</code> 强制开启，完整降级规则见 P09。</p></div>
+      <div class="var"><h5><code>D</code>静态运行态</h5><p>同时运行的会话超过 5 个时，非选中行的 spinner 冻结为 <span style="font-family:var(--f-mono)">●</span>，只有选中行与面包屑保持动画，降低视觉噪声与刷新开销。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>在 8 种主流终端主题下验证字形与背景对比度 ≥ 4.5:1。</li>
+        <li>使用常见等宽字体都包含的字形，避免 emoji（宽度不稳定）。</li>
+        <li>状态判定以 agent 输出事件为准，不确定时显示 ○ 而不是猜测。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>用同色不同明度区分两种状态。</li>
+        <li>给待审批、出错加闪烁动画；紧急度靠颜色和排序表达。</li>
+        <li>在不同位置用 ● 和 ⠋ 表示同一个"运行中"。</li>
+      </ul></div>
+    </div>
+  </section>
+</article>
+
+<!-- ============ P05 ============ -->
+<article data-view="p05" hidden>
+  <div class="eyebrow"><span><b>P05</b> · 并行感知与管理</span><span>06 / 10</span></div>
+  <h1>注意力召回队列</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 穿透层</span><span>Attention Queue</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>用户同时运行多个 agent，并且正在其中一个的原生界面里专注协作，其他 agent 因提问或请求授权而停下的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为把"需要人介入"的会话及时、低打扰地带回用户视野而设计，并提供一键直达与原路返回。</dd></div>
+      <div><dt>解决问题</dt><dd>并行 agent 因等待而长时间空转、用户需要逐个切换检查；或者相反，频繁弹出的提醒打断了正在进行的输入。</dd></div>
+      <div><dt>区别</dt><dd>和系统通知相比，召回发生在终端内部、按等待先后排队、可直接跳转，且不抢当前原生界面的输入焦点。和 agent-deck 的 tmux 状态栏等待列表相比，CANNBot 把计数放进面包屑，并按紧急度分级。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>我正和一个 agent 协作，别的 agent 卡住等我时，怎样既不被打断又不会错过？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>打扰分级</td><td>待审批与出错为高优先级，面包屑计数以颜色强调一次；等待输入为中；已完成只累加计数，不做任何强调。</td></tr>
+        <tr><td>队列有序可预期</td><td>默认按开始等待的时间先进先出，同级内顺序稳定，用户可以预测下一个是谁。</td></tr>
+        <tr><td>一键直达，原路返回</td><td><code>⌃]</code> 跳到队首，处理完再按继续下一个；<code>⌃-</code> 回到出发的会话。</td></tr>
+        <tr><td>从不抢焦点</td><td>召回只改变计数和排序，绝不在用户输入时切换视图或弹出浮层。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <p class="muted">召回在两层各有一个入口：原生层的面包屑计数，调度层的待处理条。</p>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="dim">原生层 · 面包屑</span></div>
+      <div class="ln"><span class="dim">◂ CANNBot / ops-add · claude</span><span class="fill sp"></span><span class="mk">1</span><span class="o">◆ 1</span><span> </span><span class="y">◐ 1</span><span class="dim"> · </span><span class="mk">2</span><span class="key">⌃]</span><span class="dim"> 前往 ops-matmul   ⌃Q 返回</span></div>
+      <div class="ln"><span class="fill dt"></span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="dim">调度层 · 待处理条（位于列表顶部）</span></div>
+      <div class="ln"><span class="mk">3</span><span class="o">▌待处理  </span><span class="o">◆ ops-matmul</span><span class="dim"> 请求执行 rm -rf build/ · 3m   </span><span class="y">◐ api-docs</span><span class="dim"> 中文还是英文？ · 1m</span></div>
+      <div class="ln"><span class="dim">   </span><span class="mk">4</span><span class="key">⌃]</span><span class="dim"> 逐个处理   </span><span class="key">y</span><span class="dim"> 批准   </span><span class="key">n</span><span class="dim"> 拒绝   </span><span class="key">⏎</span><span class="dim"> 进入查看</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>分级计数</b><p>按字形分别计数，高优先级在左。计数变化时字形以对应颜色亮起 1 次，随后回到常态。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>直达提示</b><p>写明下一个将要前往的会话名，让 <code>⌃]</code> 的结果可预期。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>待处理条</b><p>队列不为空时出现在列表顶部，每项显示需要回答的问题和等待时长；为空时整条消失，不留空位。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>就地处理</b><p>对简单的授权请求可直接 <code>y</code> / <code>n</code>，不必进入原生界面。涉及 diff 或多选的请求只提供进入。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>交互说明 · 典型使用流程</h3>
+    <div class="step">
+      <h4><code>01</code>后台会话停下，计数增加</h4>
+      <div class="pair">
+        <div><p class="cap">专注于 ops-add，无待处理</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ CANNBot / ops-add</span><span class="fill sp"></span><span class="g">⠋</span><span class="dim">   ⌃Q 返回</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="dim">&gt; </span><span>tolerance 再收紧到 5e-4</span><span class="cur"> </span></div>
+        </div></div></div>
+        <div><p class="cap">ops-matmul 请求授权 · 输入不受影响</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ CANNBot / ops-add</span><span class="fill sp"></span><span class="g">⠋</span><span>  </span><span class="o">◆ 1</span><span class="dim"> ⌃] 前往   ⌃Q 返回</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="dim">&gt; </span><span>tolerance 再收紧到 5e-4</span><span class="cur"> </span></div>
+        </div></div></div>
+      </div>
+      <p>变化只发生在面包屑右侧，输入行和光标保持原样。用户可以先把手头这句话写完、发出，再决定是否处理。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>直达处理，处理完继续</h4>
+      <div class="pair">
+        <div><p class="cap">⌃] 跳到 ops-matmul</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ ops-matmul · codex  </span><span class="acc">↩ ops-add ⌃-</span><span class="fill sp"></span><span class="o">◆</span><span class="dim"> 队列 1/2</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="o">Allow command? </span><span>rm -rf build/</span></div>
+          <div class="ln"><span class="dim">  (y) yes  (n) no  (a) always</span></div>
+        </div></div></div>
+        <div><p class="cap">批准后 ⌃] 继续下一个</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">◂ api-docs · gemini  </span><span class="acc">↩ ops-add ⌃-</span><span class="fill sp"></span><span class="y">◐</span><span class="dim"> 队列 2/2</span></div>
+          <div class="ln"><span class="fill dt"></span></div>
+          <div class="ln"><span class="y">? </span><span>文档使用中文还是英文？</span></div>
+          <div class="ln"><span class="dim">&gt; </span><span>中文</span><span class="cur"> </span></div>
+        </div></div></div>
+      </div>
+      <p>面包屑显示队列进度"1/2"和出发会话。队列清空后再按 <code>⌃]</code> 回到出发的 ops-add，完成一次"出去处理、回来继续"的闭环。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>终端内召回（默认）</h5><p>面包屑计数 + 待处理条，适合 CANNBot 所在终端处于前台时。</p></div>
+      <div class="var"><h5><code>B</code>系统通知</h5><p>终端失去焦点超过 30 秒后，高优先级项才发送系统通知，内容为"会话名 · 问题摘要"。同一会话 5 分钟内只通知一次。</p></div>
+      <div class="var"><h5><code>C</code>终端标题</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="o">◆1</span><span class="y"> ◐1</span><span class="dim"> · CANNBot · ops-add</span></div></div></div>
+        <p>在终端标签页标题前缀聚合计数，切换到其他标签页时也能看到。</p></div>
+      <div class="var"><h5><code>D</code>会话静音</h5>
+        <div class="term"><div class="term-in"><div class="sr" style="grid-template-columns:2ch 15ch 6ch minmax(0,1fr)"><span class="y">◐</span><span>bench-long</span><span class="dim">⌁̸</span><span class="dim">已静音，不进入队列</span></div></div></div>
+        <p>长时间任务可按 <code>z</code> 静音：状态照常显示，但不计入面包屑计数和队列。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>计数超过 9 显示 <code>9+</code>，保持面包屑宽度稳定。</li>
+        <li>等待时长用相对时间，超过 10 分钟的项字形颜色加深一级。</li>
+        <li>就地批准时在待处理条上回显"已批准 rm -rf build/"1 秒。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>在用户输入时自动切换到等待中的会话。</li>
+        <li>弹出覆盖原生界面的浮层或模态框。</li>
+        <li>对危险命令（删除、推送、发布）提供就地 <code>a</code> 永久允许。</li>
+      </ul></div>
+    </div>
+  </section>
+</article>
+
+<!-- ============ P06 FOCUS ============ -->
+<article data-view="p06" hidden>
+  <div class="eyebrow"><span><b>P06</b> · 交互基座</span><span>07 / 10</span></div>
+  <h1>焦点感知与键盘导航</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>Focus Awareness</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>会话舱、预览、指令台、选择器、待处理条等多个区域并存的 TUI 中，用户完全用键盘移动和确认焦点的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为键盘优先的开发者，以及 SSH、远程容器等鼠标不可用或不可靠的终端环境而设计。</dd></div>
+      <div><dt>解决问题</dt><dd>终端里焦点不明显，用户不确定下一次按键会作用在哪里；不同区域的移动规则不一致，跨区操作只能靠记忆或鼠标。</dd></div>
+      <div><dt>区别</dt><dd>传统 TUI 通常只靠光标位置或单行反显表示焦点。CANNBot 把焦点分为"区域焦点"和"项目焦点"两级，用背景色、文本颜色、行首标识、非焦点区整体变暗等多重反馈编码，并为方向键、<code>⇥</code>、<code>⌃</code>+方向键分别定义区内、顺序、空间三种移动方式。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>不碰鼠标的时候，我正在操作哪里？下一次按键会落到哪个对象上？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>焦点唯一，始终可见</td><td>任何时刻只有一个项目焦点。无论在弹层、窄屏还是单色终端里，焦点对象都至少有两种视觉编码。</td></tr>
+        <tr><td>冗余编码，逐级加强</td><td>区域焦点点亮区域标题与边框；项目焦点叠加背景提亮、文字提亮和行首 ▌；进入模态时其余区域整体变暗。层级越深，反馈越强。</td></tr>
+        <tr><td>空间一致的导航模型</td><td>方向键在区内移动，<code>⇥</code> 按固定顺序遍历控件，<code>⌃</code>+方向键按屏幕方位跨区。同一个键在所有区域含义一致。</td></tr>
+        <tr><td>焦点有记忆</td><td>离开区域时留下记忆标记，回来时恢复到原位置；从原生界面返回后，焦点回到刚离开的会话。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <p class="muted">宽终端下的总览界面，焦点在会话列表的 ops-matmul 行，预览区与指令台处于非焦点状态。</p>
+    <div class="term"><div class="term-in" style="min-width:720px">
+      <div class="ln"><span class="acc b">⌁ CANNBot</span><span class="fill sp"></span><span class="g">⠋ 2</span><span>  </span><span class="o">◆ 1</span><span>  </span><span class="y">◐ 1</span><span>  </span><span class="dim">○ 2 </span></div>
+      <div class="ln"> </div>
+      <div class="split">
+        <div>
+          <div class="ln"><span class="mk">1</span><span class="acc">▍</span><span class="b">会话</span><span class="dim"> 6</span></div>
+          <div class="sr c"><span> </span><span class="g spin">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="t">12m</span><span class="dim">运行 pytest -k fp16</span></div>
+          <div class="sr c on fx"><span>▌</span><span class="o">◆</span><span>ops-matmul</span><span>codex</span><span class="t">3m</span><span><span class="mk">2</span>请求执行 rm -rf build/</span></div>
+          <div class="sr c"><span> </span><span class="g">⠋</span><span>matmul·fork</span><span class="dim">claude</span><span class="t">1m</span><span class="dim">尝试 tiling 方案 B</span></div>
+          <div class="sr c"><span> </span><span class="y">◐</span><span>api-docs</span><span class="dim">gemini</span><span class="t">8m</span><span class="dim">中文还是英文？</span></div>
+          <div class="sr c"><span> </span><span class="dim">○</span><span class="dim">changelog</span><span class="dim">claude</span><span class="t">2h</span><span class="dim">已生成 CHANGELOG</span></div>
+        </div>
+        <div class="pane">
+          <div class="ln"><span class="mk">3</span><span class="dim">预览 · ops-matmul</span></div>
+          <div class="dz">
+            <div class="ln"><span>⎿ Edit kernel/tiling.cc +38</span></div>
+            <div class="ln"><span>⎿ Run make -j8</span></div>
+            <div class="ln"><span>Allow command?</span></div>
+            <div class="ln"><span>rm -rf build/   (y/n)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="bx">╭─ </span><span class="mk">4</span><span class="dim">claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill"></span><span class="dim"> ~/cann/ops</span><span class="bx"> ─╮</span></div>
+      <div class="ln"><span class="bx">│ </span><span class="dim">› 输入任务，⏎ 交给 agent</span><span class="fill sp"></span><span class="bx">│</span></div>
+      <div class="ln"><span class="bx">╰</span><span class="fill"></span><span class="bx">╯</span></div>
+      <div class="ln"><span class="mk">5</span><span class="acc">● LIST </span><span>  </span><span class="key">↑↓</span><span class="dim"> 移动  </span><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">⌃→</span><span class="dim"> 预览区  </span><span class="key">⌃↓</span><span class="dim"> 指令台  </span><span class="key">⇥</span><span class="dim"> 下一控件  </span><span class="key">?</span><span class="dim"> 更多</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>区域焦点</b><p>当前区域标题前出现强调色 ▍，标题文字提亮加粗；其他区域标题保持 dim。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>项目焦点</b><p>行首 ▌、背景提亮、文字提亮加粗三重编码。状态字形保留自身颜色，不被焦点色覆盖。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>非焦点区域</b><p>预览区内容整体降亮，仍可阅读但视觉上退后，与焦点区域形成前后层次。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>失焦的指令台</b><p>边框回到 faint 灰，提示符变灰，光标隐藏；标签仍显示当前 agent 与模型，方便随时确认。</p></div></div>
+      <div class="co"><div class="n">5</div><div><b>焦点指示与可达路径</b><p>快捷键栏左侧标出当前区域，并列出从这里能去往的区域（<code>⌃→</code> 预览、<code>⌃↓</code> 指令台），详见 P07。</p></div></div>
+    </div>
+
+    <h4 class="sub">焦点反馈层级</h4>
+    <div class="tbl"><table class="lvl">
+      <thead><tr><th>层级</th><th>示例</th><th>视觉编码</th><th>适用对象</th></tr></thead>
+      <tbody>
+        <tr><td>L0 非焦点</td><td class="tl"><span class="dim">  ops-add      claude</span></td><td>文字降为 dim，边框为 faint，无背景</td><td>当前不在操作的区域与条目</td></tr>
+        <tr><td>L1 区域焦点</td><td class="tl"><span class="acc">▍</span><span class="b">会话</span><span class="dim"> 6</span></td><td>区域标题前强调色 ▍，标题提亮；容器边框转为强调色</td><td>列表、预览、指令台、待处理条</td></tr>
+        <tr><td>L2 项目焦点</td><td class="tl"><span class="sel"><span class="acc">▌</span><span class="o">◆</span> <span class="b">ops-matmul</span> codex </span></td><td>行首 ▌ + 背景提亮 + 文字提亮加粗</td><td>当前行、边框标签、弹层选项</td></tr>
+        <tr><td>L3 模态焦点</td><td class="tl"><span class="dz">ops-add  </span><span class="pop"> ▌claude </span><span class="dz">  codex</span></td><td>弹层保持原亮度，其余区域整体变暗</td><td>选择器、确认、帮助等浮层</td></tr>
+        <tr><td>记忆位置</td><td class="tl"><span class="dim">▏</span><span class="o">◆</span><span class="dim"> ops-matmul  codex</span></td><td>行首 faint ▏，无背景，文字 dim</td><td>离开区域时的上次焦点</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="k">3.2</span>交互说明</h3>
+    <h4 class="sub" style="margin-top:8px">导航模型</h4>
+    <div class="tbl"><table>
+      <thead><tr><th>按键</th><th>作用</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><code>↑ ↓</code> / <code>j k</code></td><td>区内移动</td><td>在列表行、弹层选项、帮助条目间移动；到达边界时停住，不跨区。</td></tr>
+        <tr><td><code>← →</code></td><td>层级与字段</td><td>列表中折叠 / 展开分组；指令台边框上在标签之间移动。</td></tr>
+        <tr><td><code>⇥</code> / <code>⇧⇥</code></td><td>顺序遍历</td><td>按固定顺序前进 / 后退：列表 → 指令台输入 → agent → 模型 → 目录 → 待处理条 → 列表。</td></tr>
+        <tr><td><code>⌃</code> + 方向键</td><td>空间跨区</td><td>按屏幕方位跳到相邻区域：<code>⌃↓</code> 列表到指令台，<code>⌃→</code> 列表到预览，<code>⌃↑</code> 回到上方区域。</td></tr>
+        <tr><td><code>⏎</code> / <code>space</code></td><td>确认 / 预览</td><td>作用于当前项目焦点。</td></tr>
+        <tr><td><code>⎋</code></td><td>退出一层</td><td>弹层 → 所在区域 → 列表，逐层返回，不会一次退到底。</td></tr>
+        <tr><td><code>i</code> · <code>/</code></td><td>直达</td><td>直接把焦点放到指令台或搜索框。</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="step" style="margin-top:28px">
+      <h4><code>01</code>跨区移动：⌃↓ 从列表到指令台</h4>
+      <div class="pair">
+        <div><p class="cap">之前 · 焦点在列表（L1 + L2）</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc">▍</span><span class="b">会话</span></div>
+          <div class="sr c"><span> </span><span class="g">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="t">12m</span><span class="dim">运行 pytest</span></div>
+          <div class="sr c on fx"><span>▌</span><span class="o">◆</span><span>ops-matmul</span><span>codex</span><span class="t">3m</span><span>请求执行 rm</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx">╭─ </span><span class="dim">claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill"></span><span class="bx">─╮</span></div>
+          <div class="ln"><span class="bx">│ </span><span class="dim">› 输入任务</span><span class="fill sp"></span><span class="bx">│</span></div>
+        </div></div></div>
+        <div><p class="cap">之后 · 列表留下记忆标记 ▏</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim"> 会话</span></div>
+          <div class="sr c"><span> </span><span class="g">⠋</span><span class="dim">ops-add</span><span class="dim">claude</span><span class="t">12m</span><span class="dim">运行 pytest</span></div>
+          <div class="sr c"><span class="dim">▏</span><span class="o">◆</span><span class="dim">ops-matmul</span><span class="dim">codex</span><span class="t">3m</span><span class="dim">请求执行 rm</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="acc">claude ▾</span><span class="bx on"> ─ </span><span>sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span class="acc">› </span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+      </div>
+      <p>焦点离开列表时，选中行的背景与 ▌ 撤掉，只留 faint ▏ 作为记忆位置；指令台边框与提示符转为强调色，光标出现。按 <code>⌃↑</code> 回到列表时直接恢复到 ops-matmul，而不是回到第一行。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>打开弹层：周边整体变暗</h4>
+      <div class="pair one">
+        <div><p class="cap">焦点在 agent 标签上按 ⏎ · 进入 L3 模态焦点</p><div class="term sm"><div class="term-in">
+          <div class="dz">
+            <div class="ln"><span> 会话</span></div>
+            <div class="sr c"><span> </span><span>⠋</span><span>ops-add</span><span>claude</span><span class="t">12m</span><span>运行 pytest -k fp16</span></div>
+            <div class="sr c"><span>▏</span><span>◆</span><span>ops-matmul</span><span>codex</span><span class="t">3m</span><span>请求执行 rm -rf build/</span></div>
+          </div>
+          <div class="ln"><span class="pop dim"> 选择 agent                       </span></div>
+          <div class="ln"><span class="pop acc"> ▌</span><span class="fchip">claude     Claude Code   ●</span><span class="pop">   </span></div>
+          <div class="ln"><span class="pop">  codex      Codex CLI     ●   </span></div>
+          <div class="ln"><span class="pop">  gemini     Gemini CLI    ●   </span></div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="fchip">claude ▴</span><span class="dz"> ─ sonnet-5.5 ▾ </span><span class="fill dz"></span><span class="dz">─╮</span></div>
+          <div class="ln"><span class="dz">│ › 给 add 算子补充 fp16 单测</span><span class="fill sp"></span><span class="dz">│</span></div>
+        </div></div></div>
+      </div>
+      <p>弹层打开后，列表与指令台其余部分整体降为 faint，方向键只作用于弹层选项，背后的列表不会被误操作。弹层来源的 agent 标签保持焦点样式，交代"这个弹层从哪里来"。</p>
+    </div>
+    <div class="step">
+      <h4><code>03</code>⎋ 逐层退出</h4>
+      <div class="pair">
+        <div><p class="cap">⎋ 一次 · 关闭弹层，焦点回到 agent 标签</p><div class="term sm"><div class="term-in">
+          <div class="sr c"><span class="dim">▏</span><span class="o">◆</span><span class="dim">ops-matmul</span><span class="dim">codex</span><span class="t">3m</span><span class="dim">请求执行 rm</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx on">╭─ </span><span class="fchip">claude ▾</span><span class="bx on"> ─ </span><span>sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">─╮</span></div>
+          <div class="ln"><span class="bx on">│ </span><span>› 给 add 算子补充 fp16 单测</span><span class="fill sp"></span><span class="bx on">│</span></div>
+        </div></div></div>
+        <div><p class="cap">⎋ 两次 · 离开指令台，回到列表记忆位置</p><div class="term sm"><div class="term-in">
+          <div class="sr c on fx"><span>▌</span><span class="o">◆</span><span>ops-matmul</span><span>codex</span><span class="t">3m</span><span>请求执行 rm</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="bx">╭─ </span><span class="dim">claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill"></span><span class="bx">─╮</span></div>
+          <div class="ln"><span class="bx">│ </span><span class="dim">› 给 add 算子补充 fp16 单测</span><span class="fill sp"></span><span class="bx">│</span></div>
+        </div></div></div>
+      </div>
+      <p>每按一次 <code>⎋</code> 只退一层，用户始终知道自己会回到哪里。离开指令台时已输入的内容保留为草稿，下次聚焦时继续编辑。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>高对比</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="acc">▌</span><span class="inv">◆ ops-matmul   codex   3m </span></div><div class="ln"><span class="dim">  ◐ api-docs     gemini  8m</span></div></div></div>
+        <p>项目焦点改为整行反显，适合浅色终端主题或低视力用户，在设置中开启。</p></div>
+      <div class="var"><h5><code>B</code>单色 / NO_COLOR</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span>▌</span><span class="b" style="text-decoration:underline">◆ ops-matmul</span><span>   codex</span></div><div class="ln"><span>  ◐ api-docs     gemini</span></div></div></div>
+        <p>颜色不可用时依靠行首 ▌、加粗与下划线（SGR 1 / 4）。周边变暗改用 SGR 2 faint，终端不支持时省略变暗，保留其余编码。</p></div>
+      <div class="var"><h5><code>C</code>窄屏堆叠</h5><p>宽度不足 100 列时收起预览区，区域纵向排列，只使用 <code>⌃↑</code> <code>⌃↓</code> 跨区；<code>⇥</code> 顺序保持不变。</p></div>
+      <div class="var"><h5><code>D</code>鼠标兼容</h5><p>点击会移动焦点并与键盘焦点同步；悬停只显示下划线，不改变焦点，避免鼠标位置与键盘焦点同时高亮。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>焦点移动即时生效，不做过渡动画，连续按键时反馈不滞后。</li>
+        <li>行首标识列常驻占位（未聚焦时为空格），焦点移动时文字不左右跳动。</li>
+        <li>"变暗"用前景降亮实现（SGR 2 或 256 色灰阶），不依赖终端不支持的透明度。</li>
+        <li><code>⌃</code>+方向键被系统占用时（如 macOS 切换桌面），提供 <code>⌥</code>+方向键作为等价键，并在首次检测到冲突时提示。</li>
+        <li>焦点移出可视范围时自动滚动，保证焦点行上下各留 2 行上下文。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>只用颜色表示焦点。</li>
+        <li>搜索匹配行、多选行与焦点行使用同样的背景，出现"两个焦点"。</li>
+        <li>弹层打开时方向键仍能移动背后的列表。</li>
+        <li>焦点色覆盖状态字形的颜色，导致状态不可读。</li>
+      </ul></div>
+    </div>
+    <div class="tbl spec"><table>
+      <thead><tr><th>参数</th><th>规范</th></tr></thead>
+      <tbody>
+        <tr><td>焦点背景</td><td>只提亮不着色，默认深色主题下与底色亮度差约 6%～10%；高对比模式改为反显。</td></tr>
+        <tr><td>文字</td><td>焦点项正文提亮一级并加粗；非焦点区域降为 dim；模态时背景区域降为 faint。</td></tr>
+        <tr><td>行首标识</td><td>项目焦点 <code>▌</code> 强调色；区域焦点 <code>▍</code> 强调色；记忆位置 <code>▏</code> faint。均占 1 列。</td></tr>
+        <tr><td>⇥ 顺序</td><td>列表 → 指令台输入 → agent → 模型 → 目录 → 待处理条（出现时）→ 列表。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<!-- ============ P07 KEY HINTS ============ -->
+<article data-view="p07" hidden>
+  <div class="eyebrow"><span><b>P07</b> · 交互基座</span><span>08 / 10</span></div>
+  <h1>情境快捷键栏</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 交互基座</span><span>Contextual Key Hints</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>键盘驱动的终端产品底部，紧贴指令台下方，在列表、输入、选择器、搜索等不同焦点间持续提示可用操作。</dd></div>
+      <div><dt>为…设计</dt><dd>为降低快捷键的记忆负担而设计，让新手边用边学，熟手一眼确认。</dd></div>
+      <div><dt>解决问题</dt><dd>快捷键数量多、不同焦点下可用键不同，新手无从下手；静态的完整列表又让熟手被冗余信息干扰。</dd></div>
+      <div><dt>区别</dt><dd>和 <code>?</code> 打开的完整帮助页相比，快捷键栏只显示当前焦点下最常用的 5～7 个操作，并随焦点实时切换；帮助页是兜底的完整参考。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>在当前这个位置，我能按什么键、按下去会发生什么？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>只说当下可做的事</td><td>内容由当前焦点决定，不可用的键不出现，避免"按了没反应"。</td></tr>
+        <tr><td>高频在前，按宽截断</td><td>按使用频率排序，宽度不够时从右侧截断，末尾始终保留 <code>? 更多</code>。</td></tr>
+        <tr><td>键与动作分层</td><td>键名用正常亮度，动作描述用 dim 灰，视线可以只扫键名。</td></tr>
+        <tr><td>动作写后果</td><td>描述按下后会发生什么，例如"发送并进入"而不是"确认"，尤其当这个键会离开当前视图时。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成 · 四种焦点下的内容</h3>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="dim">列表    </span><span class="mk">1</span><span class="acc">● LIST </span><span>  </span><span class="mk">2</span><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">space</span><span class="dim"> 预览  </span><span class="key">o</span><span class="dim"> 续写  </span><span class="key">f</span><span class="dim"> 派生  </span><span class="key">/</span><span class="dim"> 搜索  </span><span class="mk">3</span><span class="key">?</span><span class="dim"> 更多</span></div>
+      <div class="ln"><span class="dim">输入    </span><span class="acc">› INPUT</span><span>  </span><span class="key">⏎</span><span class="dim"> 发送并进入  </span><span class="key">⌥⏎</span><span class="dim"> 后台发送  </span><span class="key">⇥</span><span class="dim"> agent/模型  </span><span class="key">⌃↑</span><span class="dim"> 列表  </span><span class="key">⎋</span><span class="dim"> 退出</span></div>
+      <div class="ln"><span class="dim">选择器  </span><span class="acc">▾ PICK </span><span>  </span><span class="key">↑↓</span><span class="dim"> 选择  </span><span class="key">space</span><span class="dim"> 多选  </span><span class="key">⏎</span><span class="dim"> 确认  </span><span class="key">⎋</span><span class="dim"> 取消</span></div>
+      <div class="ln"><span class="dim">有待处理</span><span class="mk">4</span><span class="o">◆ ⌃] 待处理 2</span><span>  </span><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">space</span><span class="dim"> 预览  </span><span class="key">/</span><span class="dim"> 搜索  </span><span class="key">?</span><span class="dim"> 更多</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>焦点指示</b><p>最左侧用字形 + 短词标出当前焦点区域，与区域标题、指令台边框的亮暗同步变化（焦点规则见 P06）。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>键位组</b><p>"键名 + 空格 + 动作"为一组，组间用两个空格分隔，不使用竖线。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>兜底入口</b><p><code>? 更多</code> 始终在最右侧，打开完整帮助页，<code>⇥</code> 可切换到全部按键。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>插队提示</b><p>注意力队列不为空时，<code>⌃]</code> 以状态色插到最前，替换掉频率最低的一项。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>交互说明</h3>
+    <div class="step">
+      <h4><code>01</code>随焦点切换，宽度不足时截断</h4>
+      <div class="pair">
+        <div><p class="cap">120 列</p><div class="term sm"><div class="term-in"><div class="ln"><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">space</span><span class="dim"> 预览  </span><span class="key">o</span><span class="dim"> 续写  </span><span class="key">f</span><span class="dim"> 派生  </span><span class="key">/</span><span class="dim"> 搜索  </span><span class="key">?</span><span class="dim"> 更多</span></div></div></div></div>
+        <div><p class="cap">60 列 · 从右截断，保留 ? 更多</p><div class="term sm"><div class="term-in"><div class="ln"><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">space</span><span class="dim"> 预览  </span><span class="key">?</span><span class="dim"> 更多</span></div></div></div></div>
+      </div>
+      <p>焦点切换时快捷键栏直接替换内容，不做动画，避免底部频繁闪动。截断以"组"为单位，不拆开键名和动作。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>完整</h5><p>新用户默认。显示焦点指示和 5～7 组键位。</p></div>
+      <div class="var"><h5><code>B</code>精简</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="key">⏎</span><span class="dim"> 进入  </span><span class="key">?</span><span class="dim"> 更多</span></div></div></div>
+        <p>某个键被使用超过 20 次后从栏中移除，只保留尚未熟悉的键。可在设置中关闭自动精简。</p></div>
+      <div class="var"><h5><code>C</code>隐藏</h5><p>熟手可完全隐藏，<code>?</code> 仍可打开帮助。待处理插队提示在隐藏时改为显示在面包屑中。</p></div>
+      <div class="var"><h5><code>D</code>ASCII 键名</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="key">enter</span><span class="dim"> 进入  </span><span class="key">tab</span><span class="dim"> agent  </span><span class="key">esc</span><span class="dim"> 退出  </span><span class="key">C-q</span><span class="dim"> 返回</span></div></div></div>
+        <p>与图标降级（P09）同步：处于第三级"基础字符码"时，⏎ ⇥ ⎋ ⌃ 等键名符号一并换成 ASCII 写法。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="tbl spec"><table>
+      <thead><tr><th>参数</th><th>规范</th></tr></thead>
+      <tbody>
+        <tr><td>键名符号</td><td><code>⏎</code> 回车 · <code>⇥</code> Tab · <code>⎋</code> Esc · <code>⌃</code> Ctrl · <code>⌥</code> Alt/Option · <code>⇧</code> Shift · <code>↑↓</code> 方向，全产品统一。</td></tr>
+        <tr><td>动作文案</td><td>2～5 个汉字，动词开头，写后果；会离开当前视图的动作必须体现（"发送并进入"）。</td></tr>
+        <tr><td>数量</td><td>每种焦点 5～7 组，含 <code>? 更多</code>。</td></tr>
+        <tr><td>位置</td><td>终端最后一行，单行，不换行。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<!-- ============ P07 ============ -->
+<article data-view="p08" hidden>
+  <div class="eyebrow"><span><b>P08</b> · 视觉语言</span><span>09 / 10</span></div>
+  <h1>字符码装饰体系</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 视觉语言</span><span>Glyph Ornament</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>终端产品的品牌表达、区域划分、加载与空状态等需要视觉修饰的位置。</dd></div>
+      <div><dt>为…设计</dt><dd>为在不依赖图片和大面积色块的前提下，营造简洁、有质感的终端视觉而设计。</dd></div>
+      <div><dt>解决问题</dt><dd>TUI 常见的边框层层嵌套、色块拥挤、看起来像日志输出的廉价感；以及多处装饰风格不一致。</dd></div>
+      <div><dt>区别</dt><dd>和 agent-deck 等用彩色边框与背景块区分区域的做法相比，CANNBot 以 Unicode 字符（框线、盲文点阵、几何符号、ASCII 字标）作为装饰与结构的唯一材料，颜色只用于焦点和状态。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>终端里没有图片和阴影，怎样让界面既有辨识度又不显得拥挤？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>字符即材料</td><td>结构、状态、品牌都由同一套字符构成，每个字符有固定职责，不混用。</td></tr>
+        <tr><td>留白先于边框</td><td>能用空行和对齐区分的区域不加框。边框只给可交互容器：指令台和弹出层。</td></tr>
+        <tr><td>灰阶分层，单色强调</td><td>四级灰阶承担信息层级，强调色只出现在焦点与品牌字标上，状态色只出现在状态字形上。</td></tr>
+        <tr><td>动态字符只表达真实活动</td><td>spinner、扫描、点阵进度只在系统确实在工作时出现，不做纯装饰动画。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成 · 空状态示例</h3>
+    <div class="term"><div class="term-in">
+      <div class="ln"> </div>
+      <div class="ln"><span>      </span><span class="mk">1</span><span class="acc b">┌─┐┌─┐┌┐┌┌┐┌┌┐ ┌─┐┌┬┐</span></div>
+      <div class="ln"><span>         </span><span class="acc b">│  ├─┤│││││││├┴┐│ │ │ </span></div>
+      <div class="ln"><span>         </span><span class="acc b">└─┘┴ ┴┘└┘┘└┘└─┘└─┘ ┴ </span></div>
+      <div class="ln"><span>         </span><span class="dim">多 Agent 终端工作台 · v0.4</span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span>      </span><span class="mk">2</span><span class="dim">┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄</span></div>
+      <div class="ln"><span>         </span><span class="g">●</span><span class="dim"> claude   </span><span class="g">●</span><span class="dim"> codex   </span><span class="g">●</span><span class="dim"> gemini   ⊘ opencode</span></div>
+      <div class="ln"><span>         </span><span class="dim">还没有会话。在下方输入任务，⏎ 交给 agent。</span></div>
+      <div class="ln"> </div>
+      <div class="ln"><span class="mk">3</span><span class="bx on">╭─ claude ▾ ─ sonnet-5.5 ▾ </span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on"> ~/cann ─╮</span></div>
+      <div class="ln"><span class="bx on">  │ </span><span class="acc">› </span><span class="cur"> </span><span class="fill sp"></span><span class="bx on">│</span></div>
+      <div class="ln"><span class="bx on">  ╰</span><span class="fill" style="color:var(--t-acc)"></span><span class="bx on">╯</span></div>
+      <div class="ln"><span class="mk">4</span><span class="acc">› INPUT</span><span>  </span><span class="key">⏎</span><span class="dim"> 发送并进入  </span><span class="key">⇥</span><span class="dim"> agent  </span><span class="key">?</span><span class="dim"> 帮助</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>字标</b><p>由框线字符拼成的 3 行字标，只出现在启动与空状态。有会话后收为一行 <code>⌁ CANNBot</code>。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>虚线分隔</b><p><code>┄</code> 用于内容分隔，比实线轻一级；实线 <code>─</code> 只用于交互容器边框。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>圆角容器</b><p><code>╭ ╮ ╰ ╯</code> 圆角框线是唯一的容器形态，全产品只用于指令台与弹出层。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>焦点字形</b><p><code>›</code> <code>●</code> <code>▾</code> 标识焦点类型，与强调色配合使用。</p></div></div>
+    </div>
+
+    <h3><span class="k">3.2</span>字符职责表</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>职责</th><th>字符</th><th>使用位置</th></tr></thead>
+      <tbody>
+        <tr><td>品牌</td><td><code>⌁</code> · 框线字标</td><td>摘要栏、启动页、空状态</td></tr>
+        <tr><td>容器</td><td><code>╭ ╮ ╰ ╯ ─ │</code></td><td>指令台、选择器、帮助页</td></tr>
+        <tr><td>分隔</td><td><code>┄</code> · <code>·</code></td><td>面包屑下方、元信息之间</td></tr>
+        <tr><td>结构</td><td><code>▾ ▸ │ ├ └</code></td><td>分组折叠、派生关系</td></tr>
+        <tr><td>焦点与方向</td><td><code>› ▌ ◂ ↩ →</code></td><td>输入提示符、选中行、返回、续写目标</td></tr>
+        <tr><td>状态</td><td><code>⠋ ◆ ◐ ✕ ✓ ○ ◌ ⊘</code></td><td>见 P04</td></tr>
+        <tr><td>进度与活跃</td><td><code>░▒▓</code> · <code>▁▂▃▄▅▆▇</code></td><td>启动转场、会话活跃度迷你图</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><span class="k">3.3</span>字符码映射表</h3>
+    <p>供开发查询的完整字符清单，覆盖 P03–P09 中出现的所有装饰、结构、状态与键位字符。常量名建议直接作为代码里的字形表 key；L1 PUA 与 L3 ASCII 两列和 P09 的降级方案一致，同一个常量在三级之间切换。</p>
+    <div class="gtools">
+      <input id="gq" type="search" placeholder="搜索字符、码位、常量名或用途，如 2570 / BOX / 审批" aria-label="筛选字符映射表" autocomplete="off" spellcheck="false">
+      <button type="button" id="gjson">复制为 JSON</button>
+      <span class="st" id="gst" role="status" aria-live="polite">点击任一行复制该字符</span>
+    </div>
+    <div class="tbl"><table class="lvl gmap" id="gmap">
+      <thead><tr><th>字符</th><th>码位</th><th>常量名</th><th>Unicode 名称</th><th>宽度</th><th>L1 PUA</th><th>L3 ASCII</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="8">品牌</td></tr>
+        <tr><td class="tc"><span class="acc">⌁</span></td><td class="cp">U+2301</td><td class="cn">BRAND</td><td class="un">ELECTRIC ARROW</td><td class="w">1</td><td class="cp">U+E920</td><td class="tc as">&gt;</td><td>单行字标、摘要栏</td></tr>
+        <tr class="grp"><td colspan="8">品牌 · 框线字标</td></tr>
+        <tr><td class="tc">┌</td><td class="cp">U+250C</td><td class="cn">LOGO_TL</td><td class="un">BOX DRAWINGS LIGHT DOWN AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>启动页 3 行字标</td></tr>
+        <tr><td class="tc">┐</td><td class="cp">U+2510</td><td class="cn">LOGO_TR</td><td class="un">BOX DRAWINGS LIGHT DOWN AND LEFT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">└</td><td class="cp">U+2514</td><td class="cn">LOGO_BL</td><td class="un">BOX DRAWINGS LIGHT UP AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">┘</td><td class="cp">U+2518</td><td class="cn">LOGO_BR</td><td class="un">BOX DRAWINGS LIGHT UP AND LEFT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">┬</td><td class="cp">U+252C</td><td class="cn">LOGO_T</td><td class="un">BOX DRAWINGS LIGHT DOWN AND HORIZONTAL</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">┴</td><td class="cp">U+2534</td><td class="cn">LOGO_B</td><td class="un">BOX DRAWINGS LIGHT UP AND HORIZONTAL</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">├</td><td class="cp">U+251C</td><td class="cn">LOGO_L</td><td class="un">BOX DRAWINGS LIGHT VERTICAL AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr><td class="tc">┤</td><td class="cp">U+2524</td><td class="cn">LOGO_R</td><td class="un">BOX DRAWINGS LIGHT VERTICAL AND LEFT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td></td></tr>
+        <tr class="grp"><td colspan="8">容器</td></tr>
+        <tr><td class="tc">╭</td><td class="cp">U+256D</td><td class="cn">BOX_TL</td><td class="un">BOX DRAWINGS LIGHT ARC DOWN AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>指令台、弹出层左上角</td></tr>
+        <tr><td class="tc">╮</td><td class="cp">U+256E</td><td class="cn">BOX_TR</td><td class="un">BOX DRAWINGS LIGHT ARC DOWN AND LEFT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>右上角</td></tr>
+        <tr><td class="tc">╰</td><td class="cp">U+2570</td><td class="cn">BOX_BL</td><td class="un">BOX DRAWINGS LIGHT ARC UP AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>左下角</td></tr>
+        <tr><td class="tc">╯</td><td class="cp">U+256F</td><td class="cn">BOX_BR</td><td class="un">BOX DRAWINGS LIGHT ARC UP AND LEFT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>右下角</td></tr>
+        <tr><td class="tc">─</td><td class="cp">U+2500</td><td class="cn">BOX_H</td><td class="un">BOX DRAWINGS LIGHT HORIZONTAL</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">-</td><td>水平边（仅交互容器）</td></tr>
+        <tr><td class="tc">│</td><td class="cp">U+2502</td><td class="cn">BOX_V</td><td class="un">BOX DRAWINGS LIGHT VERTICAL</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">|</td><td>垂直边</td></tr>
+        <tr class="grp"><td colspan="8">分隔</td></tr>
+        <tr><td class="tc"><span class="dim">┄</span></td><td class="cp">U+2504</td><td class="cn">RULE_DASH</td><td class="un">BOX DRAWINGS LIGHT TRIPLE DASH HORIZONTAL</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">-</td><td>内容分隔，比实线轻一级</td></tr>
+        <tr><td class="tc"><span class="dim">·</span></td><td class="cp">U+00B7</td><td class="cn">SEP_DOT</td><td class="un">MIDDLE DOT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">.</td><td>元信息之间</td></tr>
+        <tr class="grp"><td colspan="8">结构</td></tr>
+        <tr><td class="tc">▾</td><td class="cp">U+25BE</td><td class="cn">FOLD_OPEN</td><td class="un">BLACK DOWN-POINTING SMALL TRIANGLE</td><td class="w">1</td><td class="cp">U+E913</td><td class="tc as">v</td><td>分组展开、下拉选择器</td></tr>
+        <tr><td class="tc">▸</td><td class="cp">U+25B8</td><td class="cn">FOLD_CLOSED</td><td class="un">BLACK RIGHT-POINTING SMALL TRIANGLE</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">&gt;</td><td>分组折叠</td></tr>
+        <tr><td class="tc">├</td><td class="cp">U+251C</td><td class="cn">TREE_MID</td><td class="un">BOX DRAWINGS LIGHT VERTICAL AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E912</td><td class="tc as">|-</td><td>派生关系中间节点</td></tr>
+        <tr><td class="tc">└</td><td class="cp">U+2514</td><td class="cn">TREE_END</td><td class="un">BOX DRAWINGS LIGHT UP AND RIGHT</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">`-</td><td>派生关系末节点</td></tr>
+        <tr class="grp"><td colspan="8">焦点与方向</td></tr>
+        <tr><td class="tc"><span class="acc">›</span></td><td class="cp">U+203A</td><td class="cn">PROMPT</td><td class="un">SINGLE RIGHT-POINTING ANGLE QUOTATION MARK</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">&gt;</td><td>输入提示符</td></tr>
+        <tr><td class="tc"><span class="acc">▌</span></td><td class="cp">U+258C</td><td class="cn">FOCUS_ITEM</td><td class="un">LEFT HALF BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">&gt;</td><td>项目焦点行首标识（L2）</td></tr>
+        <tr><td class="tc"><span class="acc">▍</span></td><td class="cp">U+258D</td><td class="cn">FOCUS_REGION</td><td class="un">LEFT THREE EIGHTHS BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">|</td><td>区域焦点标题前标识（L1）</td></tr>
+        <tr><td class="tc"><span class="dim">▏</span></td><td class="cp">U+258F</td><td class="cn">FOCUS_MEMORY</td><td class="un">LEFT ONE EIGHTH BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">'</td><td>离开区域后的记忆位置</td></tr>
+        <tr><td class="tc">◂</td><td class="cp">U+25C2</td><td class="cn">BACK</td><td class="un">BLACK LEFT-POINTING SMALL TRIANGLE</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">&lt;</td><td>面包屑返回</td></tr>
+        <tr><td class="tc">↩</td><td class="cp">U+21A9</td><td class="cn">RETURN_TO</td><td class="un">LEFTWARDS ARROW WITH HOOK</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">&lt;-</td><td>返回目标提示</td></tr>
+        <tr><td class="tc">→</td><td class="cp">U+2192</td><td class="cn">CONTINUE_TO</td><td class="un">RIGHTWARDS ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">-&gt;</td><td>续写目标</td></tr>
+        <tr class="grp"><td colspan="8">状态</td></tr>
+        <tr><td class="tc"><span class="g">⠋</span></td><td class="cp">U+280B</td><td class="cn">ST_RUN</td><td class="un">BRAILLE PATTERN DOTS-124</td><td class="w">1</td><td class="cp">U+E900</td><td class="tc as">| / - \ · 静态 *</td><td>运行中，10 帧 spinner 首帧</td></tr>
+        <tr><td class="tc"><span class="o">◆</span></td><td class="cp">U+25C6</td><td class="cn">ST_APPROVE</td><td class="un">BLACK DIAMOND</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E901</td><td class="tc as">!</td><td>待审批</td></tr>
+        <tr><td class="tc"><span class="y">◐</span></td><td class="cp">U+25D0</td><td class="cn">ST_WAIT</td><td class="un">CIRCLE WITH LEFT HALF BLACK</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E902</td><td class="tc as">?</td><td>等待输入</td></tr>
+        <tr><td class="tc"><span class="r">✕</span></td><td class="cp">U+2715</td><td class="cn">ST_ERROR</td><td class="un">MULTIPLICATION X</td><td class="w">1</td><td class="cp">U+E903</td><td class="tc as">x</td><td>出错</td></tr>
+        <tr><td class="tc"><span class="g">✓</span></td><td class="cp">U+2713</td><td class="cn">ST_DONE</td><td class="un">CHECK MARK</td><td class="w">1</td><td class="cp">U+E904</td><td class="tc as">+</td><td>已完成未读</td></tr>
+        <tr><td class="tc"><span class="dim">○</span></td><td class="cp">U+25CB</td><td class="cn">ST_IDLE</td><td class="un">WHITE CIRCLE</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E905</td><td class="tc as">-</td><td>空闲</td></tr>
+        <tr><td class="tc"><span class="dim">◌</span></td><td class="cp">U+25CC</td><td class="cn">ST_STARTING</td><td class="un">DOTTED CIRCLE</td><td class="w">1</td><td class="cp">U+E906</td><td class="tc as">.</td><td>启动中</td></tr>
+        <tr><td class="tc"><span class="dim">⊘</span></td><td class="cp">U+2298</td><td class="cn">ST_UNAVAILABLE</td><td class="un">CIRCLED DIVISION SLASH</td><td class="w">1</td><td class="cp">U+E907</td><td class="tc as">~</td><td>不可用</td></tr>
+        <tr><td class="tc"><span class="g">●</span></td><td class="cp">U+25CF</td><td class="cn">ST_AVAILABLE</td><td class="un">BLACK CIRCLE</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">*</td><td>agent 可用（空状态一览）</td></tr>
+        <tr class="grp"><td colspan="8">Spinner 帧序列</td></tr>
+        <tr><td class="tc"><span class="g">⠙</span></td><td class="cp">U+2819</td><td class="cn">SPIN[1]</td><td class="un">BRAILLE PATTERN DOTS-145</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠹</span></td><td class="cp">U+2839</td><td class="cn">SPIN[2]</td><td class="un">BRAILLE PATTERN DOTS-1456</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠸</span></td><td class="cp">U+2838</td><td class="cn">SPIN[3]</td><td class="un">BRAILLE PATTERN DOTS-456</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠼</span></td><td class="cp">U+283C</td><td class="cn">SPIN[4]</td><td class="un">BRAILLE PATTERN DOTS-3456</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠴</span></td><td class="cp">U+2834</td><td class="cn">SPIN[5]</td><td class="un">BRAILLE PATTERN DOTS-356</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠦</span></td><td class="cp">U+2826</td><td class="cn">SPIN[6]</td><td class="un">BRAILLE PATTERN DOTS-236</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠧</span></td><td class="cp">U+2827</td><td class="cn">SPIN[7]</td><td class="un">BRAILLE PATTERN DOTS-1236</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠇</span></td><td class="cp">U+2807</td><td class="cn">SPIN[8]</td><td class="un">BRAILLE PATTERN DOTS-123</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr><td class="tc"><span class="g">⠏</span></td><td class="cp">U+280F</td><td class="cn">SPIN[9]</td><td class="un">BRAILLE PATTERN DOTS-1234</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">| / - \</td><td>运行中动画，110ms/帧</td></tr>
+        <tr class="grp"><td colspan="8">对象</td></tr>
+        <tr><td class="tc">◈</td><td class="cp">U+25C8</td><td class="cn">OBJ_AGENT</td><td class="un">WHITE DIAMOND CONTAINING BLACK SMALL DIAMOND</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E910</td><td class="tc as">@</td><td>Agent 标识</td></tr>
+        <tr><td class="tc">▣</td><td class="cp">U+25A3</td><td class="cn">OBJ_MODEL</td><td class="un">WHITE SQUARE CONTAINING BLACK SMALL SQUARE</td><td class="w"><span class="amb">A</span></td><td class="cp">U+E911</td><td class="tc as">#</td><td>模型标识</td></tr>
+        <tr class="grp"><td colspan="8">进度与活跃</td></tr>
+        <tr><td class="tc"><span class="dim">░</span></td><td class="cp">U+2591</td><td class="cn">SHADE_1</td><td class="un">LIGHT SHADE</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">.</td><td>启动转场 25%</td></tr>
+        <tr><td class="tc"><span class="dim">▒</span></td><td class="cp">U+2592</td><td class="cn">SHADE_2</td><td class="un">MEDIUM SHADE</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">:</td><td>启动转场 50%</td></tr>
+        <tr><td class="tc"><span class="dim">▓</span></td><td class="cp">U+2593</td><td class="cn">SHADE_3</td><td class="un">DARK SHADE</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">#</td><td>启动转场 75%</td></tr>
+        <tr><td class="tc"><span class="dim">█</span></td><td class="cp">U+2588</td><td class="cn">SHADE_4</td><td class="un">FULL BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">#</td><td>启动转场 100% / 迷你图峰值</td></tr>
+        <tr><td class="tc"><span class="dim">▁</span></td><td class="cp">U+2581</td><td class="cn">SPARK_1</td><td class="un">LOWER ONE EIGHTH BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">_</td><td>活跃度迷你图第 1 级</td></tr>
+        <tr><td class="tc"><span class="dim">▂</span></td><td class="cp">U+2582</td><td class="cn">SPARK_2</td><td class="un">LOWER ONE QUARTER BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">.</td><td>活跃度迷你图第 2 级</td></tr>
+        <tr><td class="tc"><span class="dim">▃</span></td><td class="cp">U+2583</td><td class="cn">SPARK_3</td><td class="un">LOWER THREE EIGHTHS BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">-</td><td>活跃度迷你图第 3 级</td></tr>
+        <tr><td class="tc"><span class="dim">▄</span></td><td class="cp">U+2584</td><td class="cn">SPARK_4</td><td class="un">LOWER HALF BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">~</td><td>活跃度迷你图第 4 级</td></tr>
+        <tr><td class="tc"><span class="dim">▅</span></td><td class="cp">U+2585</td><td class="cn">SPARK_5</td><td class="un">LOWER FIVE EIGHTHS BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">=</td><td>活跃度迷你图第 5 级</td></tr>
+        <tr><td class="tc"><span class="dim">▆</span></td><td class="cp">U+2586</td><td class="cn">SPARK_6</td><td class="un">LOWER THREE QUARTERS BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">+</td><td>活跃度迷你图第 6 级</td></tr>
+        <tr><td class="tc"><span class="dim">▇</span></td><td class="cp">U+2587</td><td class="cn">SPARK_7</td><td class="un">LOWER SEVEN EIGHTHS BLOCK</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">*</td><td>活跃度迷你图第 7 级</td></tr>
+        <tr class="grp"><td colspan="8">键位提示</td></tr>
+        <tr><td class="tc">⏎</td><td class="cp">U+23CE</td><td class="cn">KEY_ENTER</td><td class="un">RETURN SYMBOL</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">Enter</td><td>发送 / 确认</td></tr>
+        <tr><td class="tc">⇥</td><td class="cp">U+21E5</td><td class="cn">KEY_TAB</td><td class="un">RIGHTWARDS ARROW TO BAR</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">Tab</td><td>顺序切换焦点</td></tr>
+        <tr><td class="tc">⇧</td><td class="cp">U+21E7</td><td class="cn">KEY_SHIFT</td><td class="un">UPWARDS WHITE ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">S-</td><td>组合键前缀</td></tr>
+        <tr><td class="tc">⌃</td><td class="cp">U+2303</td><td class="cn">KEY_CTRL</td><td class="un">UP ARROWHEAD</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">C-</td><td>组合键前缀</td></tr>
+        <tr><td class="tc">⌥</td><td class="cp">U+2325</td><td class="cn">KEY_ALT</td><td class="un">OPTION KEY</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">M-</td><td>组合键前缀</td></tr>
+        <tr><td class="tc">⎋</td><td class="cp">U+238B</td><td class="cn">KEY_ESC</td><td class="un">BROKEN CIRCLE WITH NORTHWEST ARROW</td><td class="w">1</td><td class="cp"><span class="muted">—</span></td><td class="tc as">Esc</td><td>逐层退出</td></tr>
+        <tr><td class="tc">↑</td><td class="cp">U+2191</td><td class="cn">KEY_UP</td><td class="un">UPWARDS ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">Up</td><td></td></tr>
+        <tr><td class="tc">↓</td><td class="cp">U+2193</td><td class="cn">KEY_DOWN</td><td class="un">DOWNWARDS ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">Dn</td><td></td></tr>
+        <tr><td class="tc">←</td><td class="cp">U+2190</td><td class="cn">KEY_LEFT</td><td class="un">LEFTWARDS ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">Lt</td><td></td></tr>
+        <tr><td class="tc">→</td><td class="cp">U+2192</td><td class="cn">KEY_RIGHT</td><td class="un">RIGHTWARDS ARROW</td><td class="w"><span class="amb">A</span></td><td class="cp"><span class="muted">—</span></td><td class="tc as">Rt</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">宽度列取自 Unicode East Asian Width：<code>1</code> 为窄字符；<span class="amb">A</span> 为歧义宽度，在 CJK 语言环境或开启"歧义字符按宽字符显示"的终端里会占 2 列，需按 P09 的宽度探测结果统一补齐到图标格宽。PUA 码位为示例分配，以实际字体为准。</p>
+
+    <h3><span class="k">3.4</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>启动 / 空状态</h5><p>3 行字标 + 可用 agent 一览 + 一句引导，视觉重心在中上部，向下引导到指令台。</p></div>
+      <div class="var"><h5><code>B</code>工作态</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="acc b">⌁ CANNBot</span><span class="dim">  6 sessions</span><span class="fill sp"></span><span class="g">⠋ 2</span><span class="o">  ◆ 1</span></div></div></div>
+        <p>字标收为单行，装饰让位于信息，只保留 <code>⌁</code> 作为品牌记忆点。</p></div>
+      <div class="var"><h5><code>C</code>活跃度迷你图</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="g">⠋ </span><span>ops-add      </span><span class="dim">▁▂▅▇▆▃▂▅▇█▆▄</span></div><div class="ln"><span class="dim">○ changelog    ▃▂▁▁            </span></div></div></div>
+        <p>宽屏下在摘要前显示近 12 个时间窗的输出量，帮助判断 agent 是否卡住。</p></div>
+      <div class="var"><h5><code>D</code>ASCII 降级</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span class="acc">+- claude v - sonnet v ----------+</span></div><div class="ln"><span class="acc">| &gt; </span><span class="dim">输入任务</span></div></div></div>
+        <p>框线降为 <code>+ - |</code>，盲文 spinner 降为 <code>| / - \</code>，层级关系不变。图标同步降级，见 P09。</p></div>
+    </div>
+
+    <h3><span class="k">3.5</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>每个字符只承担一种职责，例如 <code>─</code> 只用于容器边框。</li>
+        <li>灰阶固定四级：正文、次要（dim）、分隔（faint）、背景。</li>
+        <li>在 JetBrains Mono、SF Mono、Cascadia、Menlo 下检查框线是否连续、宽度是否为单字符。</li>
+        <li>字标与装饰在窄屏下优先删除，信息保留。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>边框嵌套超过一层。</li>
+        <li>使用 emoji 作为图标，宽度在不同终端不一致。</li>
+        <li>用大面积背景色块划分区域；背景提亮只留给焦点反馈（见 P06）。</li>
+        <li>在列表、面包屑里同时使用强调色和状态色修饰同一元素。</li>
+      </ul></div>
+    </div>
+  </section>
+</article>
+
+<!-- ============ P09 ICON FALLBACK ============ -->
+<article data-view="p09" hidden>
+  <div class="eyebrow"><span><b>P09</b> · 视觉语言</span><span>10 / 10</span></div>
+  <h1>图标三级降级</h1>
+  <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>Icon Fallback</span><span>更新 2026/11/27</span></div>
+
+  <section>
+    <div class="secno">01</div>
+    <h2>场景定义</h2>
+    <dl class="scene">
+      <div><dt>常用于</dt><dd>CLI 运行在不同终端、字体、系统版本与连接方式（本地终端、IDE 内置终端、SSH、旧版 Windows 控制台、CI 日志）下，需要稳定显示状态、agent、模型等图标的场景。</dd></div>
+      <div><dt>为…设计</dt><dd>为在表现力与兼容性之间按终端能力取最优而设计：能力强时用切图，能力弱时逐级退到字符。</dd></div>
+      <div><dt>解决问题</dt><dd>切图图标在缺少字体时显示为方块或问号；高级 Unicode 字符在旧终端或中文环境中宽度错乱，导致列对齐崩坏；同一含义在不同环境下表现不一致。</dd></div>
+      <div><dt>区别</dt><dd>和要求用户自行安装 Nerd Font 的方案相比，CANNBot 自带图标字体，把切图放在 Unicode 私有使用区（PUA）供 TUI 调用，同时为每个图标定义"高级字符码"与"基础字符码"两级替身，通过检测与校准自动选择，用户无需配置。</dd></div>
+    </dl>
+    <div class="ask"><b>用户问题</b>无论在哪个终端里打开，图标都能正确显示、含义一致、不破坏对齐吗？</div>
+  </section>
+
+  <section>
+    <div class="secno">02</div>
+    <h2>设计原则</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>设计原则</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>语义恒定，表现分级</td><td>三级形态表达同一含义。降级只损失精致度，不损失信息；形状相近的图标在低级别下以文字标签补足。</td></tr>
+        <tr><td>宽度先于形状</td><td>每一级图标都占用相同的单元宽度（2 列），切换级别时布局不跳动，列对齐不被破坏。</td></tr>
+        <tr><td>检测优先，手动兜底</td><td>启动时自动检测并在首次运行时请用户确认一次；同时提供参数与环境变量覆盖。</td></tr>
+        <tr><td>整套切换，不混用</td><td>同一屏只使用一个级别，避免精致切图与 ASCII 字符混排造成的粗糙感。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="secno">03</div>
+    <h2>设计方案</h2>
+    <h3><span class="k">3.1</span>构成</h3>
+    <p class="muted">同一行会话信息在三个级别下的表现。虚线为名称列起点，三级保持一致。</p>
+    <div class="term"><div class="term-in">
+      <div class="ir"><span><span class="mk">1</span></span><span class="g"><svg class="ic"><use href="#i-run"/></svg></span><span class="gd">ops-add</span><span class="dim"><svg class="ic"><use href="#i-agent"/></svg></span><span class="gd">claude</span><span class="dim"><svg class="ic"><use href="#i-model"/></svg></span><span class="gd">sonnet-5.5</span><span class="t">12m</span><span class="dim">  L1 · PUA 切图</span></div>
+      <div class="ir"><span></span><span class="o"><svg class="ic"><use href="#i-appr"/></svg></span><span class="gd">ops-matmul</span><span class="dim"><svg class="ic"><use href="#i-agent"/></svg></span><span class="gd">codex</span><span class="dim"><svg class="ic"><use href="#i-model"/></svg></span><span class="gd">gpt-5-codex</span><span class="t">3m</span><span></span></div>
+      <div class="ir"><span><span class="mk">2</span></span><span class="g">⠋</span><span class="gd">ops-add</span><span class="dim">◈</span><span class="gd">claude</span><span class="dim">▣</span><span class="gd">sonnet-5.5</span><span class="t">12m</span><span class="dim">  L2 · 高级字符码</span></div>
+      <div class="ir"><span></span><span class="o">◆</span><span class="gd">ops-matmul</span><span class="dim">◈</span><span class="gd">codex</span><span class="dim">▣</span><span class="gd">gpt-5-codex</span><span class="t">3m</span><span></span></div>
+      <div class="ir"><span><span class="mk">3</span></span><span class="g">*</span><span class="gd">ops-add</span><span class="dim">@</span><span class="gd">claude</span><span class="dim">#</span><span class="gd">sonnet-5.5</span><span class="t">12m</span><span class="dim">  L3 · 基础字符码</span></div>
+      <div class="ir"><span></span><span class="o">!</span><span class="gd">ops-matmul</span><span class="dim">@</span><span class="gd">codex</span><span class="dim">#</span><span class="gd">gpt-5-codex</span><span class="t">3m</span><span></span></div>
+      <div class="ln"><span class="mk">4</span><span class="dim">每个图标单元固定 2 列，三级切换时名称、agent、模型列起点不变</span></div>
+    </div></div>
+    <div class="callouts">
+      <div class="co"><div class="n">1</div><div><b>L1 · PUA 切图</b><p>设计稿中的单色矢量图标打包进 CANNBot 内置图标字体，映射到 Unicode 私有使用区码位，由 TUI 以字符方式调用。表现力最高，能表达 agent、模型等没有对应 Unicode 的概念。</p></div></div>
+      <div class="co"><div class="n">2</div><div><b>L2 · 高级字符码</b><p>几何符号、盲文点阵、框线等 Unicode 字符。现代终端与常见等宽字体基本都能显示，无需额外字体。</p></div></div>
+      <div class="co"><div class="n">3</div><div><b>L3 · 基础字符码</b><p>只用 ASCII 可打印字符，适用于旧版 Windows 控制台、串口、非 UTF-8 locale、CI 日志等最低能力环境。</p></div></div>
+      <div class="co"><div class="n">4</div><div><b>等宽单元</b><p>图标 + 补齐空格固定占 2 列。L1 切图按 2 列宽绘制，L2、L3 字符占 1 列再补 1 个空格。</p></div></div>
+    </div>
+
+    <h4 class="sub">图标清单（节选）</h4>
+    <div class="tbl"><table class="lvl">
+      <thead><tr><th>含义</th><th>L1 切图</th><th>PUA 码位</th><th>L2 高级字符</th><th>L3 基础字符</th></tr></thead>
+      <tbody>
+        <tr><td>运行中</td><td class="tc"><span class="g"><svg class="ic"><use href="#i-run"/></svg></span></td><td class="cp">U+E900</td><td class="tc"><span class="g spin">⠋</span></td><td class="tc"><span class="g">*</span></td></tr>
+        <tr><td>待审批</td><td class="tc"><span class="o"><svg class="ic"><use href="#i-appr"/></svg></span></td><td class="cp">U+E901</td><td class="tc"><span class="o">◆</span></td><td class="tc"><span class="o">!</span></td></tr>
+        <tr><td>等待输入</td><td class="tc"><span class="y"><svg class="ic"><use href="#i-wait"/></svg></span></td><td class="cp">U+E902</td><td class="tc"><span class="y">◐</span></td><td class="tc"><span class="y">?</span></td></tr>
+        <tr><td>出错</td><td class="tc"><span class="r"><svg class="ic"><use href="#i-err"/></svg></span></td><td class="cp">U+E903</td><td class="tc"><span class="r">✕</span></td><td class="tc"><span class="r">x</span></td></tr>
+        <tr><td>已完成未读</td><td class="tc"><span class="g"><svg class="ic"><use href="#i-done"/></svg></span></td><td class="cp">U+E904</td><td class="tc"><span class="g">✓</span></td><td class="tc"><span class="g">+</span></td></tr>
+        <tr><td>空闲</td><td class="tc"><span class="dim"><svg class="ic"><use href="#i-idle"/></svg></span></td><td class="cp">U+E905</td><td class="tc"><span class="dim">○</span></td><td class="tc"><span class="dim">-</span></td></tr>
+        <tr><td>启动中</td><td class="tc"><span class="dim"><svg class="ic"><use href="#i-start"/></svg></span></td><td class="cp">U+E906</td><td class="tc"><span class="dim">◌</span></td><td class="tc"><span class="dim">.</span></td></tr>
+        <tr><td>不可用</td><td class="tc"><span class="dim"><svg class="ic"><use href="#i-na"/></svg></span></td><td class="cp">U+E907</td><td class="tc"><span class="dim">⊘</span></td><td class="tc"><span class="dim">~</span></td></tr>
+        <tr><td>Agent</td><td class="tc"><svg class="ic"><use href="#i-agent"/></svg></td><td class="cp">U+E910</td><td class="tc">◈</td><td class="tc">@</td></tr>
+        <tr><td>模型</td><td class="tc"><svg class="ic"><use href="#i-model"/></svg></td><td class="cp">U+E911</td><td class="tc">▣</td><td class="tc">#</td></tr>
+        <tr><td>派生</td><td class="tc"><svg class="ic"><use href="#i-fork"/></svg></td><td class="cp">U+E912</td><td class="tc">├─</td><td class="tc">|-</td></tr>
+        <tr><td>展开</td><td class="tc"><svg class="ic"><use href="#i-fold"/></svg></td><td class="cp">U+E913</td><td class="tc">▾</td><td class="tc">v</td></tr>
+        <tr><td>品牌</td><td class="tc"><span class="acc"><svg class="ic"><use href="#i-brand"/></svg></span></td><td class="cp">U+E920</td><td class="tc"><span class="acc">⌁</span></td><td class="tc"><span class="acc">&gt;</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">L1 列为切图示意，码位为示例分配。</p>
+
+    <h3><span class="k">3.2</span>交互说明</h3>
+    <h4 class="sub" style="margin-top:8px">级别判定流程</h4>
+    <div class="term"><div class="term-in">
+      <div class="ln"><span class="acc">启动</span></div>
+      <div class="ln"><span class="dim"> ├─ </span><span>CANNBOT_ICONS 或 --icons 已指定</span><span class="fill"></span><span class="acc">▶ 使用指定级别</span></div>
+      <div class="ln"><span class="dim"> ├─ </span><span>输出非 TTY（管道、CI 日志）</span><span class="fill"></span><span class="acc">▶ L3 + 文字标签</span></div>
+      <div class="ln"><span class="dim"> ├─ </span><span>当前终端已有校准记录</span><span class="fill"></span><span class="acc">▶ 使用记录的级别</span></div>
+      <div class="ln"><span class="dim"> ├─ </span><span>打印 U+E900，用光标位置报告（CPR）测宽度，符合预期</span><span class="fill"></span><span class="acc">▶ L1，首次进入校准</span></div>
+      <div class="ln"><span class="dim"> ├─ </span><span>locale 为 UTF-8，且 TERM 不是 dumb / linux</span><span class="fill"></span><span class="acc">▶ L2</span></div>
+      <div class="ln"><span class="dim"> └─ </span><span>其他</span><span class="fill"></span><span class="acc">▶ L3</span></div>
+    </div></div>
+
+    <div class="step" style="margin-top:28px">
+      <h4><code>01</code>首次启动校准</h4>
+      <div class="pair">
+        <div><p class="cap">显示对照图标，请用户确认</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc b">⌁ CANNBot</span><span class="dim"> · 图标显示检查</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="dim">  下面的图标显示正常吗？</span></div>
+          <div class="ln"><span>    </span><span class="g"><svg class="ic"><use href="#i-run"/></svg></span><span>   </span><span class="o"><svg class="ic"><use href="#i-appr"/></svg></span><span>   </span><span class="y"><svg class="ic"><use href="#i-wait"/></svg></span><span>   </span><span class="dim"><svg class="ic"><use href="#i-agent"/></svg></span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="key">  y</span><span class="dim"> 正常   </span><span class="key">n</span><span class="dim"> 显示为方块或问号</span></div>
+        </div></div></div>
+        <div><p class="cap">按 n · 降到 L2 并再次确认</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc b">⌁ CANNBot</span><span class="dim"> · 图标显示检查</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="dim">  已切换为字符图标，现在正常吗？</span></div>
+          <div class="ln"><span>    </span><span class="g">⠋</span><span>    </span><span class="o">◆</span><span>    </span><span class="y">◐</span><span>    </span><span class="dim">◈</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="key">  y</span><span class="dim"> 正常   </span><span class="key">n</span><span class="dim"> 仍有异常，改用 ASCII</span></div>
+        </div></div></div>
+      </div>
+      <p>CPR 只能测出字符宽度，无法确认字形是否真的被渲染出来，所以 L1 需要用户确认一次。结果按终端类型写入配置，之后不再询问。整个校准最多两步，不打断首次使用。</p>
+    </div>
+    <div class="step">
+      <h4><code>02</code>环境变化时自动降级</h4>
+      <div class="pair one">
+        <div><p class="cap">通过 SSH 进入没有图标字体的机器</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="acc b">⌁ CANNBot</span><span class="dim">  ssh dev-box</span><span class="fill sp"></span><span class="dim">图标已切换为字符 · --icons 可修改 </span></div>
+          <div class="sr"><span class="dim"> │</span><span class="g">⠋</span><span>ops-add</span><span class="dim">claude</span><span class="dim">sonnet-5.5</span><span class="t">12m</span><span class="dim">运行 pytest -k fp16 …</span></div>
+          <div class="sr"><span class="dim"> │</span><span class="o">◆</span><span>ops-matmul</span><span class="dim">codex</span><span class="dim">gpt-5-codex</span><span class="t">3m</span><span class="dim">请求执行 rm -rf build/</span></div>
+        </div></div></div>
+      </div>
+      <p>检测到新的终端环境（TERM、SSH 会话或 locale 变化）且没有校准记录时，按判定流程自动降级，并在摘要栏右侧提示一次，5 秒后消失。</p>
+    </div>
+    <div class="step">
+      <h4><code>03</code>手动切换与实时预览</h4>
+      <div class="pair one">
+        <div><p class="cap">设置 · 图标方案</p><div class="term sm"><div class="term-in">
+          <div class="ln"><span class="dim">  图标方案   </span><span class="acc">▌</span><span class="fchip">● 切图</span><span>   ○ 字符   ○ ASCII</span></div>
+          <div class="ln"> </div>
+          <div class="ln"><span class="dim">  预览  </span><span class="g"><svg class="ic"><use href="#i-run"/></svg></span><span> ops-add  </span><span class="dim"><svg class="ic"><use href="#i-agent"/></svg> claude  <svg class="ic"><use href="#i-model"/></svg> sonnet-5.5</span></div>
+          <div class="ln"><span class="dim">  ← → 切换   ⏎ 应用   ⎋ 取消</span></div>
+        </div></div></div>
+      </div>
+      <p>用 <code>← →</code> 在三个级别间切换，下方实时预览一行会话；按 <code>⏎</code> 后整屏同步切换，快捷键栏的键名符号也随之切换（P07 变体 D）。</p>
+    </div>
+
+    <h3><span class="k">3.3</span>变体</h3>
+    <div class="vars">
+      <div class="var"><h5><code>A</code>随安装分发图标字体</h5><p>安装脚本附带图标字体，并提示在终端设置中把它加为回退字体。用户没有设置时停在 L2，不影响使用。</p></div>
+      <div class="var"><h5><code>B</code>中文环境的歧义宽度</h5><p>○ ◆ 等几何符号属于 East Asian Ambiguous 宽度，在中文 locale 的部分终端里会占 2 列。检测到这种情况时，L2 改用宽度明确的字符，或整体按 2 列排版。</p></div>
+      <div class="var"><h5><code>C</code>非 TTY 输出</h5>
+        <div class="term"><div class="term-in"><div class="ln"><span>[RUN] ops-add     claude  12m</span></div><div class="ln"><span>[ASK] api-docs    gemini   8m</span></div></div></div>
+        <p>输出到管道或 CI 日志时使用 L3，并追加方括号文字标签，日志可以直接用 grep 过滤。</p></div>
+      <div class="var"><h5><code>D</code>屏幕阅读器</h5><p>开启 <code>--a11y</code> 时图标替换为简短文字（运行中、待审批），装饰字符不输出，避免被逐个朗读。</p></div>
+    </div>
+
+    <h3><span class="k">3.4</span>设计指导</h3>
+    <div class="dd">
+      <div class="yes"><h5>✓ 推荐</h5><ul>
+        <li>维护一份图标清单作为唯一来源，每项包含名称、PUA 码位、L2 字符、L3 字符、文字标签。</li>
+        <li>新增图标必须三级齐全才能合入。</li>
+        <li>PUA 码位集中在一段连续区间并写入文档；避开 Powerline（U+E0A0–U+E0D4）等常见占用段，发布前与 Nerd Fonts 码位表核对冲突。</li>
+        <li>切图按 16×16 网格绘制，单色、无渐变、线宽一致，在 em 框内垂直居中，与中文基线对齐。</li>
+      </ul></div>
+      <div class="no"><h5>✕ 避免</h5><ul>
+        <li>用 emoji 作为任何一级的图标，宽度和配色在不同终端不可控。</li>
+        <li>同一屏混用不同级别的图标。</li>
+        <li>降级后只靠颜色区分形状相近的图标（如 ○ 与 ◌）。</li>
+        <li>要求用户必须安装特定字体才能正常使用。</li>
+      </ul></div>
+    </div>
+    <div class="tbl spec"><table>
+      <thead><tr><th>参数</th><th>规范</th></tr></thead>
+      <tbody>
+        <tr><td>图标单元宽度</td><td>2 列：L1 切图按 2 列绘制；L2、L3 为 1 列字符 + 1 个空格。</td></tr>
+        <tr><td>PUA 码位</td><td>示例：U+E900–U+E9FF，状态类 E900 起，对象类 E910 起，品牌类 E920 起。</td></tr>
+        <tr><td>判定优先级</td><td>环境变量 / 参数 &gt; 非 TTY &gt; 校准记录 &gt; 自动探测。</td></tr>
+        <tr><td>覆盖方式</td><td><code>--icons=pua|unicode|ascii</code> 或 <code>CANNBOT_ICONS</code>；<code>NO_COLOR</code> 只影响颜色，不影响图标级别。</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</article>
+
+<nav class="pager" id="pager" aria-label="上一篇与下一篇" style="max-width:880px;margin-left:auto;margin-right:auto"></nav>
+</main>
+</div>
+
+<script>
+(function(){
+  var order=["overview","p01","p02","p03","p04","p05","p06","p07","p08","p09"];
+  var names={overview:"领域总览与设计原则",p01:"常驻指令台",p02:"发送即下钻",p03:"会话舱 · 分组列表",p04:"字形状态语言",p05:"注意力召回队列",p06:"焦点感知与键盘导航",p07:"情境快捷键栏",p08:"字符码装饰体系",p09:"图标三级降级"};
+  var ids={overview:"00",p01:"P01",p02:"P02",p03:"P03",p04:"P04",p05:"P05",p06:"P06",p07:"P07",p08:"P08",p09:"P09"};
+  var arts=document.querySelectorAll("article[data-view]");
+  var links=document.querySelectorAll(".navgrp a");
+  var pager=document.getElementById("pager");
+  function show(){
+    var h=(location.hash||"").slice(1); if(order.indexOf(h)<0) h="overview";
+    arts.forEach(function(a){a.hidden=a.getAttribute("data-view")!==h});
+    links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+h)});
+    var i=order.indexOf(h), html="";
+    if(i>0){var p=order[i-1]; html+='<a href="#'+p+'"><small>← '+ids[p]+'</small>'+names[p]+'</a>';}
+    if(i<order.length-1){var n=order[i+1]; html+='<a href="#'+n+'"><small>'+ids[n]+' →</small>'+names[n]+'</a>';}
+    pager.innerHTML=html;
+    var act=document.querySelector(".navgrp a.on"); if(act&&act.scrollIntoView&&window.innerWidth<=900){act.scrollIntoView({block:"nearest",inline:"center"});}
+  }
+  window.addEventListener("hashchange",function(){show(); window.scrollTo(0,0);});
+  show();
+  // glyph map: filter, copy row, copy JSON
+  var gq=document.getElementById("gq"), gm=document.getElementById("gmap"), gst=document.getElementById("gst");
+  if(gq&&gm){
+    var grows=[].slice.call(gm.tBodies[0].rows);
+    var say=function(t){gst.textContent=t; clearTimeout(say.t); say.t=setTimeout(function(){gst.textContent="点击任一行复制该字符";},2200);};
+    var copy=function(t,msg){
+      var ok=function(){say(msg)}, bad=function(){say("复制失败，请手动选择："+t.slice(0,40))};
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,bad);return;} }catch(e){}
+      try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var r=document.execCommand("copy");document.body.removeChild(ta);r?ok():bad();}catch(e){bad();}
+    };
+    gq.addEventListener("input",function(){
+      var q=gq.value.trim().toLowerCase().replace(/^u\+/,""), cur=null, any=false;
+      grows.forEach(function(r){
+        if(r.classList.contains("grp")){ if(cur) cur.hidden=!any; cur=r; any=false; return; }
+        var hit=!q||r.textContent.toLowerCase().indexOf(q)>=0; r.hidden=!hit; if(hit) any=true;
+      });
+      if(cur) cur.hidden=!any;
+    });
+    gm.addEventListener("click",function(e){
+      var r=e.target.closest("tr"); if(!r||r.classList.contains("grp")||!r.parentNode||r.parentNode.tagName!=="TBODY") return;
+      var c=r.cells[0].textContent, cp=r.cells[1].textContent;
+      copy(c,"已复制 "+c+"  "+cp+"  "+r.cells[2].textContent);
+    });
+    document.getElementById("gjson").addEventListener("click",function(){
+      var o={}; grows.forEach(function(r){ if(r.classList.contains("grp")) return; var n=r.cells[2].textContent; if(o[n]) return;
+        var pua=r.cells[5].textContent.trim(); o[n]={char:r.cells[0].textContent,codepoint:r.cells[1].textContent,pua:pua.indexOf("U+")===0?pua:null,ascii:r.cells[6].textContent}; });
+      copy(JSON.stringify(o,null,2),"已复制 "+Object.keys(o).length+" 个常量的 JSON");
+    });
+  }
+  // braille spinner, only for running glyphs
+  if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    var f="⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏".split(""), k=0;
+    setInterval(function(){k=(k+1)%f.length; document.querySelectorAll(".spin").forEach(function(e,j){e.textContent=f[(k+j*3)%f.length];});},110);
+  }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CANNBot 的体验设计与交互原型。">
+  <title>CANNBot Design Lab</title>
+  <style>
+    :root { color-scheme: light dark; --paper: #f7f7fa; --ink: #20202a; --quiet: #565665; --line: #d4d3dd; --accent: #5841ad; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #17171c; --ink: #f2f0f8; --quiet: #b8b5c5; --line: #44434e; --accent: #bba9ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 Inter, system-ui, sans-serif; }
+    .page { width: min(100% - 3rem, 60rem); margin: auto; }
+    header { display: flex; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    h1 { margin: clamp(3rem, 9vw, 7rem) 0 .5rem; font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: 1.1; letter-spacing: -.05em; }
+    p { margin: .6rem 0; color: var(--quiet); }
+    h2 { margin: 3.5rem 0 1rem; font-size: 1rem; }
+    .entry { display: block; padding: 1.5rem 0; border-block: 1px solid var(--line); text-decoration: none; }
+    .entry strong { display: block; font-size: clamp(1.3rem, 4vw, 1.8rem); color: var(--ink); }
+    .entry span { display: block; color: var(--quiet); margin-top: .25rem; }
+    .entry:hover strong, .entry:focus-visible strong { color: var(--accent); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><span>wangnaiyu</span><a href="https://github.com/wangnaiyu/cannbot-design-lab">GitHub 仓库</a></header>
+    <main>
+      <h1>CANNBot Design Lab</h1>
+      <p>CANNBot 的体验设计与交互原型</p>
+      <h2>设计方案</h2>
+      <a class="entry" href="./design/cannbot-cli-patterns/cannbot-cli-patterns.html">
+        <strong>CANNBot CLI 设计模式 ↗</strong>
+        <span>多 Agent 终端工作台的 9 个交互模式，涵盖任务发起、并行会话管理、键盘导航与终端视觉语言。</span>
+      </a>
+    </main>
+  </div>
+</body>
+</html>
