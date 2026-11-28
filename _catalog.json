@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "vocabulary": {
+    "intents": [
+      {
+        "id": "research",
+        "label": "业务研究",
+        "subs": [
+          {
+            "id": "domain",
+            "label": "领域学习"
+          },
+          {
+            "id": "industry",
+            "label": "行业与竞品"
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "label": "设计方案",
+        "subs": [
+          {
+            "id": "report",
+            "label": "设计报告"
+          },
+          {
+            "id": "demo",
+            "label": "Demo"
+          }
+        ]
+      },
+      {
+        "id": "misc",
+        "label": "其他",
+        "subs": []
+      }
+    ],
+    "topics": [
+      {
+        "id": "multi-agent",
+        "label": "多 Agent 协作"
+      },
+      {
+        "id": "terminal",
+        "label": "终端交互"
+      }
+    ],
+    "gens": []
+  },
+  "entries": [
+    {
+      "id": "cannbot-cli-patterns",
+      "title": "CANNBot CLI 设计模式",
+      "intent": "design",
+      "sub": "report",
+      "summary": "从常驻指令台到会话切换，拆解多 Agent 终端工作台的 9 个设计模式。",
+      "cover": "cover.png",
+      "topics": [
+        "multi-agent",
+        "terminal"
+      ]
+    }
+  ]
+}

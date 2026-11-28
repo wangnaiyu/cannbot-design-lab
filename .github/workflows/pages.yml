@@ -20,7 +20,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          cp -R index.html design "$RUNNER_TEMP/site/"
+          cp -R index.html _catalog.json _shared design "$RUNNER_TEMP/site/"
           cd "$RUNNER_TEMP/site/design/cannbot-cli-patterns"
           cp cannbot-cli-patterns.html index.html
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
