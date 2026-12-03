@@ -55,7 +55,7 @@
       "intent": "design",
       "sub": "report",
       "summary": "从常驻指令台到会话切换，拆解多 Agent 终端工作台的 9 个设计模式。",
-      "cover": "cover.png",
+      "cover": "cover.png?v=bd9267951e26",
       "topics": [
         "multi-agent",
         "terminal"
