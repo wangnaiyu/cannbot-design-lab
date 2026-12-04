@@ -323,7 +323,9 @@
     var tags = el('div', { className: 'card__tags' });
     e.topics.forEach(function (t) { tags.appendChild(el('span', { className: 'tag' + (state.topics.indexOf(t) >= 0 ? ' is-on' : ''), text: topicLabel[t] })); });
     e.gens.forEach(function (g) { tags.appendChild(el('span', { className: 'tag' + (state.gens.indexOf(g) >= 0 ? ' is-on' : ''), text: genLabel[g] })); });
-    return el('li', null, [el('a', { className: 'card', href: hrefOf(e) }, [
+    // Pages 在部署时生成目录入口，本地直接打开时需要原文件名。
+    var href = hrefOf(e) + (location.protocol === 'file:' ? e.id + '.html' : '');
+    return el('li', null, [el('a', { className: 'card', href: href }, [
       cover, kicker, el('h3', { className: 'card__title', text: e.title }),
       e.summary ? el('p', { className: 'card__summary', text: e.summary }) : null, meta, tags
     ])]);
@@ -457,11 +459,23 @@
     ]));
   }
 
+  function loadCatalog() {
+    if (location.protocol === 'file:') {
+      return Promise.resolve().then(function () {
+        return JSON.parse($('offlineCatalog').textContent);
+      });
+    }
+    return fetch(SITE.catalogUrl, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('catalog ' + r.status); return r.json(); });
+  }
+
   function start() {
     initTheme();
     $('githubLink').setAttribute('href', SITE.github);
-    fetch(SITE.catalogUrl, { cache: 'no-cache' })
-      .then(function (r) { if (!r.ok) throw new Error('catalog ' + r.status); return r.json(); })
+    if (location.protocol === 'file:') {
+      document.querySelector('.identity').href = 'https://wangnaiyu.github.io/naiyu.im-site/';
+    }
+    loadCatalog()
       .then(function (cat) {
         if (!cat || cat.schemaVersion !== 1) throw new Error('unsupported catalog');
         normalizeVocabulary(cat);
