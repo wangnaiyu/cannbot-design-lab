@@ -1,30 +1,36 @@
 # CANNBot Design Lab
 
-围绕 CANNBot 多 Agent 终端工作台，整理任务发起、并行会话管理与键盘操作的体验设计。
+CANNBot Design Lab 展示多 Agent 终端工作台的交互设计。你可以通过界面示例，了解开发者如何在同一个终端里使用 Claude Code、Codex 和 Gemini CLI，同时跟进多个任务。
 
-[浏览全部内容 · GitHub Pages](https://wangnaiyu.github.io/cannbot-design-lab/)
+**[浏览 CANNBot Design Lab](https://wangnaiyu.github.io/cannbot-design-lab/)**
 
 ## 设计方案
 
-<!-- README 封面仅用于 Demo；设计报告保留文字入口。 -->
+### [CANNBot CLI 设计模式](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/)
 
-[CANNBot CLI 设计模式](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/) 从一个问题出发：在同一个终端里运行多个编码 Agent 时，开发者如何发起任务、发现需要处理的会话，再回到工作现场？设计稿用 9 个模式说明指令台、会话分组、注意力召回、焦点导航与终端视觉语言，并附上终端界面示例。
+当一个 Agent 正在运行测试，另一个等你审批，而你还在输入下一条任务时，终端怎样提醒你，又不打断输入？
 
-## 本地预览与维护
+这份报告用 9 个设计模式讲解多会话协作。你可以从[领域总览与设计原则](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#overview)开始，也可以直接选择感兴趣的问题。
 
-直接用浏览器打开 [首页](index.html) 或 [CLI 设计模式原稿](design/cannbot-cli-patterns/cannbot-cli-patterns.html)。本地预览使用 HTML 文件名，发布后的卡片使用 Pages 目录地址。
+| 你想了解什么 | 推荐阅读 |
+| --- | --- |
+| 怎样选择 Agent 和模型，发出任务后在哪里继续对话？ | [常驻指令台][p01]、[发送即下钻][p02] |
+| 多个会话同时运行，怎样看出谁在等待、谁需要审批？ | [会话舱与分组列表][p03]、[字形状态语言][p04]、[注意力召回队列][p05] |
+| 只用键盘时，怎样知道当前选中了什么、下一步能做什么？ | [焦点感知与键盘导航][p06]、[情境快捷键栏][p07] |
+| 换用不同终端或字体后，怎样保持界面清晰、图标可辨？ | [字符码装饰体系][p08]、[图标三级降级][p09] |
 
-卡片信息只在 [目录](_catalog.json) 中编辑。在线首页直接读取目录文件。新增页面、修改目录或共享资源后，在本仓库运行 `python3 tools/sync_catalog.py`，刷新离线目录和资源版本。发布前运行 `python3 tools/sync_catalog.py --check` 核对各页引用。Pages 打包前也会检查目录、主题按钮和资源版本。
-
-## 全站主题规范
-
-首页和所有内容页共用一项主题偏好。新页面也遵循以下约定。
-
-1. 在根元素设置 `data-theme="light"`。在 `head` 中引入 [主题样式](_shared/theme.css) 和 [主题脚本](_shared/theme.js)，在首屏绘制前恢复用户选择。顶部导航提供 `<button id="themeToggle" type="button" aria-label="切换主题"></button>`。图标和可访问名称由共享脚本设置。
-2. 首次访问默认浅色。用户在任意页面切换后，同源页面共用 `cannbot-design-lab:theme`。刷新、前进、后退和已打开的其他标签页都应保持一致。浏览器禁用存储时仍允许在当前页切换。
-3. 导航选中、交互焦点和阅读标注使用 `--accent`，浅色为 `#5b34e0`，深色为 `#a891ff`。搭配 `--accent-soft`、`--accent-line` 和 `--on-accent`。背景、文字、边框也引用共享变量。产品示意图保留原有的焦点色和状态语义。
-4. 发布前从首页和内容页分别切换一次，核对另一个标签页、返回导航、窄屏入口、表格和弹窗。独立导出时嵌入同一份主题资源，确保断网可切换。独立文件与线上站点的偏好受浏览器存储范围限制。
+点击示意图可以放大查看细节。在[会话舱][p03]里，还可以切换「分组预览」和「会话预览」，看看右侧如何从整组任务的进度切换到单个会话的输出。
 
 ## 反馈
 
-欢迎通过 [Issues](https://github.com/wangnaiyu/cannbot-design-lab/issues) 反馈问题。请附上页面地址和对应的模式名称。
+你在同时使用多个编码 Agent 时，最容易在哪一步被打断？欢迎在 [Issues](https://github.com/wangnaiyu/cannbot-design-lab/issues) 分享使用场景或对设计方案的建议。针对具体示例，也可以附上页面链接。
+
+[p01]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p01
+[p02]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p02
+[p03]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p03
+[p04]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p04
+[p05]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p05
+[p06]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p06
+[p07]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p07
+[p08]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p08
+[p09]: https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/#p09
