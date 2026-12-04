@@ -2,62 +2,10 @@
   'use strict';
 
   var SITE = {
-    themeKey: 'cannbot-design-lab:theme',
     github: 'https://github.com/wangnaiyu/cannbot-design-lab',
     catalogUrl: './_catalog.json',
     defaultTab: 'design'
   };
-
-  /* ---------- storage：禁用或抛错时退化为内存 ---------- */
-  var memoryStore = {};
-  var store = {
-    get: function (key) {
-      try { var v = window.localStorage.getItem(key); return v == null ? memoryStore[key] || null : v; }
-      catch (_e) { return memoryStore[key] || null; }
-    },
-    set: function (key, value) {
-      memoryStore[key] = value;
-      try { window.localStorage.setItem(key, value); } catch (_e) { /* storage 不可用时只保留本次会话 */ }
-    }
-  };
-
-  /* ---------- 主题 ---------- */
-  var root = document.documentElement;
-  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function effectiveTheme() {
-    var t = root.getAttribute('data-theme');
-    if (t === 'dark' || t === 'light') return t;
-    return darkQuery && darkQuery.matches ? 'dark' : 'light';
-  }
-  // hidden 的 IDL 属性只定义在 HTMLElement 上；对 <svg> 赋值 el.hidden 只会写一个
-  // JS expando，不会生成 hidden 内容属性，CSS 的 [hidden] 也就永远匹配不上。
-  // 图标是 SVG，必须直接操作属性。
-  function setHidden(el, hidden) {
-    if (!el) return;
-    if (hidden) el.setAttribute('hidden', '');
-    else el.removeAttribute('hidden');
-  }
-  function paintThemeButton() {
-    var btn = document.getElementById('themeToggle');
-    if (!btn) return;
-    var dark = effectiveTheme() === 'dark';
-    btn.setAttribute('aria-label', dark ? '切换到浅色主题' : '切换到深色主题');
-    btn.setAttribute('title', dark ? '浅色主题' : '深色主题');
-    setHidden(btn.querySelector('[data-icon="moon"]'), dark);   // 深色时显示太阳（点击回到浅色）
-    setHidden(btn.querySelector('[data-icon="sun"]'), !dark);
-  }
-  function initTheme() {
-    var saved = store.get(SITE.themeKey);
-    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-    paintThemeButton();
-    document.getElementById('themeToggle').addEventListener('click', function () {
-      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      store.set(SITE.themeKey, next);
-      paintThemeButton();
-    });
-    if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', paintThemeButton);
-  }
 
   /* ---------- DOM 工具 ---------- */
   function $(id) { return document.getElementById(id); }
@@ -470,7 +418,6 @@
   }
 
   function start() {
-    initTheme();
     $('githubLink').setAttribute('href', SITE.github);
     if (location.protocol === 'file:') {
       document.querySelector('.identity').href = 'https://wangnaiyu.github.io/naiyu.im-site/';

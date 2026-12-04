@@ -1,21 +1,29 @@
-<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
+<script src="../../_shared/theme.js?v=2f8ebc134e66"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+</style>
 <title>CANNBot CLI 设计模式</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+
 
 <style>
 /* Layout: 左侧目录 + 右侧单模式阅读区（hash 路由），终端示意图统一用深色字符画面 */
 :root{
-  --paper:#EEF0F1; --card:#F8F9F9; --sunk:#E4E7E8;
-  --ink:#16191B; --ink-2:#3B4145; --muted:#686F74;
-  --line:#DDE1E3; --line-strong:#C6CCCF;
-  --accent:#0E7486; --accent-l:#DDEFF2;
-  --do:#2F7D4F; --dont:#B4453A;
   /* 终端画面：两种主题下都保持深色，像真实终端 */
-  --t-bg:#111416; --t-bg2:#171B1E; --t-fg:#D3D8DC; --t-dim:#6A737A; --t-faint:#3A4247;
-  --t-acc:#6CCBDD; --t-sel:#1F2A2F;
+  --t-bg:#000; --t-bg2:#1a1a1a; --t-fg:#e6e6e6; --t-dim:#a0a0a0; --t-faint:#505050;
+  --t-acc:#71bbff; --t-sel:#317af7; --blue:#317af7;
   --t-run:#8CCB92; --t-wait:#E5C25C; --t-appr:#E8955A; --t-err:#E36F6F;
   --f-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
-  --f-mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"PingFang SC",monospace;
+  --f-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","PingFang SC","Microsoft YaHei",monospace;
 }
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -23,28 +31,16 @@ a{color:inherit}
 .shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 
 /* 报告顶部的站点导航 */
-:root{--lab-bar-height:45.75px}
+:root{--lab-bar-height:49px}
 .pdl-shell {
-  --pdl-bg: rgba(255, 255, 255, .94);
-  --pdl-ink: #161616;
-  --pdl-muted: #5f5f5a;
-  --pdl-line: #d9d9d2;
-  --pdl-hover: #efefeb;
-  --pdl-accent: #5b34e0;
-  --pdl-shadow: 0 4px 18px rgba(0, 0, 0, .14);
+  --pdl-bg:color-mix(in srgb,var(--surface) 95%,transparent);
+  --pdl-ink:var(--ink); --pdl-muted:var(--muted); --pdl-line:var(--line);
+  --pdl-hover:var(--surface-2); --pdl-accent:var(--accent);
+  --pdl-shadow:0 4px 18px rgba(0,0,0,.18);
   font: 13px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
   color: var(--pdl-ink);
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
-}
-.pdl-shell[data-pdl-theme="dark"] {
-  --pdl-bg: rgba(28, 28, 31, .94);
-  --pdl-ink: #ececea;
-  --pdl-muted: #a6a6a0;
-  --pdl-line: #3a3a40;
-  --pdl-hover: #2a2a2f;
-  --pdl-accent: #a891ff;
-  --pdl-shadow: 0 4px 18px rgba(0, 0, 0, .45);
 }
 .pdl-shell *, .pdl-shell *::before, .pdl-shell *::after { box-sizing: inherit; }
 .pdl-shell a, .pdl-shell button, .pdl-shell select { font: inherit; color: inherit; }
@@ -65,12 +61,10 @@ a{color:inherit}
   position: relative;
 }
 .pdl-shell__mark::before, .pdl-shell__mark::after {
-  content: ""; position: absolute; left: 4px; height: 3px; border-radius: 2px; background: #fff;
+  content: ""; position: absolute; left: 4px; height: 3px; border-radius: 2px; background: var(--on-accent);
 }
 .pdl-shell__mark::before { top: 5px; width: 10px; }
 .pdl-shell__mark::after { top: 10px; width: 6px; opacity: .75; }
-.pdl-shell[data-pdl-theme="dark"] .pdl-shell__mark::before,
-.pdl-shell[data-pdl-theme="dark"] .pdl-shell__mark::after { background: #151515; }
 .pdl-shell__related { position: relative; }
 .pdl-shell__menu {
   position: absolute; min-width: 240px; max-width: min(360px, calc(100vw - 32px)); padding: 6px;
@@ -109,8 +103,7 @@ a{color:inherit}
 
 /* sidebar */
 .side{position:sticky;top:calc(var(--lab-bar-height) + env(safe-area-inset-top,0px));height:calc(100vh - var(--lab-bar-height) - env(safe-area-inset-top,0px));overflow-y:auto;border-right:1px solid var(--line);background:var(--card);padding:22px 0 40px}
-.brand{display:flex;gap:12px;align-items:center;padding:0 22px 20px;border-bottom:1px solid var(--line)}
-.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--t-bg);color:var(--t-acc);font:700 13px/36px var(--f-mono);text-align:center;flex:none}
+.brand{display:flex;gap:10px;align-items:center;padding:0 12px 20px 22px;border-bottom:1px solid var(--line)}
 .brand b{display:block;font-size:14px;line-height:1.3}
 .brand small{color:var(--muted);font-size:12px}
 .navgrp{padding:18px 0 4px}
@@ -125,13 +118,47 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* main */
 main{padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 article{max-width:880px;margin:0 auto}
-.eyebrow{display:flex;justify-content:space-between;font:500 12px var(--f-mono);color:var(--muted);letter-spacing:.02em}
-.eyebrow b{color:var(--accent);font-weight:500}
-h1{font-size:34px;line-height:1.25;margin:18px 0 10px;letter-spacing:-.01em;text-wrap:balance}
-.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
-.meta .tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
-.meta .tag::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
-.lede{font-size:16px;color:var(--ink-2);max-width:68ch;margin:18px 0 0}
+/* 阅读区与站点共用紫色，示意图内部保留产品的焦点色。 */
+:root {
+  --paper:var(--surface); --card:var(--bg); --sunk:var(--surface-2);
+  --ink-2:#38383e; --accent-l:var(--accent-soft);
+  --do:#267147; --dont:#b4453a;
+}
+:root[data-theme="dark"] {
+  --paper:var(--bg); --card:var(--surface); --ink-2:#d2d2d1;
+  --do:#86d5aa; --dont:#ff9990;
+}
+.brand-mark{width:40px;height:40px;flex:none;display:block}
+.brand small{display:block;margin-top:4px;line-height:1.5;text-wrap:balance}
+.eyebrow{display:flex;justify-content:space-between;font:500 12px/1.5 var(--f-mono);color:var(--muted);letter-spacing:.02em;margin-bottom:21px}
+.eyebrow b{color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,3vw,36px);line-height:1.32;margin:0;letter-spacing:-.018em;text-wrap:balance}
+.lede{font-size:16px;line-height:1.8;color:var(--ink-2);max-width:36em;margin:16px 0 0;text-wrap:pretty}
+.meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 19px;font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:24px}
+.meta .tag{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:550}
+.meta .tag::before{content:"";width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--accent)}
+.repo-icon{display:none}
+.overview-head{display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;gap:4%}
+.overview-head h1{font-size:clamp(26px,2.55vw,34px)}
+.overview-art{display:block;width:100%;border:1px solid var(--line);padding:9px;background:var(--paper)}
+@media (min-width:901px) and (max-width:960px), (max-width:690px) {
+  .overview-head{grid-template-columns:minmax(0,1fr);gap:22px}
+  .overview-art{max-width:420px;justify-self:center}
+}
+@media(max-width:640px){
+  .eyebrow{margin-bottom:14px}
+  .lede{font-size:15px;margin-top:12px}
+  .meta{margin-top:17px;gap:4px 15px}
+  .pdl-shell--bar .pdl-shell__row{gap:2px}
+  .pdl-shell--bar .pdl-shell__group{gap:0;flex-wrap:nowrap}
+  .pdl-shell--bar .pdl-shell__home{white-space:nowrap}
+  .pdl-shell--bar .pdl-shell__link,.pdl-shell--bar .pdl-shell__btn{padding-inline:5px;font-size:13px}
+  .pdl-shell__repo span,.repo-arrow{display:none}
+  .pdl-shell .repo-icon{display:block;width:18px;height:18px}
+  .pdl-shell--bar .pdl-shell__repo{width:32px;height:36px;justify-content:center}
+  .pdl-shell--bar .pdl-shell__menu{position:fixed;top:48px;right:12px;max-width:calc(100vw - 24px)}
+}
+@media(max-width:374px){.lab-prefix{display:none}}
 section{margin-top:56px}
 .secno{font:500 12px var(--f-mono);color:var(--muted)}
 h2{font-size:24px;margin:4px 0 16px;line-height:1.3}
@@ -184,7 +211,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 /* callouts */
 .callouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:20px}
 .co{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
-.co .n{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--card);font:700 11px/20px var(--f-mono);text-align:center;margin-top:3px}
+.co .n{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:700 11px/20px var(--f-mono);text-align:center;margin-top:3px}
 .co b{display:block;font-size:14.5px}
 .co p{font-size:13.5px;color:var(--ink-2);margin:2px 0 0}
 /* flow */
@@ -281,7 +308,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 .gmap td.w{font:12px var(--f-mono);text-align:center}
 .gmap td.tc{width:52px}
 .gmap td.as{font-size:12.5px;white-space:nowrap;width:96px;padding:8px 14px}
-.amb{display:inline-block;padding:0 6px;border-radius:4px;background:var(--accent);color:var(--card);font-weight:600}
+.amb{display:inline-block;padding:0 6px;border-radius:4px;background:var(--accent);color:var(--on-accent);font-weight:600}
 .ir{display:grid;grid-template-columns:4ch 2ch 13ch 2ch 8ch 2ch 12ch 4ch minmax(0,1fr);column-gap:.5ch;white-space:pre;line-height:1.9;align-items:center}
 .ir>span{overflow:hidden;text-overflow:ellipsis}
 .ir .gd{box-shadow:inset 1px 0 0 var(--t-faint);padding-left:.6ch}
@@ -307,13 +334,10 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
   .map a em{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* Light reading surface. Terminal examples keep the palette of the dark CLI. */
-:root{color-scheme:light;--paper:#fff;--card:#f8fafc;--sunk:#eef2f6;--ink:#161b22;--ink-2:#354050;--muted:#586678;--line:#dfe5ec;--line-strong:#c6d0dc;--accent:#195bbb;--accent-l:#ebf3ff;--t-bg:#000;--t-bg2:#1a1a1a;--t-fg:#e6e6e6;--t-dim:#a0a0a0;--t-faint:#505050;--t-acc:#71bbff;--t-sel:#317af7;--blue:#317af7;--f-mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono","PingFang SC","Microsoft YaHei",monospace}
-.pdl-shell{--pdl-accent:var(--accent);--pdl-line:var(--line)}
-.tbl,.scene,.var,.layer,.ten,.dd>div,.map{background:#fff}
+.tbl,.scene,.var,.layer,.ten,.dd>div,.map{background:var(--surface)}
 .term,.var .term,.term.sm{position:relative;background:#000;color:#e6e6e6;border:1px solid #242424;border-radius:9px;line-height:1.5;font-size:12px;letter-spacing:.035em;scrollbar-width:thin;scrollbar-color:#686868 #111;max-width:100%;min-width:0;isolation:isolate}
 .term.redraw{padding:0}
-.term .mk{background:#d4e7ff;color:#003879;border:1px solid #83b7ff;width:17px;height:17px;line-height:15px;font-size:10px;letter-spacing:0;vertical-align:middle;transform:none;margin:0 5px 0 0}
+.term .mk{background:#eee9fd;color:#4624a9;border:1px solid #b6a4fb;width:17px;height:17px;line-height:15px;font-size:10px;letter-spacing:0;vertical-align:middle;transform:none;margin:0 5px 0 0}
 .term .key,.kb{background:#202020;color:#dedede;padding:0 .55em;display:inline-block;line-height:1.42;border-radius:0;letter-spacing:.04em;white-space:nowrap}
 .term .cur,.caret{display:inline-block;background:var(--blue);color:white;width:.66em;height:1.25em;vertical-align:-.22em}
 .term .fchip{background:#183868;color:#fff;box-shadow:inset 0 -1px var(--blue)}
@@ -480,7 +504,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 .term .pick-sample .chosen{color:#fff}
 .term .smallrows .lineitem .gray.stamp{grid-column:4}
 .term .smallrows .lineitem .summary{padding-left:21px}
-.term .lineitem.picked .mk{background:#fff}
+.term .lineitem.picked .mk{background:#eee9fd}
 .term .mk{box-sizing:border-box;flex:none}
 .term .lineitem:has(.mk){height:auto;min-height:18px}
 .term .edit .mk{position:relative;top:-1px}
@@ -530,13 +554,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 .cmd>span:last-child{color:#aaa}
 .cmd.current{background:#317af7;color:white}
 .cmd.current>span:last-child{color:white}
-.term .fig-options{display:flex;gap:5px;flex-wrap:wrap;background:#f4f7fb;padding:8px;border-bottom:1px solid #d5dce5;cursor:auto}
-.term .fig-options button{border:1px solid transparent;border-radius:5px;font:13px/1.4 var(--f-sans);padding:4px 10px;background:none;color:#495569;cursor:pointer}
-.term .fig-options button:hover{background:white;border-color:#bdcce0}
-.term .fig-options button[aria-pressed=true]{background:white;border-color:#a6c3ed;color:#1654ab;font-weight:600}
-.term:has(.fig-options){border-color:#cfd8e3}
+.term .fig-options{display:flex;gap:5px;flex-wrap:wrap;background:var(--card);padding:8px;border-bottom:1px solid var(--line);cursor:auto}
+.term .fig-options button{border:1px solid transparent;border-radius:5px;font:13px/1.4 var(--f-sans);padding:4px 10px;background:none;color:var(--ink-2);cursor:pointer}
+.term .fig-options button:hover{background:var(--surface);border-color:var(--accent-line)}
+.term .fig-options button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:600}
+.term:has(.fig-options){border-color:var(--line-strong)}
 .fig-content{display:block;min-width:0}
-.fig-content:focus-visible{outline:2px solid #74acff;outline-offset:-2px}
+.fig-content:focus-visible{outline:2px solid #b9a4ff;outline-offset:-2px}
 .term .fig-content{cursor:zoom-in}
 .term .native-fragment .ln:first-child span{max-width:100%}
 .term .selection-row{background:#317af7}
@@ -560,7 +584,19 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 .term .draft{word-break:break-all}
 
 </style>
-
+<style>
+article .term[data-drawing]{cursor:zoom-in}
+article .term[data-drawing]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#drawing-view{padding:0;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;max-width:96vw;width:1200px;max-height:94vh;color:var(--ink)}
+#drawing-view::backdrop{background:#0e1727c4}
+#drawing-view .controls{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
+#drawing-view button{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:5px;min-width:34px;min-height:32px;cursor:pointer}
+#drawing-view .canvas{overflow:auto;max-height:calc(94vh - 74px);padding:15px;background:var(--sunk)}
+#drawing-view button:hover{background:var(--accent-soft);color:var(--accent)}
+#drawing-view .term{margin:auto;max-width:none;overflow:visible}
+</style>
+</head>
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
   <!-- cannbot-logo.svg · ASCII Motion -->
@@ -1190,7 +1226,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
     <div class="pdl-shell__group" role="group" aria-label="对象路径">
       <span class="pdl-shell__mark" aria-hidden="true"></span>
       <a class="pdl-shell__link pdl-shell__home" href="../../index.html" aria-label="返回 CANNBot Design Lab 首页">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>CANNBot Design Lab</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span><span class="lab-prefix">CANNBot </span>Design Lab</span>
       </a>
       <span class="pdl-shell__sep" aria-hidden="true">/</span>
       <a class="pdl-shell__link pdl-shell__intent" href="../../index.html?tab=design&amp;sub=report">设计方案</a>
@@ -1205,15 +1241,26 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
         <li><a href="https://wangnaiyu.github.io/pto-design-lab/design/ide-embedded-skills/">IDE 内嵌 Skills：让选区成为可追问的上下文<small>PTO Design Lab · 设计报告</small></a></li>
         </ul>
       </div>
-      <a class="pdl-shell__link" href="https://github.com/wangnaiyu/cannbot-design-lab" target="_blank" rel="noopener noreferrer">
-        <span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      <a class="pdl-shell__link pdl-shell__repo" aria-label="GitHub 仓库" href="https://github.com/wangnaiyu/cannbot-design-lab" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span><svg class="repo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><svg class="repo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
+      <button id="themeToggle" type="button" aria-label="切换主题"></button>
     </div>
   </div>
 </nav>
 <div class="shell">
 <aside class="side">
-  <div class="brand"><div class="brand-mark">⌁_</div><div><b>CANNBot CLI 设计模式</b><small>多 Agent 终端工作台 · UX Pattern</small></div></div>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="9" fill="#191625"/>
+      <rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="#b4a4ff" stroke-width="1.7"/>
+      <circle cx="12" cy="13" r="1.6" fill="#8bd7ab"/><circle cx="12" cy="18" r="1.6" fill="#f6bf63"/>
+      <path d="M17 13h10m-10 5h7" stroke="#eee9ff" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M8 22h24" stroke="#7967b0"/>
+      <path d="m12 25 3 2.5-3 2.5m6 0h5" fill="none" stroke="#c1b4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><b>CANNBot CLI 设计模式</b><small>多 Agent 终端工作台 · UX Pattern</small></div>
+  </div>
   <nav class="navwrap" aria-label="模式目录">
     <div class="navgrp"><h4>整体说明 <span>1</span></h4>
       <a href="#overview"><code>00</code>领域总览与设计原则</a>
@@ -1243,9 +1290,38 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ 00 OVERVIEW ============ -->
 <article data-view="overview">
   <div class="eyebrow"><span><b>00</b> · 整体说明</span><span>01 / 10</span></div>
-  <h1>多 Agent 终端工作台 · 领域总览</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 概念提炼</span><span>对标 agent-deck</span><span>更新 2026/11/27</span></div>
-  <p class="lede">这类产品把 Claude Code、Codex、Gemini CLI 等多个编码 agent 收进同一个终端，让开发者并行运行、集中感知、随时进出。CANNBot CLI 的差异在于把"输入任务"放在首屏焦点：底部快捷键栏上方常驻一个输入框，边框上直接选 agent 和模型，发送后下钻进入对应 agent 的原生界面；视觉上以字符码作为装饰与结构材料；交互上可以完全用键盘控制焦点，并有明确的焦点反馈；图标按终端能力从切图逐级降到基础字符。本页先说明这类"外壳"产品为什么会出现、和单 Agent CLI 有什么不同，再拆解产品形态与体验张力，最后给出 9 个可复用的设计模式。</p>
+  <header class="overview-head">
+    <div class="heading-copy">
+      <h1>多 Agent 终端工作台 · 总览</h1>
+      <p class="lede">在同一个终端里并行使用 Claude Code、Codex 和 Gemini CLI，从底部指令台发起任务，在总览中查看进展，随时进入各自的原生界面。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 概念提炼</span><span>界面 · 多 Agent 会话调度</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+    <svg class="overview-art" viewBox="0 0 320 192" role="img" aria-label="终端工作台示意。上方并列显示三个会话的状态，下方是常驻指令台和快捷键栏。">
+      <rect width="320" height="192" fill="var(--sunk)"/>
+      <rect x="19.5" y="11.5" width="281" height="169" fill="#111316" stroke="#454852"/>
+      <path fill="#202227" d="M20 12h280v16H20z"/>
+      <g fill="#777984"><circle cx="30" cy="20" r="2"/><circle cx="38" cy="20" r="2"/><circle cx="46" cy="20" r="2"/></g>
+      <rect x="28" y="36" width="264" height="78" fill="#1d2026" stroke="#30333d"/>
+      <path fill="#8064dc" d="M36 44h39v10H36z"/>
+      <path fill="#243c61" d="M32 58h256v14H32z"/>
+      <path fill="#70baff" d="M32 58h3v14h-3z"/>
+      <circle cx="42" cy="65" r="2.7" fill="#8bce92"/>
+      <circle cx="42" cy="81" r="2.7" fill="#ed9653"/>
+      <circle cx="42" cy="97" r="2.7" fill="#e8c75b"/>
+      <g fill="none" stroke-linecap="round" stroke-width="1.7">
+        <path stroke="#83868e" d="M62 20h44M52 81h77M52 97h57"/>
+        <path stroke="#575b65" d="M81 49h50M138 81h36m14 0h61M138 97h36m14 0h49"/>
+        <path stroke="#becbe1" d="M52 65h69m17 0h36m14 0h54"/>
+        <rect x="28" y="122" width="264" height="30" stroke="#71bbff" stroke-width="1"/>
+        <path stroke="#71bbff" d="M36 130h28m-28 12 4 3-4 3"/>
+        <path stroke="#ced0d5" d="M46 145h97"/>
+        <path stroke="#60636a" d="M72 130h42m122 0h46M52 167h20m32 0h20m32 0h20m32 0h20"/>
+      </g>
+      <path fill="#71bbff" d="M148 140h5v10h-5z"/>
+      <path fill="#292d36" d="M30 162h18v10H30zM82 162h18v10H82zM134 162h18v10h-18zM186 162h18v10h-18zM251 162h37v10h-37z"/>
+      <path stroke="#777984" stroke-width="1.6" d="M257 167h23"/>
+    </svg>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1371,8 +1447,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P01 ============ -->
 <article data-view="p01" hidden>
   <div class="eyebrow"><span><b>P01</b> · 任务发起与穿透</span><span>02 / 10</span></div>
-  <h1>常驻指令台</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>Docked Composer</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>常驻指令台</h1>
+      <p class="lede">打开工作台就能在快捷键栏上方输入任务，也可以直接在输入框边缘切换 Agent、模型和工作目录。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>界面 · 调度层底部输入区</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1493,8 +1574,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P02 ============ -->
 <article data-view="p02" hidden>
   <div class="eyebrow"><span><b>P02</b> · 任务发起与穿透</span><span>03 / 10</span></div>
-  <h1>发送即下钻</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>Send-to-Dive</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>发送即下钻</h1>
+      <p class="lede">发送任务后，首条消息直接进入所选 Agent 的原生界面，顶部保留一行会话路径，按 ⌃Q 即可回到总览。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 核心差异</span><span>界面 · 调度层 → Agent 原生界面</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1636,8 +1722,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P03 ============ -->
 <article data-view="p03" hidden>
   <div class="eyebrow"><span><b>P03</b> · 并行感知与管理</span><span>04 / 10</span></div>
-  <h1>会话舱 · 分组列表</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 调度层</span><span>Session Deck</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>会话舱 · 分组列表</h1>
+      <p class="lede">每行展示一个会话，树线标明分组和派生关系，选中分组或会话就能在右侧预览进展。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 调度层</span><span>界面 · 分组列表与会话预览</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1739,8 +1830,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P04 ============ -->
 <article data-view="p04" hidden>
   <div class="eyebrow"><span><b>P04</b> · 并行感知与管理</span><span>05 / 10</span></div>
-  <h1>字形状态语言</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 视觉基础</span><span>Glyph Status</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>字形状态语言</h1>
+      <p class="lede">用字形区分会话状态，用颜色提示紧急程度，只让运行中的标记动起来，单色终端也能辨认状态。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 视觉基础</span><span>界面 · 会话状态与紧急程度</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1838,8 +1934,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P05 ============ -->
 <article data-view="p05" hidden>
   <div class="eyebrow"><span><b>P05</b> · 并行感知与管理</span><span>06 / 10</span></div>
-  <h1>注意力召回队列</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 穿透层</span><span>Attention Queue</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>注意力召回队列</h1>
+      <p class="lede">需要回复或审批的会话在后台排队，当前输入保持焦点，按 ⌃] 可前往处理，按 ⌃- 可原路返回。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 穿透层</span><span>界面 · 面包屑计数与待处理队列</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -1947,8 +2048,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P06 FOCUS ============ -->
 <article data-view="p06" hidden>
   <div class="eyebrow"><span><b>P06</b> · 交互基座</span><span>07 / 10</span></div>
-  <h1>焦点感知与键盘导航</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>Focus Awareness</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>焦点感知与键盘导航</h1>
+      <p class="lede">用边框标出焦点所在的区域，用行首标记和底色标出选中项，按键前就能看清当前操作对象。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>界面 · 区域切换与列表导航</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -2084,8 +2190,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P07 KEY HINTS ============ -->
 <article data-view="p07" hidden>
   <div class="eyebrow"><span><b>P07</b> · 交互基座</span><span>08 / 10</span></div>
-  <h1>情境快捷键栏</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 交互基座</span><span>Contextual Key Hints</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>情境快捷键栏</h1>
+      <p class="lede">底栏随焦点列出 5–7 个常用按键及其作用，窗口变窄时成组收起，让每个可见按键都带有完整说明。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 交互基座</span><span>界面 · 终端底部快捷键栏</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -2163,8 +2274,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P07 ============ -->
 <article data-view="p08" hidden>
   <div class="eyebrow"><span><b>P08</b> · 视觉语言</span><span>09 / 10</span></div>
-  <h1>字符码装饰体系</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 视觉语言</span><span>Glyph Ornament</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>字符码装饰体系</h1>
+      <p class="lede">用留白和灰阶划分层次，用框线、点阵和几何字符绘制边界、进度与装饰，让不同元素在等宽网格中对齐。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 视觉语言</span><span>界面 · 字符网格与视觉层次</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -2347,8 +2463,13 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <!-- ============ P09 ICON FALLBACK ============ -->
 <article data-view="p09" hidden>
   <div class="eyebrow"><span><b>P09</b> · 视觉语言</span><span>10 / 10</span></div>
-  <h1>图标三级降级</h1>
-  <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>Icon Fallback</span><span>更新 2026/11/27</span></div>
+  <header class="pattern-head">
+    <div class="heading-copy">
+      <h1>图标三级降级</h1>
+      <p class="lede">根据终端和字体的显示能力，在内置图标、Unicode 字符和 ASCII 字符之间逐级切换，保持状态含义和列对齐。</p>
+      <div class="meta"><span class="tag">CANNBot CLI · 体验重点</span><span>界面 · 内置图标 → Unicode → ASCII</span><time datetime="2026-11-27">更新 2026/11/27</time></div>
+    </div>
+  </header>
 
   <section>
     <div class="secno">01</div>
@@ -2515,7 +2636,6 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 <script>
 (function(){
   var nav = document.querySelector(".pdl-shell");
-  nav.dataset.pdlTheme = "light";
   var related = nav.querySelector(".pdl-shell__related");
   var toggle = related.querySelector("button");
   var menu = related.querySelector("ul");
@@ -2542,7 +2662,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
   function show(){
     var h=(location.hash||"").slice(1); if(order.indexOf(h)<0) h="overview";
     arts.forEach(function(a){a.hidden=a.getAttribute("data-view")!==h});
-    links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+h)});
+    links.forEach(function(l){var active=l.getAttribute("href")==="#"+h; l.classList.toggle("on",active); if(active)l.setAttribute("aria-current","page");else l.removeAttribute("aria-current")});
     var i=order.indexOf(h), html="";
     if(i>0){var p=order[i-1]; html+='<a href="#'+p+'"><small>← '+ids[p]+'</small>'+names[p]+'</a>';}
     if(i<order.length-1){var n=order[i+1]; html+='<a href="#'+n+'"><small>'+ids[n]+' →</small>'+names[n]+'</a>';}
@@ -2588,17 +2708,7 @@ td code,p code,li code,dd code{font:12.5px var(--f-mono);background:var(--sunk);
 })();
 </script>
 
-</body></html>
-<style>
-article .term[data-drawing]{cursor:zoom-in}
-article .term[data-drawing]:focus-visible{outline:3px solid #317af7;outline-offset:3px}
-#drawing-view{padding:0;background:white;border:1px solid #cbd5e1;border-radius:12px;max-width:96vw;width:1200px;max-height:94vh;color:#222}
-#drawing-view::backdrop{background:#0e1727c4}
-#drawing-view .controls{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #ddd;gap:8px}
-#drawing-view button{background:white;color:#12365f;border:1px solid #bcc7d5;border-radius:5px;min-width:34px;min-height:32px;cursor:pointer}
-#drawing-view .canvas{overflow:auto;max-height:calc(94vh - 74px);padding:15px;background:#edf1f6}
-#drawing-view .term{margin:auto;max-width:none;overflow:visible}
-</style>
+
 <dialog id="drawing-view" aria-label="放大示意图"><div class="controls"><strong></strong><div><button type="button" aria-label="缩小">−</button> <button type="button" aria-label="放大">＋</button> <button type="button" aria-label="关闭">×</button></div></div><div class="canvas"></div></dialog>
 <script>
 (()=>{

@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check shared theme and offline catalog
+        run: python3 tools/sync_catalog.py --check
       - name: Collect site files
         run: |
           mkdir -p "$RUNNER_TEMP/site"
