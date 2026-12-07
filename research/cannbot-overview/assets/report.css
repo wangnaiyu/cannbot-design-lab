@@ -160,6 +160,7 @@ footer{display:flex;justify-content:space-between;padding:27px 0 44px;font-size:
 dialog{background:var(--surface);color:var(--ink);padding:0;border:1px solid var(--line);border-radius:12px;width:min(1200px,96vw);max-height:95dvh}
 dialog::backdrop{background:#080614b8}body:has(dialog[open]){overflow:hidden}
 .viewerbar{display:flex;gap:8px;align-items:center;padding:10px;font-size:14px}.viewerbar b{margin-right:auto}
+.viewerbar a{display:inline-block;white-space:nowrap}
 .viewerbar button{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:6px 12px}
 .canvas{max-height:calc(92dvh - 72px);overflow:auto;background:#fff}.canvas img{display:block;width:100%;height:auto;padding:12px}
 @media(max-width:1050px){.wrap{width:calc(100% - 44px)}.layout{grid-template-columns:188px minmax(0,1fr);gap:32px}.flow ol{flex-wrap:wrap}.flow li{flex-basis:95px}.variants{grid-template-columns:1fr 1fr}}

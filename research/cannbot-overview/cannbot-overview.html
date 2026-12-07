@@ -279,7 +279,7 @@
 <dt>谁执行？</dt><dd>生成与演进智能体编排任务，Router 选路线，Skills 执行专业步骤。</dd>
 <dt>怎么检查？</dt><dd>Harness 组织执行和检查。评测环节给出正确性与性能证据。</dd>
 <dt>怎样留给以后？</dt><dd>CAKE Book 保存经验。自演进智能体分析历史记录，提出知识或流程改进。</dd></dl></div></div></div>
-<div class="credit">Pan 等 · CANNBot-CAKE，arXiv v1 图 1，第 3 页 · 其他场景可有不同流程</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">CAKE 原文 · 图 1，第 3 页 ↗</a> · Pan 等 · CANNBot-CAKE，arXiv v1 · 其他场景可有不同流程</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">CAKE 把开发、调优和经验复用放进同一套工作流</p>
 <p data-note="opening-question">为什么不直接从任意一个插件讲起？</p>
@@ -391,7 +391,7 @@
 <dt>筛选</dt><dd>按芯片与算子类型检查兼容性。只剩一条就直接选，无法判断时记录原因并交给模型。</dd>
 <dt>比较</dt><dd>按分块、调度、归约、搬运等八项特征估分。可以选当前最优，也可以试测证据少但有潜力的路线。</dd>
 <dt>更新</dt><dd>把预测与实测配对保存。技能升级后，旧版观测在估算中按半权重计入，再补充新评测。</dd></dl></div></div></div>
-<div class="credit">CAKE §3 · 图 2，第 9 页</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">CAKE 原文 · 图 2，第 9 页 ↗</a> · §3</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">设计一　先排除不能运行的路线，再预测哪条更合适</p>
 <p data-note="opening-question">同一个算子换芯片后还会走相同路线吗？</p>
@@ -460,7 +460,7 @@
 <dt>读图</dt><dd>横轴是每搬运一单位数据能做多少计算。左侧斜线受带宽限制，右侧水平线受计算峰值限制。</dd>
 <dt>估时间</dt><dd>分别估算读取、写回、矩阵计算和向量计算耗时。假设能充分重叠，取四项的最大值作为时间下界。</dd>
 <dt>找方向</dt><dd>实测离下界很远时，继续查同步、调度和负载。接近下界时，评估继续探索的成本。</dd></dl></div></div></div>
-<div class="credit">CAKE §4 · 图 4，第 10 页 · 理想下界依赖硬件和输入假设</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">CAKE 原文 · 图 4，第 10 页 ↗</a> · §4 · 理想下界依赖硬件和输入假设</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">设计三　先用设备实测定位瓶颈，再估算优化空间</p>
 <p data-note="opening-question">为什么要取最大值？</p>
@@ -517,7 +517,7 @@
 <dt>第一轮</dt><dd>重复搬运占用时间。尝试复用片上数据，复测确认搬运减少。</dd>
 <dt>下一轮</dt><dd>搬运缩短后，向量计算变得突出。调整指令，再检查各核心是否同时结束。</dd>
 <dt>何时停</dt><dd>接近估算下界或预算用尽时，保留最佳有效版本，送交目标环境验收。再从有效修改中提炼候选规则。</dd></dl></div></div></div>
-<div class="credit">CAKE §4 · 图 5，第 11 页 · 右侧为讲解示例</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">CAKE 原文 · 图 5，第 11 页 ↗</a> · §4 · 右侧为讲解示例</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">每次提速后，最值得改的地方都可能变化</p>
 <p data-note="opening-question">一项优化在上一轮有效，为什么这一轮可能不再值得做？</p>
@@ -588,7 +588,7 @@
 <tr><td>L2 / 16</td><td>99.22%</td><td>80.31</td></tr>
 <tr><td>L3 / 21</td><td>98.21%</td><td>76.46</td></tr>
 <tr><td>L4 / 8</td><td>94.84%</td><td>63.34</td></tr></tbody></table></div></div></div>
-<div class="credit">CAKE §6 · 图 7，PDF 第 16 页</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">CAKE 原文 · 图 7，第 16 页 ↗</a> · §6</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">标准用例全部通过，综合平均仍是 78.63 分</p>
 <p data-note="opening-question">如果开发目标从“能用”改成“值得替换现有实现”，要多看哪一个指标？</p>
@@ -614,7 +614,7 @@
 <p class="premise">蓝线看左轴，记录与未融合实现的耗时比。灰柱看右轴，记录各轮模型调用。第 20 轮没有新的计时，虚线沿用第 19 轮的值。</p>
 
 <div class="slide-body"><div class="wide-left"><div data-paper="6"></div><div><h3>第 2–10 轮，先省调用和空间</h3><p>向量接口每次调用都有固定开销，先减少调用次数。随后调整遍历顺序、缩小卷积缓冲区，再按输入形状分块，尝试让搬运与计算重叠。</p><h3>第 12–19 轮，放弃与保留</h3><p>尝试转移部分计算，用掉 94 次模型调用后放弃。第 17 轮重新审视筛选规则，第 19 轮提前合并权重，每行少做一次乘法。</p></div></div></div>
-<div class="credit">CAKE §4.4 · 图 6，PDF 第 13 页 · 910B2 开发，910C 验收</div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">CAKE 原文 · 图 6，第 13 页 ↗</a> · §4.4 · 910B2 开发，910C 验收</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">优化有时要换方向，也要为放弃的方案付出成本</p>
 <p data-note="opening-question">先看最后一根柱子。没有新增计时的这一轮，为什么值得投入？</p>
@@ -655,10 +655,10 @@
 <tr><th>想回答什么？</th><th>报告数值</th><th>怎样理解比较口径</th></tr></thead><tbody>
 <tr><td>多轮调优有多少收益？</td><td><strong>1.87×</strong></td><td>同一算子、同一设备，比较两轮的设备总耗时。</td></tr>
 <tr><td>融合后调用有多快？</td><td><strong>29.5×</strong></td><td>与未融合的 PyTorch 实现比较，两侧都计端到端时间。这里取算术平均。</td></tr>
-<tr><td>图 6 的曲线表示什么？</td><td>45.5× → 98.2×</td><td>分子是 PyTorch 端到端耗时，分母只计设备核函数。两侧计时范围不同。</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 的曲线表示什么？</td><td>45.5× → 98.2×</td><td>分子是 PyTorch 端到端耗时，分母只计设备核函数。两侧计时范围不同。</td></tr>
 <tr><td>离理论下界还有多远？</td><td>25.7× → 12.6×</td><td>实际耗时与估算下界的平均比值。越小越接近下界，余量未必都能兑现。</td></tr>
 <tr><td>整套题平均加速多少？</td><td>1.334×</td><td>摘要报告的整体相对基线结果。正文未详细说明汇总方法，不能直接外推到整模型。</td></tr></tbody></table></div>
-<div class="credit">CAKE 摘要、§4.4、图 6 · 整套题与单算子采用不同硬件</div>
+<div class="credit">CAKE 摘要、§4.4、<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6 ↗</a> · 整套题与单算子采用不同硬件</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">先对齐比较对象和计时范围，再谈加速倍数</p>
 <p data-note="opening-question">如果只能给业务方报一个速度数字，先问对方希望替换哪个版本，以及计时从哪里开始、到哪里结束。</p>
@@ -789,15 +789,15 @@
 <div class="slide-body">
 <table><thead>
 <tr><th>问题</th><th>优先阅读</th><th>重点核对</th></tr></thead><tbody>
-<tr><td>系统如何工作？</td><td><a href="https://arxiv.org/abs/2610.31034v1" target="_blank" rel="noopener">CANNBot-CAKE · arXiv v1 ↗</a>，Deng Pan、Xue-Jian Gao 等，2026 年 10 月</td><td>图 1 看架构，图 2 看路由，图 4、5 看性能判断与搜索。</td></tr>
-<tr><td>实验支持什么？</td><td>同一预印本的图 6、图 7 与实验章节。对照 CANN-Bench 第一季归档。</td><td>图 6 跟踪单个算子的多轮试验，图 7 比较不同难度。先看设备、题集、版本和分母。</td></tr>
+<tr><td>系统如何工作？</td><td><a href="https://arxiv.org/abs/2610.31034v1" target="_blank" rel="noopener">CANNBot-CAKE · arXiv v1 ↗</a>，Deng Pan、Xue-Jian Gao 等，2026 年 10 月</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">图 1</a> 看架构，<a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">图 2</a> 看路由，<a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">图 4</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">图 5</a> 看性能判断与搜索。</td></tr>
+<tr><td>实验支持什么？</td><td>同一预印本的<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 与实验章节。对照 CANN-Bench 第一季归档。</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 跟踪单个算子的多轮试验，<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 比较不同难度。先看设备、题集、版本和分母。</td></tr>
 <tr><td>当前仓库有什么？</td><td><a href="#repo-sources">报告中的仓库版本与文件入口</a>，2026 年 12 月 5 日核对</td><td>从应用仓找到插件，再看技能、知识、编程工具、观测和评测的具体提交。</td></tr>
 <tr><td>用户实际看到什么？</td><td><a href="#product-sources">产品与使用人群依据</a>、<a href="#glossary">术语速查</a>及相应版本的操作记录</td><td>区分界面设计、文档说明和真实运行。报告未逐端实测，也未复跑 NPU 实验。</td></tr></tbody></table><div class="callout">六幅英文插图取自上述 CAKE 预印本。中文流程、对照图和讲解示例依据报告整理。实验结果保留原研究的比较条件。</div></div>
 <div class="credit">CANNBot Design Lab · 研究资料与术语</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">从架构图、运行记录和具体版本复查结论</p>
 <p data-note="opening-question">需要复查时，应该先打开哪份材料？</p>
-<p data-note="talking-points">现场可任选一张图返回报告，展示原图号、页码和实现入口。需要核对产品时记录客户端、插件和部署环境。</p>
+<p data-note="talking-points">现场可点击图号打开论文对应页，也可以回到报告查看实现入口。需要核对产品时记录客户端、插件和部署环境。</p>
 <p data-note="audience-question">仓库会继续变化，研究快照不能替代当前安装信息。</p>
 <p data-note="transition">进入讨论。可以从自己正在使用的工作流中挑一项，沿证据链逐步核对。</p></aside>
 </div>

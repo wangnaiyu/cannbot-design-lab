@@ -114,10 +114,20 @@ function scale(big) {
   zoom.setAttribute('aria-pressed', String(big));
   canvas.scrollTo(0,0);
 }
-function openImage(src, alt, title) {
+function openImage(src, alt, title, source) {
   image.src = src;
   image.alt = alt;
-  dialog.querySelector('b').textContent = title;
+  const heading = dialog.querySelector('#imageTitle');
+  heading.textContent = title;
+  if (source) {
+    const link = document.createElement('a');
+    link.href = source;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = '查看原文 ↗';
+    link.setAttribute('aria-label', '在新标签页查看' + title + '（PDF）');
+    heading.append('　', link);
+  }
   dialog.showModal();
   scale(false);
 }
@@ -147,7 +157,8 @@ if (dialog.showModal) {
   document.querySelectorAll('.enlarge').forEach(a => a.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    openImage(a.href, a.querySelector('img').alt, a.nextElementSibling.querySelector('a').textContent.split(' · ').slice(1).join(' · '));
+    const source = a.closest('figure').querySelector('figcaption a');
+    openImage(a.href, a.querySelector('img').alt, source.textContent.split(' · ').slice(1).join(' · '), source.href);
   }));
   zoom.onclick = () => scale(zoom.getAttribute('aria-pressed') !== 'true');
   dialog.querySelector('#close').onclick = () => dialog.close();
