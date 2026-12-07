@@ -4,7 +4,7 @@
   var SITE = {
     github: 'https://github.com/wangnaiyu/cannbot-design-lab',
     catalogUrl: './_catalog.json',
-    defaultTab: 'design'
+    defaultTab: 'research'
   };
 
   /* ---------- DOM 工具 ---------- */

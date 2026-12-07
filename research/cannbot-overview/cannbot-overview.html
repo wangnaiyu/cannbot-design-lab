@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>认识 CANNBot · CANNBot Design Lab</title>
+<meta name="description" content="从昇腾开发者手里的任务出发，了解 CANNBot 的场景插件、算子生成、设备调优、知识复用，以及六个仓库和不同产品入口的分工。">
+<link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
+<script src="../../_shared/theme.js?v=d9894fa4c500"></script>
+<link rel="stylesheet" href="assets/report.css">
+<link rel="stylesheet" href="assets/deck.css">
+<script defer src="assets/report.js"></script>
+<script defer src="assets/deck.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#scope">跳到正文</a>
+<header class="bar">
+<nav class="pdl-shell pdl-shell--bar" aria-label="CANNBot Design Lab 导航">
+  <div class="pdl-shell__row">
+    <div class="pdl-shell__group" role="group" aria-label="对象路径">
+      <span class="pdl-shell__mark" aria-hidden="true"></span>
+      <a class="pdl-shell__link pdl-shell__home" href="../../index.html" aria-label="返回 CANNBot Design Lab 首页">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span><span class="lab-prefix">CANNBot </span>Design Lab</span>
+      </a>
+      <span class="pdl-shell__sep" aria-hidden="true">/</span>
+      <a class="pdl-shell__link pdl-shell__intent" href="../../index.html?tab=research">业务研究</a>
+      <span class="pdl-shell__sep" aria-hidden="true">/</span>
+      <a class="pdl-shell__link pdl-shell__intent" href="../../index.html?tab=research&amp;sub=domain">领域学习</a>
+    </div>
+    <div class="pdl-shell__group">
+      <div class="pdl-shell__related">
+        <button class="pdl-shell__btn" type="button" aria-expanded="false" aria-controls="relatedEntries">
+          <span>相关条目 3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="pdl-shell__menu" id="relatedEntries" hidden>
+          <li><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html">CANNBot CLI 设计模式<small>CANNBot Design Lab · 设计报告</small></a></li>
+          <li><a href="https://wangnaiyu.github.io/pto-design-lab/design/agent-in-the-loop/">Agent in the loop：把建议组织成可检查的实验<small>PTO Design Lab · 设计报告</small></a></li>
+        <li><a href="https://wangnaiyu.github.io/pto-design-lab/design/ide-embedded-skills/">IDE 内嵌 Skills：让选区成为可追问的上下文<small>PTO Design Lab · 设计报告</small></a></li>
+        </ul>
+      </div>
+      <a class="pdl-shell__link pdl-shell__repo" aria-label="GitHub 仓库" href="https://github.com/wangnaiyu/cannbot-design-lab" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span><svg class="repo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg><svg class="repo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <button id="themeToggle" type="button" aria-label="切换主题"></button>
+    </div>
+  </div>
+</nav>
+<label class="mobile">目录<select id="jump"><option value="scope">01　业务范围与使用人群</option><option value="engineering">02　为什么需要 CANNBot</option><option value="system">03　六个仓库如何协作</option><option value="workflow">04　一次完整的算子开发</option><option value="modes">05　生成与演进两种模式</option><option value="loops">06　两层演进机制</option><option value="designs">07　四个核心设计</option><option value="examples">08　实测案例与结果</option><option value="limits">09　价值与局限</option><option value="experience">10　产品体验设计洞察</option><option value="pypto">11　PyPTO 与性能分析</option><option value="sources">12　来源与术语</option></select><a href="#top">回到顶部</a></label>
+<div id="meter" aria-hidden="true"></div></header>
+<main class="wrap">
+<header class="hero"><div>
+<div class="kicker">领域研究　/　昇腾开发工具</div>
+<h1>认识 CANNBot</h1>
+<p>CANNBot 帮助开发者在昇腾上开发算子、迁移模型和优化推理。从产品入口和仓库分工出发，以 CAKE 为例，看看智能体怎样把一项需求做成可交付的算子，再根据设备实测结果改进它。</p>
+<div class="meta">2026 年 12 月 5 日更新　·　仓库分析、研究案例与体验设计</div>
+<nav class="jump" aria-label="选读"><a href="#system">看系统架构 ↓</a><a href="#workflow">走一遍开发流程 ↓</a><a href="#examples">读实测案例 ↓</a></nav>
+</div><img src="assets/cover.svg" width="800" height="450" alt="从代码、数据分块到 NPU 执行的分层示意"></header>
+<div class="editions" role="tablist" aria-label="阅读版本" hidden>
+  <button role="tab" id="reportTab" aria-selected="true" aria-controls="report">报告版</button>
+  <button role="tab" id="deckTab" aria-selected="false" aria-controls="deck" tabindex="-1">演示Deck版</button>
+</div>
+<!-- 每页通过 data-chapter 对应报告正文。页码、选页菜单与回读链接由同一组章节生成。 -->
+<div id="deck" role="tabpanel" aria-labelledby="deckTab" hidden>
+  <div class="deck-player">
+    <div class="show-space">
+      <aside class="deck-side" hidden aria-label="逐页导航"><div class="side-head"><b>逐页导航</b><button type="button" data-view="show" aria-label="收起导航">×</button></div><div class="thumb-list"></div></aside>
+      <div class="side-grip" role="separator" tabindex="0" aria-label="调整导航宽度" aria-orientation="vertical" hidden></div>
+      <div class="deck-stage" aria-roledescription="幻灯片放映" role="region" aria-label="认识 CANNBot" tabindex="-1"><div class="screen"><div class="film">
+<div class="slide split" data-key="scope" data-chapter="scope" data-target="scope" data-act="业务范围与使用人群">
+        <div class="cover-composition">
+          <div><h2>认识 CANNBot</h2><p>开发者可以在终端、IDE、Web 或适配的编码工具中提出任务。CANNBot 把昇腾领域知识、专业工具和执行流程交给智能体，帮助开发者实现算子、迁移模型和优化推理。</p><span class="cover-author">wangnaiyu</span></div>
+          <img src="assets/deck-chip.svg" width="680" height="465" alt="从代码、数据分块到芯片执行">
+        </div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">认识 CANNBot</p>
+<p data-note="opening-question">如果拿到一段能运行的模型代码，谁来把它做成可交付的昇腾算子？</p>
+<p data-note="talking-points">先用全景图定位用户入口，再用一条需求串起算子交付、四项设计、实测和产品体验。时间有限时，按 3 打开总览，重点讲第 2、3、9、10、13、19、23、25、27、31、34、35 页。</p>
+<p data-note="audience-question">算子只是 CANNBot 的一个业务切面。案例的数字来自 CAKE 研究。</p>
+<p data-note="transition">先从开发者每天打开的工具看起，再沿着一项任务找到背后的仓库。</p></aside>
+</div>
+<div class="slide" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
+<h2>CANNBot 全景图</h2>
+<p class="premise">开发者从熟悉的工作界面提出任务。场景插件组织智能体调用技能、查阅知识和运行工具，开发者可以据此检查代码、执行记录和验证结果。</p>
+<div class="slide-body">
+<div class="diagram-scroll"><div class="map panorama" role="group" aria-label="CANNBot 用户入口与六仓分工。终端、IDE、Web 和其他适配工具接入场景工作流。应用仓组织任务，技能、知识和算子编程工具支持实现，Sentry 与 CANN-Bench 分别按需观测过程、评测产物。">
+  <svg viewBox="0 0 1080 232" aria-label="用户接入方式">
+  <defs><marker id="pan-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+  <g class="entry" transform="translate(3 0)">
+    <text x="0" y="21">CLI 终端工作台</text>
+    <text class="hint" x="0" y="46">用键盘切换会话，跟进执行输出</text>
+    <a class="workbench-preview" href="assets/cli-workbench.svg" aria-label="放大CLI 终端工作台示意图" data-caption="CLI 终端工作台" data-description="上方是三个会话的状态，下方是常驻指令台和快捷键栏。" transform="translate(0 62)">
+      <title>放大查看CLI 终端工作台示意图</title>
+      <image href="assets/cli-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
+      <rect width="247" height="149" rx="7"/>
+    </a>
+  </g>
+  <g class="entry" transform="translate(277 0)">
+    <text y="21">IDE 插件</text><text class="hint" y="46">结合当前工程提问，对照代码审改</text>
+    <a class="workbench-preview" href="assets/ide-workbench.svg" aria-label="放大IDE 插件示意图" data-caption="IDE 插件" data-description="左侧展开工程目录，中间对比代码变更并查看终端输出，右侧插件列出变更文件和差异，底部可以继续提问。" transform="translate(0 62)">
+      <title>放大查看IDE 插件示意图</title>
+      <image href="assets/ide-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
+      <rect width="247" height="149" rx="7"/>
+    </a>
+  </g>
+  <g class="entry" transform="translate(551 0)">
+    <text y="21">Web 工作界面</text><text class="hint" y="46">跨项目查找会话，选择智能体或团队</text>
+    <a class="workbench-preview" href="assets/web-workbench.svg" aria-label="放大Web 工作台首页示意图" data-caption="Web 工作台首页" data-description="左侧按项目查找会话并查看环境状态。中间选择智能体、输入任务，下方可以选择团队。" transform="translate(0 62)">
+      <title>放大查看Web 工作台首页示意图</title>
+      <image href="assets/web-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
+      <rect width="247" height="149" rx="7"/>
+    </a>
+  </g>
+  <g class="entry" transform="translate(825 0)">
+    <text y="21">其他接入方式</text><text class="hint" y="46">在适配的宿主中安装插件或技能</text>
+    <rect class="host-frame" y="62" width="247" height="149" rx="7"/>
+    <g transform="translate(13 74)">
+      <g transform="translate(0 0)"><image width="28" height="28" href="assets/brands/deepseek.svg"/><text class="host" x="35" y="11">DeepSeek<tspan x="35" dy="16">Harness</tspan></text></g>
+      <g transform="translate(121 0)"><image x="-4" y="-4" width="36" height="36" href="assets/brands/codex.png"/><text class="host" x="35" y="19">Codex</text></g>
+      <g transform="translate(0 48)"><image width="28" height="28" href="assets/brands/claude.svg"/><text class="host" x="35" y="19">Claude Code</text></g>
+      <g transform="translate(121 48)"><image class="day-mark" width="28" height="28" href="assets/brands/opencode.svg"/><image class="night-mark" width="28" height="28" href="assets/brands/opencode-dark.svg"/><text class="host" x="35" y="19">OpenCode</text></g>
+      <g transform="translate(0 97)"><rect class="trae-bg" width="28" height="28" rx="7"/><image x="4" y="4" width="20" height="20" href="assets/brands/trae.svg"/><text class="host" x="35" y="19">TRAE</text></g>
+      <g transform="translate(121 97)"><image width="28" height="28" href="assets/brands/codearts.svg"/><text class="host" x="35" y="19">CodeArts</text></g>
+    </g>
+  </g>
+  <path class="wire" d="M126 211V231H949V211M400 211V231M674 211V231"/>
+  </svg>
+  <div class="pan-link" aria-hidden="true"></div>
+  <svg viewBox="0 196 1080 89" aria-label="场景插件与应用仓">
+  <path class="wire" d="M540 196V218" marker-end="url(#pan-arrow)"/>
+  <g class="primary">
+    <rect x="3" y="219" width="1074" height="66" rx="8"/>
+    <text x="142" y="247" class="repo">cannbot</text><text x="142" y="268" class="sub">应用仓 · 组织场景插件</text>
+    <path d="M275 232V272" stroke="currentColor" opacity=".45"/>
+    <text x="395" y="258">选择开发工作流</text><text x="507" y="258">→</text>
+    <text x="649" y="258">智能体调用工具并验证</text><text x="789" y="258">→</text>
+    <text x="925" y="258">返回产物与运行记录</text>
+  </g>
+  </svg>
+  <div class="pan-support" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg viewBox="0 285 1080 133" aria-label="开发支持、过程观测与算子评测">
+  <path class="wire" d="M104 349V330H322M540 349V330H322M322 349V330"/>
+  <path class="wire" d="M322 330V285"/>
+  <text class="tag" x="407" y="313">按任务提供支持</text>
+  <path class="wire dash" d="M758 285V349" marker-end="url(#pan-arrow)"/>
+  <path class="wire dash" d="M976 285V349" marker-end="url(#pan-arrow)"/>
+  <text class="tag" x="804" y="315">观测过程</text><text class="tag" x="1023" y="315">评测产物</text>
+  <g class="repos">
+    <rect x="3" y="349" width="202" height="67" rx="7"/>
+    <text x="104" y="375" class="repo">cannbot-skills</text><text x="104" y="398" class="sub">技能、脚本与操作模板</text>
+    <rect x="221" y="349" width="202" height="67" rx="7"/>
+    <text x="322" y="375" class="repo">cannbot-knowledge</text><text x="322" y="398" class="sub">接口、优化与排障知识</text>
+    <rect x="439" y="349" width="202" height="67" rx="7"/>
+    <text x="540" y="375" class="repo">cannbot-dsl</text><text x="540" y="398" class="sub">算子编程语言与工具</text>
+    <rect class="optional" x="657" y="349" width="202" height="67" rx="7"/>
+    <text x="758" y="375" class="repo">cannbot-sentry</text><text x="758" y="398" class="sub">追踪会话与工具调用</text>
+    <rect class="optional" x="875" y="349" width="202" height="67" rx="7"/>
+    <text x="976" y="375" class="repo">cann-bench</text><text x="976" y="398" class="sub">用题集检验正确性与性能</text>
+  </g>
+</svg>
+</div></div>
+</div>
+<div class="credit">界面为设计示意。虚线表示按需接入，支持范围随版本变化。</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">从用户接触的界面，一路看到支撑任务的六个仓库。</p>
+<p data-note="opening-question">在终端请智能体优化一个算子，和在 IDE 里审查它改过的代码，背后各需要哪些能力？</p>
+<p data-note="talking-points">从上往下读。点击任一界面可放大。终端把会话状态、指令台和快捷键放在一起。IDE 中间显示代码差异和终端输出，开发者可以对照右侧插件列出的变更逐项检查。Web 首页左侧按项目组织会话，中间可以选择智能体、输入任务或进入团队。已有编码工具也可以接入。DeepSeek Harness（DSH）还提供专门的 CANNBot 工作台。中间的应用仓组织工作流。下方左侧三个仓库提供可以复用的方法、知识与编程工具。右侧分别帮助查清智能体做了什么，以及交付的算子表现如何。</p>
+<p data-note="audience-question">这是职责关系图。产品线框依据设计材料概括，不能据此判断各端都已上线、可以互通或支持所有插件。具体任务也未必依赖全部仓库。另有 Ascend/agent-skills 收录和分发技能。</p>
+<p data-note="transition">接下来从开发者可能发给智能体的一条请求开始，看看这些能力何时派上用场。</p></aside>
+</div>
+<div class="slide" data-key="request" data-chapter="scope" data-target="scope" data-act="业务范围与使用人群" hidden>
+<h2>“把这段计算放到昇腾上，能不能再快一点？”</h2>
+<p class="premise">假设一个团队已经有一段 PyTorch 参考代码。它在模型中被频繁调用，开发者想把几步计算合并为一个算子。</p>
+
+<div class="slide-body"><blockquote>请保留原来的输入和输出，在目标芯片上验证精度，再和原实现比较耗时。<br>如果还值得优化，请告诉我下一轮准备改什么。</blockquote><div class="trio"><div><h3>算得对吗？</h3><p>先约定数据形状、类型和误差。每组输入都要有可比对的参考输出。</p></div><div><h3>能接进工程吗？</h3><p>需要可安装的产物、调用接口和构建记录。换一台机器也要能复查。</p></div><div><h3>值得替换吗？</h3><p>固定输入、硬件和计时范围。既要看收益，也要知道哪些用例变慢了。</p></div></div></div>
+<div class="credit">贯穿示例 · 根据算子开发场景编写</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">“把这段计算放到昇腾上，能不能再快一点？”</p>
+<p data-note="opening-question">这句话里藏了几个验收条件？</p>
+<p data-note="talking-points">先只读需求，停一下，让听众提出缺失的信息。按正确性、可部署性、性能三个问题收拢答案。</p>
+<p data-note="audience-question">示例用来解释流程，后面的 EngramGateFusion 有独立的测试记录。</p>
+<p data-note="transition">先定位这项需求在 CANNBot 中属于哪类工作。</p></aside>
+</div>
+<div class="slide" data-key="business" data-chapter="scope" data-target="audiences" data-act="业务范围与使用人群" hidden>
+<h2>同一个模型项目，会在不同层次用到 CANNBot</h2>
+<p class="premise">CANN 是昇腾神经网络处理器（NPU）的软件平台。模型由许多计算操作组成，每种操作称为算子。一个部署问题可能需要从整个模型一直查到芯片上的一次计算。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>谁遇到了问题</th><th>任务从哪里开始</th><th>可以调用的能力</th><th>怎样判断做完了</th></tr></thead><tbody>
+<tr><td>模型工程师</td><td>迁移推理服务，或排查整模型变慢</td><td>模型迁移、推理优化、图编译与自定义算子入图</td><td>输出达到要求，整模型延迟或吞吐满足目标</td></tr>
+<tr><td>算子开发者</td><td>已有公式、参考代码，或一个正确但较慢的算子</td><td>直调或注册开发、专用语言插件、CAKE 并行调优</td><td>能安装、调用，目标用例的精度与性能可复查</td></tr>
+<tr><td>通信与系统开发者</td><td>多设备协作时出现通信开销</td><td>集合通信算子开发、运行环境与执行分析</td><td>在目标环境中核对通信结果与开销</td></tr>
+<tr><td>工具和技能维护者</td><td>智能体反复失败，交付时间过长</td><td>观察会话和工具调用，修订技能、知识或插件</td><td>用同类任务回归，比较失败位置和执行成本</td></tr></tbody></table><div class="callout">接下来沿第二行深入。单个算子的提速能给模型带来多少收益，还取决于它占总耗时的比例。</div></div>
+<div class="credit">应用仓场景清单 · 人群按任务归纳</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一个模型项目，会在不同层次用到 CANNBot</p>
+<p data-note="opening-question">模型慢，为什么不能直接从写算子开始？</p>
+<p data-note="talking-points">让听众从自己所在的一行读到最右侧。模型工程师先要定位热点，确认瓶颈后才值得进入算子层。</p>
+<p data-note="audience-question">这些是使用场景的归纳，不能推断各类用户的实际规模。</p>
+<p data-note="transition">同一个任务可以从哪些产品入口发起？</p></aside>
+</div>
+<div class="slide" data-key="products" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
+<h2>开发者选择工作入口，插件决定能执行哪些步骤</h2>
+<p class="premise">智能体（Agent）理解目标、调用工具并根据结果决定下一步。技能（Skill）描述一项专业工作怎么做。场景插件把智能体、技能和脚本组织成可执行流程。</p>
+
+<div class="slide-body"><div class="trio"><div><h3>终端 CLI</h3><p><strong>适合在命令行中并行工作的人。</strong></p><p>在工程目录发起任务，按智能体或自定义分组管理会话。长任务运行时，可以切到另一项工作，再回来查看输出。</p></div><div><h3>IDE 插件</h3><p><strong>适合围绕当前代码审查改动的人。</strong></p><p>结合文件上下文确认任务、查 API、生成或质检文档。通过差异视图判断哪些修改应保留。</p></div><div><h3>Web 工作界面</h3><p><strong>适合跨工作区跟进任务的人。</strong></p><p>连接环境，查看主智能体和子任务的回答、进度与改动，管理技能、插件或定时任务。</p></div></div><div class="callout"><b>沿用已有工具。</b> 安装说明还列出 OpenCode、Codex、Claude Code 等宿主。DeepSeek Harness 另有工作台，可选服务器、目录和工作流。具体支持范围要看插件和运行环境。</div></div>
+<div class="credit">CLI、IDE、Web 为设计场景 · 宿主与工作台依据应用仓文档，未逐端实测</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">开发者选择工作入口，插件决定能执行哪些步骤</p>
+<p data-note="opening-question">在 IDE 和终端发起相似任务，执行流程一定一样吗？</p>
+<p data-note="talking-points">把界面、场景插件、实际运行环境分开讲。举例说，工作台可以连远端 Linux 环境，界面所在的机器未必承担设备测试。</p>
+<p data-note="audience-question">设计稿不能证明已经上线，也不能证明跨端状态同步。</p>
+<p data-note="transition">无论从哪一端进入，工程仍然要过同样的验收关。</p></aside>
+</div>
+<div class="slide" data-key="engineering" data-chapter="engineering" data-target="engineering-2" data-act="业务范围与使用人群" hidden>
+<h2>一次算子交付，至少要回答四组工程问题</h2>
+<p class="premise">通用模型可能缺少 AscendC、硬件和工具链经验。即便生成了外观合理的代码，开发者仍需逐项验证。下面把十二项工作按验收目的放在一起。</p>
+
+<div class="slide-body"><ol class="track"><li>定义正确答案</li><li>把算法落到芯片上</li><li>交给工程实际调用</li><li>根据实测决定是否交付</li></ol>
+<table><thead>
+<tr><th>要回答的问题</th><th>具体工程任务</th><th>留下什么供下一步检查</th></tr></thead><tbody>
+<tr><td>01　究竟算什么？</td><td>理解公式、形状、数据类型和边界。建立 PyTorch 参考实现及测试输入。</td><td>规格、参考输出、允许误差</td></tr>
+<tr><td>02　如何高效执行？</td><td>选择技术路线，制定分块策略，编写设备侧计算、搬运和同步逻辑。</td><td>主机侧分块方案、设备侧核函数</td></tr>
+<tr><td>03　其他人能用吗？</td><td>构建工程与接口，编译、打包和安装，实际调用并核对功能与精度。</td><td>安装包、调用示例、逐用例验证结果</td></tr>
+<tr><td>04　还要改哪里？</td><td>采集性能数据，分析瓶颈，迭代优化并回归验证，交付版本并记录经验。</td><td>可比较的耗时、改动原因、最终版本与限制</td></tr></tbody></table></div>
+<div class="credit">算子工程任务 · 对应报告第 2 章的十二项工作</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">一次算子交付，至少要回答四组工程问题</p>
+<p data-note="opening-question">一次编译成功，能回答表中几个问题？</p>
+<p data-note="talking-points">用分块举例。片上存储有限，需要把大输入拆成小块，并安排计算与搬运。拆得过细会增加调度开销，过大又可能放不下。</p>
+<p data-note="audience-question">这四组按验收目的归类。真实流程会在失败时回到前面的步骤。</p>
+<p data-note="transition">这些工作分别由哪些仓库支持？</p></aside>
+</div>
+<div class="slide" data-key="system" data-chapter="system" data-target="system" data-act="业务范围与使用人群" hidden>
+<h2>五个 CANNBot 仓库组织开发，CANN-Bench 提供评测</h2>
+<p class="premise">从中间的应用仓开始读。左边提供可复用的能力，右边把工作过程和工程结果分开检查。虚线表示按需接入。</p>
+
+<div class="slide-body"><svg class="map" viewBox="0 0 1040 326" role="img" aria-label="应用组织任务，技能、知识与语言支持实现，设备验证产物，评测与观测分别回答不同问题"><defs><marker id="tip-repos" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+<path class="wire " d="M224 41H279V133H340" marker-end="url(#tip-repos)"/>
+<path class="wire " d="M224 155H340" marker-end="url(#tip-repos)"/>
+<path class="wire " d="M224 269H279V177H340" marker-end="url(#tip-repos)"/>
+<path class="wire " d="M573 155H704" marker-end="url(#tip-repos)"/>
+<path class="wire dash" d="M457 115V36H704" marker-end="url(#tip-repos)"/>
+<path class="wire dash" d="M856 195V245" marker-end="url(#tip-repos)"/>
+<g class="box"><rect x="10" y="5" width="214" height="72" rx="9"/><text x="117.0" y="35.5" class="main">cannbot-skills</text><text x="117.0" y="58.5" class="sub">操作步骤、脚本与模板</text></g>
+<g class="box"><rect x="10" y="119" width="214" height="72" rx="9"/><text x="117.0" y="149.5" class="main">cannbot-knowledge</text><text x="117.0" y="172.5" class="sub">接口、调优与排障知识</text></g>
+<g class="box"><rect x="10" y="233" width="214" height="72" rx="9"/><text x="117.0" y="263.5" class="main">cannbot-dsl</text><text x="117.0" y="286.5" class="sub">可选的算子表达方式</text></g>
+<g class="primary"><rect x="340" y="115" width="233" height="80" rx="9"/><text x="456.5" y="149.5" class="main">cannbot</text><text x="456.5" y="172.5" class="sub">组织插件、智能体与验收</text></g>
+<g class="box"><rect x="704" y="115" width="304" height="80" rx="9"/><text x="856.0" y="149.5" class="main">构建工程，在设备上运行</text><text x="856.0" y="172.5" class="sub">得到代码、精度结果与耗时</text></g>
+<g class="box"><rect x="704" y="3" width="304" height="66" rx="9"/><text x="856.0" y="30.5" class="main">cannbot-sentry</text><text x="856.0" y="53.5" class="sub">可选观测 · 智能体怎样工作</text></g>
+<g class="box"><rect x="704" y="245" width="304" height="66" rx="9"/><text x="856.0" y="272.5" class="main">cann-bench</text><text x="856.0" y="295.5" class="sub">可选评测 · 算子表现如何</text></g><text class="tag" x="637" y="143">执行与验证</text><text class="tag" x="577" y="26">会话与工具调用</text><text class="tag" x="922" y="225">题集与评分</text></svg><button class="open-map" data-open="architecture">查看完整六仓架构图 ↗</button></div>
+<div class="credit">依据应用仓架构与各仓职责整理 · 关系随具体插件变化</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">五个 CANNBot 仓库组织开发，CANN-Bench 提供评测</p>
+<p data-note="opening-question">为什么评测和观测要分开？</p>
+<p data-note="talking-points">沿实线走一次开发，再沿两条虚线读两份证据。CANN-Bench 有题集和评分规则，Sentry 能帮助回看工具和技能的执行过程。</p>
+<p data-note="audience-question">并非每个插件都使用 CANNBot DSL 或接入统一评测。另有 Ascend/agent-skills 负责生态收录和分发。</p>
+<p data-note="transition">用同一个“慢”字试着选对工具。</p></aside>
+</div>
+<div class="slide" data-key="evidence" data-chapter="system" data-target="system" data-act="业务范围与使用人群" hidden>
+<h2>开发者说“慢”，先问计时从哪里开始</h2>
+<p class="premise">回到那段 PyTorch 计算。要决定下一步改模型、改算子还是改智能体，需要把几种耗时分开记录。</p>
+
+<div class="slide-body"><div class="trio"><div><h3>模型响应慢</h3><p><strong>看一次完整推理。</strong></p><p>从应用请求到返回结果，包含框架调度、多个算子和可能重叠的工作。</p><p>先定位热点。只有占用足够时间的计算，才值得投入专项优化。</p></div><div><h3>算子运行慢</h3><p><strong>看设备性能分析。</strong></p><p>Profiling 记录计算、数据搬运、等待和各核心的执行时间。项目用例或基准评测用来比较版本。</p><p>先识别瓶颈，再选择分块、融合或调度等改法。</p></div><div><h3>智能体交付慢</h3><p><strong>看会话与工具记录。</strong></p><p>一次任务可能包含多轮编译、失败重试、设备排队和人工确认。Sentry 可以帮助追踪执行过程。</p><p>查清时间花在哪个阶段，再决定是否修改技能。</p></div></div><div class="callout">举例来说，若某个串行算子只占总耗时的 10%，将它的耗时减半，整模型总耗时约减少 5%。这里假设其他工作不变。</div></div>
+<div class="credit">分析示例 · 10% 为教学假设</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">开发者说“慢”，先问计时从哪里开始</p>
+<p data-note="opening-question">把一个算子提速两倍，模型也能快两倍吗？</p>
+<p data-note="talking-points">可以用 100 毫秒总耗时、其中 10 毫秒属于这个算子来口算。改完总耗时是 95 毫秒。</p>
+<p data-note="audience-question">有重叠执行时不能直接相加。测量边界一变，加速比的含义也变了。</p>
+<p data-note="transition">接下来选一个能同时观察开发过程和设备结果的工作流。</p></aside>
+</div>
+<div class="slide" data-key="workflow" data-chapter="workflow" data-target="workflow" data-act="跟随 CAKE 交付一个算子" hidden>
+<h2>CAKE 把开发、调优和经验复用放进同一套工作流</h2>
+<p class="premise">CAKE 是 Collaborative Agentic Kernel Evolution 的缩写。CANNBot-CAKE 可译为“面向昇腾 NPU 的协同智能体算子演进系统”。它把智能体、技能、评测与知识复用集中在一个场景中，论文还公开了架构和逐轮实验，适合用来观察 CANNBot 如何工作。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="1"></div><div>
+<dl>
+<dt>谁执行？</dt><dd>生成与演进智能体编排任务，Router 选路线，Skills 执行专业步骤。</dd>
+<dt>怎么检查？</dt><dd>Harness 组织执行和检查。评测环节给出正确性与性能证据。</dd>
+<dt>怎样留给以后？</dt><dd>CAKE Book 保存经验。自演进智能体分析历史记录，提出知识或流程改进。</dd></dl></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">CAKE 原文 · 图 1，第 3 页 ↗</a> · Pan 等 · CANNBot-CAKE，arXiv v1 · 其他场景可有不同流程</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">CAKE 把开发、调优和经验复用放进同一套工作流</p>
+<p data-note="opening-question">为什么不直接从任意一个插件讲起？</p>
+<p data-note="talking-points">指向图左侧的生成和演进任务，再指出共享知识与右侧自演进智能体。CAKE 的英文是 Collaborative Agentic Kernel Evolution。它让三种不同时间尺度的工作同时可见。</p>
+<p data-note="audience-question">研究架构、某次提交中的社区插件和用户能看到的界面需要分别核对。</p>
+<p data-note="transition">按开发者实际要做的判断，重新读这张架构图。</p></aside>
+</div>
+<div class="slide" data-key="journey" data-chapter="workflow" data-target="workflow" data-act="跟随 CAKE 交付一个算子" hidden>
+<h2>同一条需求会经过两次关键判断</h2>
+<p class="premise">先判断结果是否正确，再判断性能是否值得继续投入。构建失败、精度错误和速度不达标，需要返回不同步骤。</p>
+
+<div class="slide-body"><svg class="map" viewBox="0 0 1040 303" role="img" aria-label="规格到交付，失败修复、验收或继续优化"><defs><marker id="tip-journey" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+<path class="wire " d="M183 50H215" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M396 50H429" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M601 50H634" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M799 50H839" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M935 85V193" marker-end="url(#tip-journey)"/>
+<path class="wire dash" d="M856 85V133H510V85" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M839 213H700" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M593 193V160H882V193" marker-end="url(#tip-journey)"/>
+<path class="wire " d="M935 269V292H138V269" marker-end="url(#tip-journey)"/>
+<g class="box"><rect x="5" y="15" width="178" height="70" rx="9"/><text x="94.0" y="44.5" class="main">明确规格</text><text x="94.0" y="67.5" class="sub">输入、输出、约束</text></g>
+<g class="box"><rect x="215" y="15" width="181" height="70" rx="9"/><text x="305.5" y="44.5" class="main">建立参考实现</text><text x="305.5" y="67.5" class="sub">正确答案与用例</text></g>
+<g class="box"><rect x="429" y="15" width="172" height="70" rx="9"/><text x="515.0" y="44.5" class="main">选择路线</text><text x="515.0" y="67.5" class="sub">生成代码与工程</text></g>
+<g class="box"><rect x="634" y="15" width="165" height="70" rx="9"/><text x="716.5" y="44.5" class="main">构建与安装</text><text x="716.5" y="67.5" class="sub">在目标环境调用</text></g>
+<g class="primary"><rect x="839" y="15" width="192" height="70" rx="9"/><text x="935.0" y="44.5" class="main">精度验证</text><text x="935.0" y="67.5" class="sub">逐用例对照参考值</text></g>
+<g class="box"><rect x="839" y="193" width="192" height="76" rx="9"/><text x="935.0" y="225.5" class="main">判断是否继续</text><text x="935.0" y="248.5" class="sub">比较实测结果与目标</text></g>
+<g class="box"><rect x="487" y="193" width="213" height="76" rx="9"/><text x="593.5" y="225.5" class="main">并行优化并复测</text><text x="593.5" y="248.5" class="sub">筛除错误或退化版本</text></g>
+<g class="primary"><rect x="5" y="193" width="260" height="76" rx="9"/><text x="135.0" y="225.5" class="main">交付最佳有效版本</text><text x="135.0" y="248.5" class="sub">源码、安装包、验证与限制</text></g><text class="tag" x="969" y="143">通过</text><text class="tag" x="670" y="123">未通过，定位后返回相应阶段</text><text class="tag" x="770" y="203">仍有预算和空间</text><text class="tag" x="700" y="151">比较后再判断</text><text class="tag" x="431" y="282">已达目标、收益有限或预算用尽</text></svg><button class="open-map" data-open="delivery">展开完整交付流程 ↗</button></div>
+<div class="credit">CAKE §2–3 · 横向图按用户决策重排，虚线为修复示意</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一条需求会经过两次关键判断</p>
+<p data-note="opening-question">如果输出错了，可以继续比速度吗？</p>
+<p data-note="talking-points">先沿上排走到精度验证。接口绑定失败时检查构建和安装，误差超限时核查规格、参考值和实现。只有有效版本才能成为优化起点。</p>
+<p data-note="audience-question">若预算用完仍没有通过验证的版本，应交接失败记录，不能声称完成交付。</p>
+<p data-note="transition">当验证通过时，接手的人需要拿到什么？</p></aside>
+</div>
+<div class="slide" data-key="deliver" data-chapter="workflow" data-target="deliverables" data-act="跟随 CAKE 交付一个算子" hidden>
+<h2>交付时，另一位工程师应当能安装、复测和解释结果</h2>
+<p class="premise">用“换一个人、换一台目标设备还能不能复查”来检验交付物。每一项材料都对应一个实际操作。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>接手者要做什么</th><th>需要带走的材料</th><th>验收时追问什么</th></tr></thead><tbody>
+<tr><td>重建正确答案</td><td>算子规格、PyTorch 参考实现、测试输入、误差阈值和必要的随机种子</td><td>边界形状、类型和参数都覆盖了吗？</td></tr>
+<tr><td>重建可执行工程</td><td>主机侧分块逻辑、设备侧核函数、构建配置、元数据和调用包装</td><td>哪些代码决定分块和数据搬运？</td></tr>
+<tr><td>安装并实际调用</td><td>适配目标环境的 CANN 自定义算子包、Python 绑定和调用示例</td><td>安装后，接口能否找到并成功调用？</td></tr>
+<tr><td>复核结果与收益</td><td>逐用例精度、失败输入、性能基线、设备记录、版本来源与已知限制</td><td>比较对象是谁？有没有变慢或未通过的输入？</td></tr></tbody></table><div class="callout">把“已生成代码”“已编译”“已验证”“可交付”分开记录。后面会看到，最快版本出现后，团队仍然做了一轮交付验证。</div></div>
+<div class="credit">CAKE §2 · 交付清单按接手任务整理</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">交付时，另一位工程师应当能安装、复测和解释结果</p>
+<p data-note="opening-question">如果只给你一份安装包，哪些问题仍然无从回答？</p>
+<p data-note="talking-points">让听众分别扮演调用者、维护者和评测者。三个人需要同一个版本号，才能把结果对应到相同代码。</p>
+<p data-note="audience-question">具体插件的交付结构可能不同。表中列的是希望保留的证据。</p>
+<p data-note="transition">交付正确版本以后，可以选择停下，也可以继续。</p></aside>
+</div>
+<div class="slide" data-key="modes" data-chapter="modes" data-target="modes" data-act="跟随 CAKE 交付一个算子" hidden>
+<h2>只有需求时先生成，已有正确实现时可以直接调优</h2>
+<p class="premise">Generation 和 Evolution 是 CAKE 的两种任务入口。选哪一个，取决于手里有没有能用来比较的版本，以及愿意投入多少设备时间。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>如何选择</th><th>Generation · 生成</th><th>Evolution · 演进</th></tr></thead><tbody>
+<tr><td>从哪里开始</td><td>公式、自然语言、接口说明或参考代码</td><td>通过正确性检查的实现和可复测的基线</td></tr>
+<tr><td>智能体主要做什么</td><td>理解语义，生成工程，编译验证并修复</td><td>分析设备瓶颈，多路试验，比较候选版本</td></tr>
+<tr><td>何时结束</td><td>满足交付条件，或记录未能通过的阶段</td><td>接近目标、继续收益有限，或达到预算上限</td></tr>
+<tr><td>用户拿到什么</td><td>可部署版本及其规格、源码和验证材料</td><td>最佳有效版本、与基线的差异和未采用方案的依据</td></tr>
+<tr><td>社区插件入口</td><td><code>cake:cake</code></td><td><code>cake:cake-evo</code></td></tr></tbody></table><div class="callout">两种模式可以连续使用。保存第一份正确实现、输入和设备记录，下一轮才有公平的比较起点。</div></div>
+<div class="credit">CAKE §2–3 · 社区插件文档中的入口随版本变化</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">只有需求时先生成，已有正确实现时可以直接调优</p>
+<p data-note="opening-question">能否只做演进？</p>
+<p data-note="talking-points">有正确实现时可以直接建立基线。只有公式时，即使目标是性能，也要先得到可比较的版本。</p>
+<p data-note="audience-question">生成阶段也可以包含性能检查。模式的区别在于主要目标。</p>
+<p data-note="transition">“演进模式”和“系统自演进”容易混淆，下一页按改变的对象来区分。</p></aside>
+</div>
+<div class="slide" data-key="loops" data-chapter="loops" data-target="loops" data-act="跟随 CAKE 交付一个算子" hidden>
+<h2>同一份运行记录，能在两个层次发挥作用</h2>
+<p class="premise">算子级演进改变这次要交付的代码。系统级演进改变后续任务能检索到的经验，以及智能体遵循的技能、模板和规则。</p>
+
+<div class="slide-body"><svg class="map" viewBox="0 0 1040 310" role="img" aria-label="左侧为当前算子优化，右侧为跨任务经验，记录进入知识库，审核后影响后续任务"><defs><marker id="tip-levels" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+<path class="wire " d="M204 68V123" marker-end="url(#tip-levels)"/>
+<path class="wire " d="M204 181V236" marker-end="url(#tip-levels)"/>
+<path class="wire " d="M100 236V220H4V152H18" marker-end="url(#tip-levels)"/>
+<path class="wire " d="M836 68V123" marker-end="url(#tip-levels)"/>
+<path class="wire " d="M836 181V236" marker-end="url(#tip-levels)"/>
+<path class="wire dash" d="M390 152H503V39H650" marker-end="url(#tip-levels)"/>
+<path class="wire dash" d="M650 265H553V197H425V165H390" marker-end="url(#tip-levels)"/>
+<g class="primary"><rect x="18" y="10" width="372" height="58" rx="9"/><text x="204.0" y="45.0" class="main">当前算子 · 固定规格和正确性要求</text></g>
+<g class="box"><rect x="18" y="123" width="372" height="58" rx="9"/><text x="204.0" y="158.0" class="main">分析瓶颈，并行修改，实测比较</text></g>
+<g class="box"><rect x="18" y="236" width="372" height="58" rx="9"/><text x="204.0" y="271.0" class="main">决定继续探索，或交付有效版本</text></g>
+<g class="primary"><rect x="650" y="10" width="372" height="58" rx="9"/><text x="836.0" y="45.0" class="main">跨任务 · 汇总成功与失败轨迹</text></g>
+<g class="box"><rect x="650" y="123" width="372" height="58" rx="9"/><text x="836.0" y="158.0" class="main">自演进智能体提炼经验与适用条件</text></g>
+<g class="box"><rect x="650" y="236" width="372" height="58" rx="9"/><text x="836.0" y="271.0" class="main">知识可检索，稳定变更经人工审核</text></g><text class="tag" x="70" y="210">继续探索</text><text class="tag" x="564" y="29">留下运行记录</text><text class="tag" x="478" y="218">影响下一次选择</text><text class="tag" x="280" y="102">设备反馈</text><text class="tag" x="279" y="216">比较收益</text><text class="tag" x="906" y="102">查重复问题</text><text class="tag" x="899" y="216">核对反例</text></svg><button class="open-map" data-open="evolution">查看两层演进的完整反馈路径 ↗</button></div>
+<div class="credit">CAKE §3、§5 · 虚线表示跨任务的信息传递</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一份运行记录，能在两个层次发挥作用</p>
+<p data-note="opening-question">一次普通生成没有提速，也可能帮助系统改进吗？</p>
+<p data-note="talking-points">某编译器版本反复报错。当前任务先修复，跨任务再查出现条件和反例。经验可以先入库，也可以直接提出工程变更建议。</p>
+<p data-note="audience-question">系统级改进不等于模型自动重新训练。写成正式规则还要经过审核和回归。</p>
+<p data-note="transition">接下来拆开看支撑这两层工作的四个设计，先从选择路线开始。</p></aside>
+</div>
+<div class="slide" data-key="designs" data-chapter="designs" data-target="routing" data-act="四个设计如何协作" hidden>
+<h2>设计一　先排除不能运行的路线，再预测哪条更合适</h2>
+<p class="premise">实现同一个数学操作，可以使用不同的领域专用语言（DSL）和配套技能。路由器 Router 根据设备约束、计算特征和历史实测选择起点。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="2"></div><div>
+<dl>
+<dt>筛选</dt><dd>按芯片与算子类型检查兼容性。只剩一条就直接选，无法判断时记录原因并交给模型。</dd>
+<dt>比较</dt><dd>按分块、调度、归约、搬运等八项特征估分。可以选当前最优，也可以试测证据少但有潜力的路线。</dd>
+<dt>更新</dt><dd>把预测与实测配对保存。技能升级后，旧版观测在估算中按半权重计入，再补充新评测。</dd></dl></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">CAKE 原文 · 图 2，第 9 页 ↗</a> · §3</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">设计一　先排除不能运行的路线，再预测哪条更合适</p>
+<p data-note="opening-question">同一个算子换芯片后还会走相同路线吗？</p>
+<p data-note="talking-points">沿图从上往下读。先看芯片是否支持。多条可用时，通常选择当前预测较好的路线。如果另一条的潜在表现好、既有实测又少，也可以分配机会探索。开发者还可以用规格中的 dsl_track 字段指定路线。</p>
+<p data-note="audience-question">预测分只帮助选择起点，后续仍需要编译和设备验证。</p>
+<p data-note="transition">先固定芯片，只改变算子。</p></aside>
+</div>
+<div class="slide" data-key="routing" data-chapter="designs" data-target="routing-2" data-act="四个设计如何协作" hidden>
+<h2>同一台 910B 上，四种计算选出了三条路线</h2>
+<p class="premise">横着读每一行。紫色是本例采用的最高预测分。先比较 GELU 和 Gather，看看按索引取数据为什么会改变选择。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>算子</th><th>DSL-A</th><th>DSL-B</th><th>DSL-C</th><th>选择依据</th></tr></thead><tbody>
+<tr><td>GELU</td><td><b>0.694</b></td><td>0.463</td><td>0.613</td><td>逐元素计算，A 的基础生成能力占优。</td></tr>
+<tr><td>Gather</td><td>0.239</td><td>0.252</td><td><b>0.366</b></td><td>按索引取数据，C 更适合这类搬运与访问。</td></tr>
+<tr><td>Conv2D</td><td>0.165</td><td><b>0.314</b></td><td>0.218</td><td>卷积依赖数据分块，B 占优。</td></tr>
+<tr><td>MHA</td><td><b>0.257</b></td><td>0.168</td><td>0.101</td><td>多头注意力调度复杂，A 再次排在前面。</td></tr></tbody></table><div class="callout">这些是归一化预测分，无法直接换算成成功率或加速比。按论文的兼容表，换到 950 后，向量和矩阵、向量混合任务只剩 C 可用。后面的 950PR 总分无法单独证明多路线选择的收益。</div></div>
+<div class="credit">CAKE §3 · 表 2 · 论文匿名标记三条路线</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一台 910B 上，四种计算选出了三条路线</p>
+<p data-note="opening-question">0.694 是否意味着大约七成机会通过？</p>
+<p data-note="talking-points">沿同一行比较。决定取决于可行集合，也取决于这项任务看重的能力。历史观测遇到基础设施故障时可以留作排查，同时排除出能力估算。</p>
+<p data-note="audience-question">四例都选择最高分，其他任务也可能探索不确定的路线。</p>
+<p data-note="transition">选择路线以后，怎样让不同阶段对需求的理解保持一致？</p></aside>
+</div>
+<div class="slide" data-key="skills" data-chapter="designs" data-target="skills-2" data-act="四个设计如何协作" hidden>
+<h2>设计二　用同一份规格串起可以逐项检查的技能</h2>
+<p class="premise">CAKE 有 30 多个 Skills。编排智能体按阶段和路线调用其中一部分。向量与矩阵任务可以共用规格和验证步骤，在生成代码时选择不同技能。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>阶段</th><th>留下的产物</th><th>继续之前先检查</th></tr></thead><tbody>
+<tr><td>定义任务</td><td><code>op_desc.json</code> 算子规格</td><td>接口、数据形状、类型、约束和误差是否一致？</td></tr>
+<tr><td>建立参照</td><td>PyTorch 参考实现与函数化表达</td><td>能否计算预期输出，并看清输入到输出的数据流？</td></tr>
+<tr><td>选择与实现</td><td>路线记录、主机分块逻辑、设备代码</td><td>实现是否遵守同一份规格，目标芯片是否支持？</td></tr>
+<tr><td>构建与部署</td><td>安装包、接口绑定、调用示例</td><td>能否在目标环境安装并实际执行？</td></tr>
+<tr><td>验证与分析</td><td>逐用例误差、耗时、设备性能记录</td><td>哪些输入通过？下一步应当修正确性还是查性能？</td></tr></tbody></table><div class="callout">例如，输入允许多种长度时，生成代码、构造测试和最终验收都应从同一份规格读取范围，避免各阶段自行猜测。</div></div>
+<div class="credit">CAKE §2 · 阶段产物按工程任务归类</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">设计二　用同一份规格串起可以逐项检查的技能</p>
+<p data-note="opening-question">为什么需要单独保存规格？</p>
+<p data-note="talking-points">如果参考实现和生成代码同时误读了需求，两者可能彼此吻合。仍要能回到数学定义逐项核对。</p>
+<p data-note="audience-question">技能数量不等于每次任务都要执行的步骤数。</p>
+<p data-note="transition">看一个只有部分输入出错的例子。</p></aside>
+</div>
+<div class="slide" data-key="repair" data-chapter="designs" data-target="skills-3" data-act="四个设计如何协作" hidden>
+<h2>只有最后几项算错，应该从哪一步继续？</h2>
+<p class="premise">假设输入长度恰好能整除分块大小时都通过，换成不能整除的长度就失败。保留下来的输入、分块方案和误差分布，让开发者可以检验一个具体猜想。</p>
+
+<div class="slide-body"><ol class="track"><li>复现失败输入</li><li>核对规格与参照</li><li>检查尾部分块</li><li>重新构建</li><li>复测并回归</li></ol><div class="trio"><div><h3>先缩小范围</h3><p>保留通过和失败的两组输入。核对参考输出，观察误差是否集中在最后一块。</p></div><div><h3>只改有证据的环节</h3><p>若最后一块被漏算，修复分块或设备代码。如果问题出在参考实现，先修参照并重算预期结果。</p></div><div><h3>验证修复是否成立</h3><p>重跑原失败输入，再执行整套用例。限制反复重试，无法解决时把记录交给人。</p></div></div><div class="callout">如果同类问题反复出现，还应检查生成模板。一次修复可以留下跨任务可用的测试条件。</div></div>
+<div class="credit">根据报告构造的排障示例 · 不计入论文实验</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">只有最后几项算错，应该从哪一步继续？</p>
+<p data-note="opening-question">看到尾部错误就能确定分块有问题吗？</p>
+<p data-note="talking-points">请听众补一个可能原因，例如参考实现对填充的处理不同。对照规格之后再修改。</p>
+<p data-note="audience-question">猜想要靠复测确认，重试本身无法证明问题已修好。</p>
+<p data-note="transition">精度通过后，才进入性能判断。</p></aside>
+</div>
+<div class="slide" data-key="roofline" data-chapter="designs" data-target="tuning-2" data-act="四个设计如何协作" hidden>
+<h2>设计三　先用设备实测定位瓶颈，再估算优化空间</h2>
+<p class="premise">Profiling 记录实际执行中的耗时、等待和负载。Roofline 模型估算硬件理想条件下的性能上限。两者结合，才能判断先查数据搬运还是计算。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="4"></div><div>
+<dl>
+<dt>读图</dt><dd>横轴是每搬运一单位数据能做多少计算。左侧斜线受带宽限制，右侧水平线受计算峰值限制。</dd>
+<dt>估时间</dt><dd>分别估算读取、写回、矩阵计算和向量计算耗时。假设能充分重叠，取四项的最大值作为时间下界。</dd>
+<dt>找方向</dt><dd>实测离下界很远时，继续查同步、调度和负载。接近下界时，评估继续探索的成本。</dd></dl></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">CAKE 原文 · 图 4，第 10 页 ↗</a> · §4 · 理想下界依赖硬件和输入假设</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">设计三　先用设备实测定位瓶颈，再估算优化空间</p>
+<p data-note="opening-question">为什么要取最大值？</p>
+<p data-note="talking-points">假设几项工作可以同时开始，最慢的一项完成之前，整体不可能结束。实际还会有依赖和同步开销。</p>
+<p data-note="audience-question">离理论下界还有几倍差距，并不保证能获得同样倍数的加速。</p>
+<p data-note="transition">定位值得检查的方向后，可以同时检验几种假设。</p></aside>
+</div>
+<div class="slide" data-key="parallel" data-chapter="designs" data-target="tuning-4" data-act="四个设计如何协作" hidden>
+<h2>让多个智能体从同一版代码出发，分别验证不同假设</h2>
+<p class="premise">各路独立修改同一份初始代码，在相同条件下验证。先排除精度不合格的版本，再比较速度。实际并行数取决于任务和预算。</p>
+
+<div class="slide-body"><svg class="map" viewBox="0 0 1040 309" role="img" aria-label="四路从同一起点探索，逐一验证后汇合。继续时回到分析，结束后交付并提炼经验。"><defs><marker id="tip-branches" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+<path class="wire " d="M84 77V111" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M84 164V199" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M648 148H684" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M832 148H872" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M952 191V243" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M872 269H824" marker-end="url(#tip-branches)"/>
+<path class="wire dash" d="M952 106V12H184V211H164" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M164 230H210V51H250" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M421 51H454V148H493" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M164 230H210V126H250" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M421 126H454V148H493" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M164 230H210V201H250" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M421 201H454V148H493" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M164 230H210V276H250" marker-end="url(#tip-branches)"/>
+<path class="wire " d="M421 276H454V148H493" marker-end="url(#tip-branches)"/>
+<g class="box"><rect x="4" y="24" width="160" height="53" rx="9"/><text x="84.0" y="56.5" class="main">可运行的算子</text></g>
+<g class="box"><rect x="4" y="111" width="160" height="53" rx="9"/><text x="84.0" y="143.5" class="main">采集设备数据</text></g>
+<g class="primary"><rect x="4" y="199" width="160" height="65" rx="9"/><text x="84.0" y="226.0" class="main">Advisor 分析</text><text x="84.0" y="249.0" class="sub">瓶颈与优化空间</text></g>
+<g class="box"><rect x="493" y="106" width="155" height="85" rx="9"/><text x="570.5" y="143.0" class="main">分别编译与验证</text><text x="570.5" y="166.0" class="sub">先核精度，再计时</text></g>
+<g class="box"><rect x="684" y="106" width="148" height="85" rx="9"/><text x="758.0" y="143.0" class="main">比较并分级</text><text x="758.0" y="166.0" class="sub">复盘收益与失败</text></g>
+<g class="primary"><rect x="872" y="106" width="161" height="85" rx="9"/><text x="952.5" y="154.5" class="main">继续探索吗？</text></g>
+<g class="box"><rect x="872" y="243" width="161" height="52" rx="9"/><text x="952.5" y="275.0" class="main">交付最佳有效版</text></g>
+<g class="box"><rect x="634" y="243" width="190" height="52" rx="9"/><text x="729.0" y="275.0" class="main">提炼可复用的经验</text></g>
+<g class="box"><rect x="250" y="24" width="171" height="54" rx="9"/><text x="335.5" y="45.5" class="main">Agent A</text><text x="335.5" y="68.5" class="sub">调整数据分块</text></g>
+<g class="box"><rect x="250" y="99" width="171" height="54" rx="9"/><text x="335.5" y="120.5" class="main">Agent B</text><text x="335.5" y="143.5" class="sub">减少数据搬运</text></g>
+<g class="box"><rect x="250" y="174" width="171" height="54" rx="9"/><text x="335.5" y="195.5" class="main">Agent C</text><text x="335.5" y="218.5" class="sub">调整指令调度</text></g>
+<g class="box"><rect x="250" y="249" width="171" height="54" rx="9"/><text x="335.5" y="270.5" class="main">Agent D</text><text x="335.5" y="293.5" class="sub">尝试算子融合</text></g><text class="tag" x="723" y="38">继续，用最新结果重新分析</text><text class="tag" x="985" y="221">结束</text></svg><button class="open-map" data-open="parallel">展开完整并行探索流程 ↗</button></div>
+<div class="credit">CAKE §4 · 横向重排并行探索流程 · 虚线回到下一轮分析</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">让多个智能体从同一版代码出发，分别验证不同假设</p>
+<p data-note="opening-question">为什么不能让四个智能体同时改同一份文件？</p>
+<p data-note="talking-points">独立改动帮助判断收益来自哪里。几项有效改动组合后也需要重新验证，不能直接相加。</p>
+<p data-note="audience-question">并行可以同时探索更多方向，也要付出设备时间和调用成本。</p>
+<p data-note="transition">看一轮结果怎样改变下一轮。</p></aside>
+</div>
+<div class="slide" data-key="search" data-chapter="designs" data-target="tuning-5" data-act="四个设计如何协作" hidden>
+<h2>每次提速后，最值得改的地方都可能变化</h2>
+<p class="premise">Advisor 读取新一轮的性能记录，比较哪些候选有效、哪些失败，再决定下一轮方向。图中展示搜索过程，右侧用一个假设场景说明如何换方向。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="5"></div><div>
+<dl>
+<dt>第一轮</dt><dd>重复搬运占用时间。尝试复用片上数据，复测确认搬运减少。</dd>
+<dt>下一轮</dt><dd>搬运缩短后，向量计算变得突出。调整指令，再检查各核心是否同时结束。</dd>
+<dt>何时停</dt><dd>接近估算下界或预算用尽时，保留最佳有效版本，送交目标环境验收。再从有效修改中提炼候选规则。</dd></dl></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">CAKE 原文 · 图 5，第 11 页 ↗</a> · §4 · 右侧为讲解示例</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">每次提速后，最值得改的地方都可能变化</p>
+<p data-note="opening-question">一项优化在上一轮有效，为什么这一轮可能不再值得做？</p>
+<p data-note="talking-points">先指出图中候选和反馈的关系，再讲右侧示例。每次修改都可能改变最耗时的步骤。</p>
+<p data-note="audience-question">停止搜索只表示本轮任务结束，没有证明找到了全局最优实现。</p>
+<p data-note="transition">下一次遇到相似任务，怎样用上这些记录？</p></aside>
+</div>
+<div class="slide" data-key="knowledge" data-chapter="designs" data-target="knowledge-3" data-act="四个设计如何协作" hidden>
+<h2>设计四　一次修复可以供人检索，反复验证后可以写进流程</h2>
+<p class="premise">假设某个 CANN 版本对接口有特殊限制，多个任务因此编译失败。自演进智能体（Self-Evolving Agent）可以从持续集成平台的历史任务中查找共性。</p>
+
+<div class="slide-body"><ol class="track"><li>定位错误</li><li>保留版本与修复</li><li>查找重复案例</li><li>核对反例</li><li>提出变更并审核</li></ol>
+<table><thead>
+<tr><th>去向</th><th>保存什么</th><th>下次怎样使用</th></tr></thead><tbody>
+<tr><td>运行记录</td><td>原始日志、输入、代码版本、修复与验证结果</td><td>复查当时发生了什么，也能找到不适用的反例。</td></tr>
+<tr><td>CAKE Book 知识库</td><td>错误特征、适用芯片和软件版本、修复方法、来源与审核状态</td><td>相似任务检索到经验后，先检查条件是否匹配。</td></tr>
+<tr><td>技能、模板或校验</td><td>反复成立的条件、建议改动与回归用例</td><td>维护者审核合入后，后续生成可以提前规避问题。</td></tr></tbody></table><div class="callout">优化后，系统还会从有效改动中提炼候选规则（Post-Evolution Mining，PMR）。跨任务分析还可以从失败记录中发现问题。新证据与旧规则冲突时，应当缩小范围或修订。</div></div>
+<div class="credit">CAKE §5 · 编译错误为机制示例 · 正式变更需要人工审核</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">设计四　一次修复可以供人检索，反复验证后可以写进流程</p>
+<p data-note="opening-question">一次修复成功，足以把它写进所有任务的模板吗？</p>
+<p data-note="talking-points">举一个反例。新版接口可能取消限制，旧规则反而阻止有效写法。先保留版本范围和可追溯的证据。</p>
+<p data-note="audience-question">这里改变的是检索内容与工作流，不能推断底层模型参数持续更新。</p>
+<p data-note="transition">回到仓库，看看哪些部分能直接查证。</p></aside>
+</div>
+<div class="slide" data-key="implementation" data-chapter="designs" data-target="mapping" data-act="四个设计如何协作" hidden>
+<h2>从研究机制追到仓库，要检查具体插件和版本</h2>
+<p class="premise">同名能力可能分布在多个仓库。以 CAKE 为例，先找到注册入口，再检查智能体定义、随附技能和实际安装内容。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>想确认什么</th><th>当前快照可以查到什么</th><th>还要补哪一步</th></tr></thead><tbody>
+<tr><td>在哪里启动？</td><td>应用仓社区目录使用 CAKE2 名称，市场登记为 <code>cake</code>。文档列出生成与演进入口。</td><td>核对宿主、插件版本和可用命令。</td></tr>
+<tr><td>技能从哪里来？</td><td>插件声明中的共享技能列表为空，目录本身随附技能。单查独立技能仓会遗漏实现。</td><td>打开具体 Agent 定义与技能文件，核对安装后的内容。</td></tr>
+<tr><td>路线是否全部可用？</td><td>研究展示多条生成路线。社区插件的标准生成 Agent 写明 Vector 范围。</td><td>按任务类型、芯片和实装版本验证可用路线。</td></tr>
+<tr><td>哪些经验能影响以后？</td><td>公开仓库有知识检索和运行观测能力。</td><td>继续查来源、审核、回写和后续命中记录，才能确认跨任务效果。</td></tr></tbody></table><div class="callout">复查一次运行时，同时记录应用仓提交、依赖来源、安装版本和运行环境。只看仓库今天的默认分支，无法重建当时的行为。</div></div>
+<div class="credit">应用仓 6e3bfdd7 · 社区插件说明、Agent 定义与依赖声明</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">从研究机制追到仓库，要检查具体插件和版本</p>
+<p data-note="opening-question">看到论文中的能力，怎样判断今天能否用到？</p>
+<p data-note="talking-points">从插件入口一路追到随附技能，再找实际执行记录。三处信息缺一处，都可能高估或低估当前安装。</p>
+<p data-note="audience-question">这里是仓库核对结果，尚未逐端安装复现。</p>
+<p data-note="transition">把研究和安装版本区分开后，先看一整套题的覆盖情况，再追踪一道题在二十轮里发生了什么。</p></aside>
+</div>
+<div class="slide" data-key="examples" data-chapter="examples" data-target="evaluation" data-act="用实验检查效果" hidden>
+<h2>53 个算子都能编译，其中 38 个通过全部隐藏用例</h2>
+<p class="premise">面对新输入，算子还能算对吗？研究团队在 Ascend 950PR 上测试 CANN-Bench v1.1 的 53 道题，每题有 20 个标准用例和 80 个额外保留的隐藏用例。</p>
+
+<div class="slide-body"><div class="duo"><div><h3>按用例看，有多少次计算通过？</h3>
+<dl>
+<dt>标准输入</dt><dd><strong>1,060 / 1,060　全部通过</strong><br>所有算子都编译成功，通过了给定的标准测试。</dd>
+<dt>隐藏输入</dt><dd><strong>4,167 / 4,240　通过率 98.28%</strong><br>把每个算子的 80 个隐藏用例分别计数，还有 73 次计算未通过。</dd></dl></div><div><h3>按算子看，有多少题一次错误都没有？</h3><div class="op-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>每格代表一道题，按结果分组。<strong>38 题</strong>全部通过（实心），另有 15 题至少错了一次（空心）。</p></div></div><div class="callout">榜单按算子和测试集分别选取 1.1.0–1.1.2 各修订版的最佳结果。判断一次提交能否成功，还需要单独记录首次运行。</div></div>
+<div class="credit">CAKE §6 · 2026 年 10 月 15 日榜单快照</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">53 个算子都能编译，其中 38 个通过全部隐藏用例</p>
+<p data-note="opening-question">如果有人告诉你通过率接近 99%，你敢把这批算子全部装进项目吗？</p>
+<p data-note="talking-points">先让听众选分母。按单次输入计数，一道题允许有少数输入失败。按整题验收，只要错一个就没有全过。两组一共测试 5,300 个用例。</p>
+<p data-note="audience-question">跨修订版、跨测试集分别择优，意味着这些数字也不能保证同一个安装包能同时复现全部最佳结果。这里引用研究团队的成绩，未重新运行 NPU 实验。</p>
+<p data-note="transition">既然标准用例都通过了，为什么总分只有七十多？</p></aside>
+</div>
+<div class="slide" data-key="difficulty" data-chapter="examples" data-target="evaluation-2" data-act="用实验检查效果" hidden>
+<h2>标准用例全部通过，综合平均仍是 78.63 分</h2>
+<p class="premise">算得对只是评分的一部分。编译占 20%，功能正确性占 30%，性能占 50%。标准集平均 79.31 分，隐藏集平均 77.95 分，两组等权得到 78.63 分。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="7"></div><div><h3>先看右图的通过率</h3><p>标准用例全部通过，隐藏用例暴露出难度差异。</p><h3>再看左图的综合分</h3><p>分数同时受正确性和耗时影响。下表列出隐藏集。</p><table class="by-level"><thead>
+<tr><th>难度 / 题数</th><th>隐藏通过率</th><th>隐藏均分</th></tr></thead><tbody>
+<tr><td>L1 / 8</td><td>100%</td><td>91.76</td></tr>
+<tr><td>L2 / 16</td><td>99.22%</td><td>80.31</td></tr>
+<tr><td>L3 / 21</td><td>98.21%</td><td>76.46</td></tr>
+<tr><td>L4 / 8</td><td>94.84%</td><td>63.34</td></tr></tbody></table></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">CAKE 原文 · 图 7，第 16 页 ↗</a> · §6</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">标准用例全部通过，综合平均仍是 78.63 分</p>
+<p data-note="opening-question">如果开发目标从“能用”改成“值得替换现有实现”，要多看哪一个指标？</p>
+<p data-note="talking-points">从右向左读原图。四档分别有 8、16、21、8 道题。即使只看全过的标准集，四档平均分仍为 86.86、82.07、76.32、74.11，性能足以拉开差距。</p>
+<p data-note="audience-question">通过率和综合分的单位不同，不能相减来估计性能损失。不同难度的题数也不同，不能把四档平均分简单相加再除以四。</p>
+<p data-note="transition">接下来固定一道题、同一台设备和同一批输入，单看多轮调优能缩短多少时间。</p></aside>
+</div>
+<div class="slide" data-key="case" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
+<h2>同一个算子经过多轮调优，设备耗时减少 46.6%</h2>
+<p class="premise">EngramGateFusion 是一道涉及门控递推和卷积的 Level 3 任务。题目给了正确性参照，缺少官方优化版本，团队就用 CAKE 生成的第一个可运行版本作为起点。</p>
+
+<div class="slide-body"><div class="wide-left"><div><h3>相同 20 组输入的设备总耗时</h3><div style="display:flex;justify-content:space-between;margin:.9em 0 .3em"><span>第 1 轮</span><strong>1,451.7 μs</strong></div><div aria-hidden="true" style="height:1.1em;background:var(--surface-2);border-radius:.2em"><div style="height:100%;width:100%;background:var(--accent-line);border-radius:inherit"></div></div><div style="display:flex;justify-content:space-between;margin:.9em 0 .3em"><span>第 19 轮</span><strong>775.7 μs</strong></div><div aria-hidden="true" style="height:1.1em;background:var(--surface-2);border-radius:.2em"><div style="height:100%;width:53.43%;background:var(--accent);border-radius:inherit"></div></div><p>两轮都在 Ascend 910B2 上测量，条形越短越快。</p></div><div><div class="stat">1.87×</div><h3>第 19 轮相对第 1 轮加速</h3><p>20 组输入合计节省 676.0 微秒。本地评分从 64.53 升至 72.80。</p><p>整个任务用了 <strong>20 轮、36 个候选版本、1,037 次大模型调用</strong>。最后一轮留给交付验证。</p></div></div></div>
+<div class="credit">CAKE §4.4 · EngramGateFusion，Ascend 910B2</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一个算子经过多轮调优，设备耗时减少 46.6%</p>
+<p data-note="opening-question">要判断多轮演进有没有帮助，你会选择哪个版本来比较？</p>
+<p data-note="talking-points">两根条从同一个零点开始。用原耗时除以新耗时得到 1.87 倍。用节省的时间除以原耗时得到 46.6%。两种说法描述同一组数据。</p>
+<p data-note="audience-question">这里加总的是 20 组输入在设备上执行的时间。用户等待智能体完成开发的时间、整次模型推理的时间，都需要另外测量。</p>
+<p data-note="transition">第 19 轮已经取得这次提速，第 20 轮为什么还要调用模型 186 次？</p></aside>
+</div>
+<div class="slide" data-key="rounds" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
+<h2>优化有时要换方向，也要为放弃的方案付出成本</h2>
+<p class="premise">蓝线看左轴，记录与未融合实现的耗时比。灰柱看右轴，记录各轮模型调用。第 20 轮没有新的计时，虚线沿用第 19 轮的值。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-paper="6"></div><div><h3>第 2–10 轮，先省调用和空间</h3><p>向量接口每次调用都有固定开销，先减少调用次数。随后调整遍历顺序、缩小卷积缓冲区，再按输入形状分块，尝试让搬运与计算重叠。</p><h3>第 12–19 轮，放弃与保留</h3><p>尝试转移部分计算，用掉 94 次模型调用后放弃。第 17 轮重新审视筛选规则，第 19 轮提前合并权重，每行少做一次乘法。</p></div></div></div>
+<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">CAKE 原文 · 图 6，第 13 页 ↗</a> · §4.4 · 910B2 开发，910C 验收</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">优化有时要换方向，也要为放弃的方案付出成本</p>
+<p data-note="opening-question">先看最后一根柱子。没有新增计时的这一轮，为什么值得投入？</p>
+<p data-note="talking-points">先读左轴的融合指标，再读右轴每轮调用量。第 12 轮花了 94 次调用排除一个方向，第 17 轮重新审视候选筛选规则。不同指标各有峰值，第 19 轮报告的是设备总耗时。</p>
+<p data-note="audience-question">本地和官方得分来自不同设备与验收流程。不能拿 72.80 减 71.30 判断性能退化。任务用完 20 轮预算才停，仍有未探索的空间。</p>
+<p data-note="transition">图上最后一轮没有新计时。为什么还要花 186 次模型调用？</p></aside>
+</div>
+<div class="slide" data-key="acceptance" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
+<h2>第 19 轮已经提速，为什么还需要第 20 轮？</h2>
+<p class="premise">在开发设备 910B2 上验证通过的包，第一次提交到 910C 时有 12 个用例失败。两台设备分别有 48 和 40 个向量核心，执行方式可能随配置变化，暴露出主机与设备对缓冲区布局的不同理解。</p>
+
+<div class="slide-body"><svg class="map" viewBox="0 0 1040 210" role="img" aria-label="主机预留空间和设备实际布局不一致。两侧共用定义后，在目标设备重新验收。"><defs><marker id="tip-repair" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
+<path class="wire " d="M230 44H308" marker-end="url(#tip-repair)"/>
+<path class="wire " d="M230 168H308" marker-end="url(#tip-repair)"/>
+<path class="wire " d="M559 44H602V91H654" marker-end="url(#tip-repair)"/>
+<path class="wire " d="M559 168H602V121H654" marker-end="url(#tip-repair)"/>
+<path class="wire " d="M826 106H894" marker-end="url(#tip-repair)"/>
+<g class="primary"><rect x="6" y="5" width="224" height="78" rx="9"/><text x="118.0" y="50.0" class="main">主机侧 Host</text></g>
+<g class="primary"><rect x="6" y="132" width="224" height="72" rx="9"/><text x="118.0" y="174.0" class="main">设备侧 Kernel</text></g>
+<g class="box"><rect x="308" y="5" width="251" height="78" rx="9"/><text x="433.5" y="38.5" class="main">计算预留空间</text><text x="433.5" y="61.5" class="sub">依据输入形状与分块策略</text></g>
+<g class="box"><rect x="308" y="132" width="251" height="72" rx="9"/><text x="433.5" y="162.5" class="main">按实际布局读写</text><text x="433.5" y="185.5" class="sub">使用片上缓冲区</text></g>
+<g class="primary"><rect x="654" y="64" width="172" height="84" rx="9"/><text x="740.0" y="100.5" class="main">共用头文件</text><text x="740.0" y="123.5" class="sub">统一布局定义</text></g>
+<g class="box"><rect x="894" y="64" width="140" height="84" rx="9"/><text x="964.0" y="100.5" class="main">重新打包</text><text x="964.0" y="123.5" class="sub">在 910C 复测</text></g><text class="tag" x="430" y="113">两边计算不一致</text></svg><div class="callout"><strong>第 20 轮花了 186 次模型调用。</strong> 修复后，20 个官方用例全部通过，得分 71.30。其中 6 个结果逐位一致，其余与参考值最多相差一个 bf16 末位单位。这个结果验证了交付包在目标环境的正确性。</div></div>
+<div class="credit">CAKE §4.4 · 跨设备修复过程示意 · 第 20 轮没有新增耗时测量</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">第 19 轮已经提速，为什么还需要第 20 轮？</p>
+<p data-note="opening-question">假如只保留耗时曲线，最后一轮看起来有没有价值？</p>
+<p data-note="talking-points">主机要预留空间，设备按具体布局使用这块空间。把计算规则分开维护，一边改了另一边就可能跟不上。共用定义后再在目标设备重新验证。</p>
+<p data-note="audience-question">核心数不同可能改变执行条件。真正修复的是两侧对布局的计算不一致。正式评分和本地评分的设备也不同。</p>
+<p data-note="transition">知道每一轮究竟改善了什么，再来解读几种常被放在一起的倍数。</p></aside>
+</div>
+<div class="slide" data-key="metrics" data-chapter="examples" data-target="metrics" data-act="用实验检查效果" hidden>
+<h2>先对齐比较对象和计时范围，再谈加速倍数</h2>
+<p class="premise">同一个实验可以回答不同问题。想知道多轮演进本身贡献了多少，最直接的比较是第 1 轮和第 19 轮在同一设备上的耗时。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>想回答什么？</th><th>报告数值</th><th>怎样理解比较口径</th></tr></thead><tbody>
+<tr><td>多轮调优有多少收益？</td><td><strong>1.87×</strong></td><td>同一算子、同一设备，比较两轮的设备总耗时。</td></tr>
+<tr><td>融合后调用有多快？</td><td><strong>29.5×</strong></td><td>与未融合的 PyTorch 实现比较，两侧都计端到端时间。这里取算术平均。</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 的曲线表示什么？</td><td>45.5× → 98.2×</td><td>分子是 PyTorch 端到端耗时，分母只计设备核函数。两侧计时范围不同。</td></tr>
+<tr><td>离理论下界还有多远？</td><td>25.7× → 12.6×</td><td>实际耗时与估算下界的平均比值。越小越接近下界，余量未必都能兑现。</td></tr>
+<tr><td>整套题平均加速多少？</td><td>1.334×</td><td>摘要报告的整体相对基线结果。正文未详细说明汇总方法，不能直接外推到整模型。</td></tr></tbody></table></div>
+<div class="credit">CAKE 摘要、§4.4、<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6 ↗</a> · 整套题与单算子采用不同硬件</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">先对齐比较对象和计时范围，再谈加速倍数</p>
+<p data-note="opening-question">如果只能给业务方报一个速度数字，先问对方希望替换哪个版本，以及计时从哪里开始、到哪里结束。</p>
+<p data-note="talking-points">未融合的 PyTorch 组合实现原本会发起约一百次小算子调用。对照两端完整调用时间，算术平均加速 29.5 倍，几何平均为 27.6 倍。若把分母缩到设备核函数，就会得到图中更大的指标。</p>
+<p data-note="audience-question">98.2 倍不能当作端到端加速。12.6 倍也不能当作再投一轮就能获得的收益。两者都不能直接回答整个应用会快多少。</p>
+<p data-note="transition">有了这些结果，我们能对 CANNBot 的价值做多强的判断？</p></aside>
+</div>
+<div class="slide" data-key="limits" data-chapter="limits" data-target="limits" data-act="用实验检查效果" hidden>
+<h2>已有案例说明任务怎样交付，推广还要验证成本与稳定性</h2>
+<p class="premise">把规格、候选代码、设备结果和修复记录放在同一项任务里，开发者就能复查选择、定位错误，也能把有效做法留给下一次开发。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>要做的判断</th><th>已有证据</th><th>下一步怎样验证</th></tr></thead><tbody>
+<tr><td>新任务能否一次完成？</td><td>53 题的择优结果展示了可达到的覆盖范围。</td><td>固定版本，对新任务分别记录首次与最终通过率、重试次数。</td></tr>
+<tr><td>哪些机制真正有帮助？</td><td>路由、技能、知识检索都有工作记录。</td><td>对相同任务给相同预算，逐项比较固定路线、关闭检索或替换技能的结果。</td></tr>
+<tr><td>值得再投入一轮吗？</td><td>单算子提速，也花了调用成本去排除错误方向和修复兼容性。</td><td>跨算子、芯片与输入复测，同时记录设备时间、模型费用和人工接手时间。</td></tr></tbody></table><div class="callout">这些数据来自 CAKE 研究，未在本报告中复跑。第一季 53 题与后续第二季 60 题需要分开比较。</div></div>
+<div class="credit">CAKE §6–7 · 证据范围与后续验证建议</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">已有案例说明任务怎样交付，推广还要验证成本与稳定性</p>
+<p data-note="opening-question">如果要决定是否在团队里采用这套流程，成绩单上还缺哪些列？</p>
+<p data-note="talking-points">给出一个可操作的比较方法。选团队真实任务，固定芯片、版本和验收条件，同时记录首次结果、最终结果、失败原因与人工投入。跨任务知识复用还要观察新任务是否真的少走弯路。</p>
+<p data-note="audience-question">910B 路由例子展示了选择过程。950PR 上有些任务通过兼容性检查后只剩一条可行路线，不能把整体成绩归因于四条路线竞争。与人工专家相比节约多少工时也缺少系统对照。</p>
+<p data-note="transition">这些尚待收集的证据，也恰好是用户在界面里决定继续、暂停或接手时需要看到的信息。</p></aside>
+</div>
+<div class="slide" data-key="experience" data-chapter="experience" data-target="experience-2" data-act="开发者怎样判断与接管" hidden>
+<h2>回到长任务时，开发者需要知道哪一版通过了哪些检查</h2>
+<p class="premise">把刚才的跨设备失败放到工作台上。看到“任务完成”，开发者可能以为可以发布。把版本、设备、用例和下一步并列展示，就能看清还有哪些工作。</p>
+
+<div class="slide-body"><ol class="track"><li>已生成</li><li>编译与安装</li><li>接口可调用</li><li>精度验证</li><li>性能复测</li><li>交付验收</li></ol>
+<table><thead>
+<tr><th>回到任务的时间</th><th>当前已知</th><th>还需要做什么</th></tr></thead><tbody>
+<tr><td>第 19 轮后</td><td>910B2 上有更快的实现，可以查看改动、输入与耗时。</td><td>检查准备提交的包和目标设备。</td></tr>
+<tr><td>首次官方验证后</td><td>910C 上有 12 个用例失败。本地记录仍然保留。</td><td>查看失败输入，定位主机和设备的布局差异。</td></tr>
+<tr><td>第 20 轮修复后</td><td>修复包通过 20 个官方用例。可查看分数和误差。</td><td>保留交付版本，标明最新计时来自第 19 轮。</td></tr></tbody></table><div class="callout">建议让每个状态都能打开对应的文件或运行记录。任务暂停时，显示等待原因、可继续的位置和需要谁决定。</div></div>
+<div class="credit">基于 EngramGateFusion 的体验推演 · 表中为建议展示的信息</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">回到长任务时，开发者需要知道哪一版通过了哪些检查</p>
+<p data-note="opening-question">离开一小时后回来，第一眼最需要知道什么？</p>
+<p data-note="talking-points">比较同一任务在三个时点的答案。让用户看清验收范围，可以避免把本地通过误读为目标设备通过。</p>
+<p data-note="audience-question">这是根据实验推导的设计建议，各端现有能力还需实测。</p>
+<p data-note="transition">如果多个候选同时完成，怎样选择？</p></aside>
+</div>
+<div class="slide" data-key="candidates" data-chapter="experience" data-target="experience-4" data-act="开发者怎样判断与接管" hidden>
+<h2>如果只能再验证一个交付包，你会选哪一版？</h2>
+<p class="premise">假设五个版本在同一设备上处理相同输入。先看精度，再看耗时。选一个版本，看看它能否进入交付检查。</p>
+
+<div class="slide-body"><div class="choices">
+<table><thead>
+<tr><th>选择版本</th><th>改动</th><th>精度</th><th>设备耗时</th><th>相对基线</th></tr></thead><tbody>
+<tr><td><button type="button" aria-pressed="false" data-why="保留基线，后续各版都要用相同设备和输入来比较。">初始版本</button></td><td>原始实现</td><td>通过</td><td><div class="duration"><span><i style="width:95.24%"></i></span>100 μs</div></td><td>1.00×</td></tr>
+<tr><td><button type="button" aria-pressed="false" data-why="A 通过精度且节省了 15 μs。再看 B，同样通过，但耗时更短。">方案 A</button></td><td>调整数据分块</td><td>通过</td><td><div class="duration"><span><i style="width:80.95%"></i></span>85 μs</div></td><td>1.18×</td></tr>
+<tr><td><button type="button" aria-pressed="false" data-why="优先保留 B。它在精度通过的版本中耗时最短，较初始版本减少 28%。交付前还要验证最终安装包。">方案 B</button></td><td>减少数据搬运</td><td>通过</td><td><div class="duration"><span><i style="width:68.57%"></i></span>72 μs</div></td><td>1.39×</td></tr>
+<tr><td><button type="button" aria-pressed="false" data-why="先修复 C。精度没有通过，速度暂不参与排名。应当能从这行直接找到失败用例和对应改动。">方案 C</button></td><td>调整指令调度</td><td>未通过</td><td>不参与比较</td><td>—</td></tr>
+<tr><td><button type="button" aria-pressed="false" data-why="D 算对了，但比初始版本慢 5 μs。保留退化记录，避免重复尝试。">方案 D</button></td><td>改变缓存策略</td><td>通过</td><td><div class="duration"><span><i style="width:100.00%"></i></span>105 μs</div></td><td>0.95×</td></tr></tbody></table></div><div class="callout choice-response" aria-live="polite">点击版本名称查看判断依据。比较时还要保留每一版的代码、运行记录和失败用例。</div><div class="print-answer">优先验证 B 的交付包。B 在精度通过的版本中耗时最短，较初始版本减少 28%。</div></div>
+<div class="credit">产品体验推演 · 数据为教学示例，与前面的 CAKE 实测无关 · 彩条长度表示耗时，越短越快</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">如果只能再验证一个交付包，你会选哪一版？</p>
+<p data-note="opening-question">如果还剩一次设备验证机会，你愿意把它给谁？</p>
+<p data-note="talking-points">先让大家投票，再点选候选行。B 在通过精度的版本中耗时最短。C 需要回到错误用例，D 需要解释退化。候选、执行它的智能体和用户会话是三个不同对象。</p>
+<p data-note="audience-question">这些数字只用于说明比较方法。即使选中 B，仍要核对目标环境、误差范围和交付包。</p>
+<p data-note="transition">有了最佳有效版本以后，还要决定是否继续投入，以及何时由人接手。</p></aside>
+</div>
+<div class="slide" data-key="control" data-chapter="experience" data-target="experience-5" data-act="开发者怎样判断与接管" hidden>
+<h2>让人接手时，要留下能继续工作的版本和依据</h2>
+<p class="premise">性能调优插件的说明区分自动化与交互式推进。目标已确认时可以连续运行，需要人判断时可以停下来审阅证据。下面是对工作台的设计建议。</p>
+
+<div class="slide-body"><div class="trio"><div><h3>为什么这样选？</h3><p>先展示选择理由，再提供原始证据。</p><p>例如 Gather 倾向搬运路线，展开后可以查到被排除的路线、预测分、技能版本和实际表现。</p></div><div><h3>下一轮值得吗？</h3><p>并列展示最佳有效版本、耗时变化、失败方向、已用调用次数和剩余预算。</p><p>允许暂停、调整目标，或从某一版重新尝试。</p></div><div><h3>这条经验可靠吗？</h3><p>标明算子、芯片、软件版本、输入范围、验证次数和审核状态。</p><p>允许纠正不适用的经验，说明反馈会影响哪些后续任务。</p></div></div><div class="callout">CLI 可从会话和键盘操作进入，IDE 可联系代码差异，Web 可组织长任务和多轮结果。跨端核对时使用相同的任务、版本和运行标识。</div></div>
+<div class="credit">报告第 10 章 · 插件说明、CLI 设计资料和待验证建议</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">让人接手时，要留下能继续工作的版本和依据</p>
+<p data-note="opening-question">如果下一轮可能还要调用模型一百次，你希望看到什么？</p>
+<p data-note="talking-points">选择一次真实暂停，观察用户能否说出停在哪里、为什么停、可以从哪里继续。</p>
+<p data-note="audience-question">插件提供交互式流程，不能据此认定三端都实现了这些控件。</p>
+<p data-note="transition">换到 PyPTO，看看文档已经明确哪些前置条件。</p></aside>
+</div>
+<div class="slide" data-key="pypto" data-chapter="pypto" data-target="pypto-workflow" data-act="开发者怎样判断与接管" hidden>
+<h2>PyPTO 把完整开发和单独调优分成两个入口</h2>
+<p class="premise">应用仓的 PyPTO 算子插件列出七个阶段。Golden 是核对结果的正确性参照。已经有实现的用户，可以带着前序产物和记录进入调优。</p>
+
+<div class="slide-body"><ol class="track"><li>需求规划</li><li>生成 Golden</li><li>算子设计</li><li>验证准备</li><li>算子实现</li><li>精度验证</li><li>性能调优</li></ol>
+<dl>
+<dt>单独调优</dt><dd>先检查前面阶段留下的规格、实现和记录是否齐备。缺少参照时，需要补齐才能判断改动是否仍然正确。</dd>
+<dt>未指定目标</dt><dd>仍需做精度回归和产物检查，明确哪些输入已验证。</dd>
+<dt>已指定目标</dt><dd>对照实测耗时判断。若以硬件极限为停止理由，需要给出可复查的论证。</dd></dl><div class="callout">CAKE 的三条路线使用匿名名称。现有材料无法把 PyPTO 对应到其中一条，也无法仅凭相似步骤确认两者采用同样的并行搜索和知识回写。</div></div>
+<div class="credit">应用仓 · PyPTO 插件工作流说明</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">PyPTO 把完整开发和单独调优分成两个入口</p>
+<p data-note="opening-question">如果只想调优，还需要哪些旧文件？</p>
+<p data-note="talking-points">先看正确性参照和已有实现，再看环境、用例与目标。</p>
+<p data-note="audience-question">这是插件文档描述的流程。</p>
+<p data-note="transition">选一个具体的性能判断，看工具怎样帮助核对。</p></aside>
+</div>
+<div class="slide" data-key="lanes" data-chapter="pypto" data-target="profile-ux" data-act="开发者怎样判断与接管" hidden>
+<h2>智能体说“计算在等数据”，开发者怎样核实？</h2>
+<p class="premise">泳道把搬运与计算放在同一时间轴上。假设两批数据可以独立处理，搬运 B 可以提前到计算 A 期间。双缓冲让两批数据有各自的存放空间。</p>
+
+<div class="slide-body"><div class="wide-left"><div data-lanes></div><div>
+<dl>
+<dt>查现象</dt><dd>从结论跳到具体核心和等待区间，检查搬运与计算是否真的串行。</dd>
+<dt>查改动</dt><dd>对照分块、缓冲区和搬运指令，确认数据依赖允许重叠。</dd>
+<dt>查复测</dt><dd>用同样输入对比空闲区间、总耗时与精度，并检查是否出现新的瓶颈。</dd></dl></div></div><button class="open-map" data-open="profile">查看从性能分析到复测的完整流程 ↗</button></div>
+<div class="credit">工具设计示意 · 泳道不代表实测时长</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">智能体说“计算在等数据”，开发者怎样核实？</p>
+<p data-note="opening-question">看到搬运和计算重叠，就能认定代码变快了吗？</p>
+<p data-note="talking-points">先指出第二次搬运提前，再看最后完成的时刻。实际收益还受同步、资源竞争和额外缓冲开销影响。</p>
+<p data-note="audience-question">示意图没有使用测量数据。需要把性能区间、代码版本和复测记录关联后再判断。</p>
+<p data-note="transition">回到最初那条请求，看看交付、继续和复用三个决定。</p></aside>
+</div>
+<div class="slide" data-key="takeaway" data-chapter="experience" data-target="design-map" data-act="结论与出处" hidden>
+<h2>回到最初的需求，开发者最后要做三个决定</h2>
+<p class="premise">团队希望把几步 PyTorch 计算做成一个昇腾算子。走完这条路，CANNBot 的价值可以通过三次具体决定来检查。</p>
+
+<div class="slide-body"><div class="trio"><div><h3>这份实现可以交付吗？</h3><p><strong>核对规格、工程和逐用例结果。</strong></p><p>接手者能安装、调用和复测。对未覆盖的输入、目标设备和已知失败有明确记录。</p><p>仍有错误时，回到出错的阶段。</p></div><div><h3>下一轮值得继续吗？</h3><p><strong>核对同一基线下的收益和成本。</strong></p><p>看最佳有效版本、剩余瓶颈、已尝试的方向，以及设备时间与调用预算。</p><p>收益有限时，允许停在已验证的版本。</p></div><div><h3>这条经验可以复用吗？</h3><p><strong>核对适用条件、来源和反例。</strong></p><p>保留硬件、输入、版本与修复证据。先供相似任务查阅，再由维护者判断是否写进规则。</p><p>条件不匹配时，重新验证。</p></div></div><div class="callout">可以把这三问带到任何一个插件里走查。最有说明力的材料，是同一任务的需求、实现、设备证据和用户决策。</div></div>
+<div class="credit">综合判断 · 交付、优化与经验复用</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">回到最初的需求，开发者最后要做三个决定</p>
+<p data-note="opening-question">现在回看最开始那条请求，你会再补哪条约束？</p>
+<p data-note="talking-points">让听众各选一个决定，说出必须看到的证据。把结果分别对应到规格、性能记录和知识来源。</p>
+<p data-note="audience-question">并非所有插件都已经实现这三组体验。它们也可以作为后续仓库和产品研究的检查问题。</p>
+<p data-note="transition">最后留一页出处，方便按问题返回原文或报告。</p></aside>
+</div>
+<div class="slide" data-key="sources" data-chapter="sources" data-target="sources" data-act="结论与出处" hidden>
+<h2>从架构图、运行记录和具体版本复查结论</h2>
+<p class="premise">想继续了解某项能力，可以按下面的路径核对。每张演示页的“回到报告版”都会定位到对应的章节或小节。</p>
+
+<div class="slide-body">
+<table><thead>
+<tr><th>问题</th><th>优先阅读</th><th>重点核对</th></tr></thead><tbody>
+<tr><td>系统如何工作？</td><td><a href="https://arxiv.org/abs/2610.31034v1" target="_blank" rel="noopener">CANNBot-CAKE · arXiv v1 ↗</a>，Deng Pan、Xue-Jian Gao 等，2026 年 10 月</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">图 1</a> 看架构，<a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">图 2</a> 看路由，<a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">图 4</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">图 5</a> 看性能判断与搜索。</td></tr>
+<tr><td>实验支持什么？</td><td>同一预印本的<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 与实验章节。对照 CANN-Bench 第一季归档。</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 跟踪单个算子的多轮试验，<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 比较不同难度。先看设备、题集、版本和分母。</td></tr>
+<tr><td>当前仓库有什么？</td><td><a href="#repo-sources">报告中的仓库版本与文件入口</a>，2026 年 12 月 5 日核对</td><td>从应用仓找到插件，再看技能、知识、编程工具、观测和评测的具体提交。</td></tr>
+<tr><td>用户实际看到什么？</td><td><a href="#product-sources">产品与使用人群依据</a>、<a href="#glossary">术语速查</a>及相应版本的操作记录</td><td>区分界面设计、文档说明和真实运行。报告未逐端实测，也未复跑 NPU 实验。</td></tr></tbody></table><div class="callout">六幅英文插图取自上述 CAKE 预印本。中文流程、对照图和讲解示例依据报告整理。实验结果保留原研究的比较条件。</div></div>
+<div class="credit">CANNBot Design Lab · 研究资料与术语</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">从架构图、运行记录和具体版本复查结论</p>
+<p data-note="opening-question">需要复查时，应该先打开哪份材料？</p>
+<p data-note="talking-points">现场可点击图号打开论文对应页，也可以回到报告查看实现入口。需要核对产品时记录客户端、插件和部署环境。</p>
+<p data-note="audience-question">仓库会继续变化，研究快照不能替代当前安装信息。</p>
+<p data-note="transition">进入讨论。可以从自己正在使用的工作流中挑一项，沿证据链逐步核对。</p></aside>
+</div>
+      </div></div></div>
+      <aside class="talk-notes" hidden aria-label="本页讲解备注"><div class="side-head"><b>讲解备注</b><button type="button" aria-label="收起备注">×</button></div><div class="note-copy"></div></aside>
+      <div class="overview" hidden role="region" aria-label="全部演示页" tabindex="-1"></div>
+    </div>
+    <div class="deck-controls" role="group" aria-label="演示操作">
+      <div class="deck-tools deck-tools-start">
+      <button type="button" id="allSlides" aria-label="总览" title="总览（3）" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button>
+      <button type="button" id="navSlides" aria-label="逐页导航" title="逐页导航（2）" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M7 3v14M4.5 7v1m0 3v1"/></svg></button>
+      <button type="button" id="noteToggle" aria-label="讲解备注" title="讲解备注（N，投屏时观众也可见）" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v10l-4 4H3zM6 7h8m-8 4h5m2 6v-4h4"/></svg></button>
+      <button type="button" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+      <button type="button" id="prevSlide" aria-label="上一页" title="上一页（←）">←</button>
+      <span class="page-picker"><select id="slidePicker" aria-label="选择演示页"></select>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </span>
+      <button type="button" id="nextSlide" aria-label="下一页" title="下一页（→）">→</button>
+      <div class="deck-tools deck-tools-end">
+      <button type="button" id="fullDeck" aria-label="全屏" title="全屏" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="enter" d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/>
+          <path class="leave" d="M3 8h5V3m9 5h-5V3M3 12h5v5m9-5h-5v5"/>
+        </svg>
+      </button>
+      <a id="readChapter" href="#scope">回到报告版</a>
+      </div>
+      <button id="moreDeck" type="button" aria-label="更多演示操作" aria-expanded="false">···</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout" id="report" role="tabpanel" aria-labelledby="reportTab">
+<nav class="toc" aria-label="报告目录"><strong>报告目录</strong>
+<a data-section href="#scope"><span>01</span>业务范围与使用人群</a>
+<a data-section href="#engineering"><span>02</span>为什么需要 CANNBot</a>
+<a data-section href="#system"><span>03</span>六个仓库如何协作</a>
+<a data-section href="#workflow"><span>04</span>一次完整的算子开发</a>
+<a data-section href="#modes"><span>05</span>生成与演进两种模式</a>
+<a data-section href="#loops"><span>06</span>两层演进机制</a>
+<a data-section href="#designs"><span>07</span>四个核心设计</a>
+<a data-section href="#examples"><span>08</span>实测案例与结果</a>
+<a data-section href="#limits"><span>09</span>价值与局限</a>
+<a data-section href="#experience"><span>10</span>产品体验设计洞察</a>
+<a data-section href="#pypto"><span>11</span>PyPTO 与性能分析</a>
+<a data-section href="#sources"><span>12</span>来源与术语</a>
+<a class="up" href="#top">↑　回到顶部</a></nav>
+<article>
+<!-- 01 业务范围与使用人群 -->
+<section id="scope">
+<div class="num">01</div>
+<h2>CANNBot 能做什么，谁会用到它？</h2>
+<p class="lead">一位模型工程师想把推理服务迁到昇腾，一位算子开发者想让其中一段计算跑得更快，另一位工具维护者想知道智能体为什么反复在编译阶段失败。他们都可能用到 CANNBot，但接触的是不同部分。</p>
+<p>语言模型在回答一个问题时，要反复做矩阵乘法、归一化等计算。这些有明确输入、输出和计算规则的操作称为<strong>算子</strong>。让一个算子算得对、跑得快，是优化整个模型的一部分。</p>
+<p>CANN 是昇腾 AI 处理器的软件平台。开发者要把模型部署到昇腾神经网络处理器（NPU）上，通常会接触编程接口、编译工具、运行环境和性能分析工具。<strong>CANNBot 把这些领域知识与操作组织成编码智能体可以执行的任务。</strong> 开发者可以在适配的编码工具中使用相应的场景插件。</p>
+<p>这里的 Agent 指能够理解目标、调用工具并根据结果决定下一步行动的智能体。一个 Skill（技能）描述一项专业工作怎么做。插件则把完成某类任务所需的 Agent、技能、脚本和执行规则组织起来。具体组合随插件而异。</p>
+<p>从业务上看，CANNBot 覆盖算子开发与调优、模型迁移与推理优化，也延伸到图编译、通信和运行时等 CANN 开发场景。图编译会把一组相互依赖的计算放在一起安排，运行时负责让这些工作在实际设备上执行。不同场景需要不同的工具、交付物和验收方式。</p>
+<h3 id="audiences">从仓库看，谁在构建和复用这些能力？</h3>
+<p>仓库保存代码、技能、知识和评测方法。直接查阅或修改它们的，通常是需要接入工作流、开发算子、维护工具或评价效果的人。下表按工作任务归纳典型使用者。同一位工程师可以同时承担几种角色。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="仓库、主要作用、谁会直接用到"><table class="cols3"><thead><tr><th scope="col">仓库</th><th scope="col">主要作用</th><th scope="col">谁会直接用到</th></tr></thead>
+<tbody><tr><th scope="row"><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">cannbot</a></th><td>把 Agent、技能、脚本和检查步骤组织成场景插件，提供安装与调用入口。</td><td>要选择或集成工作流的工程师，以及开发、维护插件的人。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/docs/feature-list.md">cannbot-skills</a></th><td>保存可复用的专业技能、操作说明、脚本和模板。</td><td>需要组合现有能力的 Agent 开发者，以及把专业经验写成技能的领域专家。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-knowledge/blob/c234ad30cf08391830e7f5e6dd09522f89f5cfec/knowledge/index.md">cannbot-knowledge</a></th><td>组织 CANN 编程模型、接口、调优和排障知识，供人查阅、供 Agent 检索。</td><td>查接口和排查问题的开发者，以及维护知识卡、核对版本的专家。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-dsl/blob/4a257de95e7fcff09d4432504a9c89f64dd10c16/docs/zh/guide/overview.md">cannbot-dsl</a></th><td>提供面向算子实现的领域特定语言（DSL），表达分块、数据搬运和计算。</td><td>编写算子、研究实现策略或维护代码生成工具的人。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/README-zh.md">cannbot-sentry</a></th><td>观察 Agent 会话和工具调用，采集运行上下文，审计流程并评估效果。</td><td>排查执行问题的工程师、技能维护者和关注质量与成本的团队。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/spec/benchmark_spec.md">cann-bench</a></th><td>提供算子题集、测试用例和评分规则，检查编译、精度与性能。</td><td>需要可比较结果的算子开发者、评测人员和研究者。</td></tr></tbody></table></div>
+<p>前五个是以 CANNBot 命名的仓库。第六个 CANN-Bench 为算子提供评测依据。另有昇腾生态的 <a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">agent-skills</a> 负责技能收录与分发，方便寻找已有能力。各仓的版本、文件入口和依赖关系见<a href="#repo-sources">来源与术语</a>。</p>
+<h3 id="products">从产品看，开发者在哪里使用这些能力？</h3>
+<p>日常使用者通常从工作界面进入。有人长时间留在终端，有人需要对照工程文件逐行审改，也有人需要在浏览器里跟进多个任务。下面把项目中的三种产品设计与仓库文档中已有的接入方式放在一起，分别注明依据。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="产品形态或接入方式、适合的使用者、典型工作与依据"><table class="cols3"><thead><tr><th scope="col">产品形态或接入方式</th><th scope="col">适合的使用者</th><th scope="col">典型工作与依据</th></tr></thead>
+<tbody><tr><th scope="row">CLI 终端工作台</th><td>习惯命令行、键盘操作，需要同时跟进多个 Agent 会话的开发者。</td><td>按自定义分组或 Agent 查看会话，预览输出，在输入、运行和等待处理的任务之间切换。依据为终端设计稿和本站 <a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#overview">CLI 设计模式</a>。</td></tr>
+<tr><th scope="row">IDE 插件</th><td>在集成开发环境中写代码、查接口、审改算子文档的工程师和文档维护者。</td><td>结合当前工程对话、确认 Agent 任务、查看 API 推荐、生成或质检文档，并对照差异审查增量修改。依据为 IDE 场景设计稿。</td></tr>
+<tr><th scope="row">Web 工作界面</th><td>需要连接开发环境、跨项目跟进任务，或管理重复工作的开发者和任务负责人。</td><td>查看主 Agent 与子 Agent 的进度、回答和变更，管理技能、插件与定时任务。依据为 Web 设计稿。这里的团队可以指 Agent 编组。</td></tr>
+<tr><th scope="row">已有编码工具中的插件与技能</th><td>希望沿用熟悉的编码工具和现有工程的开发者，以及负责环境配置的集成人员。</td><td>根据任务安装场景插件。统一安装器列出 OpenCode、Codex、Claude Code、TRAE、DSH 和 CodeArts。每个插件支持的工具需单独核对。依据为<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/script/docs/cannbot-workflows.md">工作流安装说明</a>。</td></tr>
+<tr><th scope="row">DeepSeek Harness 中的 CANNBot 工作台</th><td>希望通过图形界面选择工作流、组织会话、连接 Linux 开发环境的用户。</td><td>通过工作区选择流程、服务器和目录。该版本文档区分本机与远端环境，例如 Windows 和 macOS 本机可建空白工作区，文档列出的三种算子工作流需要 Linux 环境。见<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/dsh/docs/workbench.md">DSH 工作台说明</a>。</td></tr></tbody></table></div>
+<aside class="note"><b>怎样理解这些用户分组</b><p>这是根据任务和界面设计归纳的使用场景。产品形态与接入方式可以重叠，例如 DSH 既是插件宿主，也提供专门的工作台。设计稿说明预期交互，仓库文档说明特定版本的用法。是否已发布、能否跨端同步、某个插件能否在某端使用，还要核对对应版本。</p></aside>
+<h3>带着具体任务，怎样找到合适的入口？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="开发者的起点、希望完成的工作、应用仓中的入口示例"><table class="cols3"><thead><tr><th scope="col">开发者的起点</th><th scope="col">希望完成的工作</th><th scope="col">应用仓中的入口示例</th></tr></thead>
+<tbody><tr><th scope="row">一段公式或参考代码</th><td>实现可调用的昇腾算子。直调方式直接调用核函数，注册方式把算子接入框架。</td><td><code>ops-direct-invoke</code>、<code>ops-direct-invoke-flash</code>、<code>ops-registry-invoke</code></td></tr>
+<tr><th scope="row">已选定编程方式</th><td>按 PyPTO、TileLang、Triton 或 CATLASS 的方式组织实现、测试和调优。</td><td><code>pypto-op-orchestrator</code>、<code>tilelang-op-orchestrator</code>、<code>triton-op-generator</code>、<code>catlass-op-generator</code></td></tr>
+<tr><th scope="row">一个正确但较慢的算子</th><td>建立基线，诊断瓶颈，修改实现，复查不同用例的精度和性能。</td><td><code>ops-perf-optimize</code></td></tr>
+<tr><th scope="row">准备迁移或加速的模型</th><td>迁移到 NPU，检查输出精度，定位推理开销，或处理图编译与自定义算子入图。</td><td><code>model-infer-optimize</code>、<code>torch-compile</code></td></tr>
+<tr><th scope="row">通信计算需求</th><td>围绕昇腾集合通信库 HCCL 开发通信算子。</td><td><code>hccl-op-generator</code></td></tr>
+<tr><th scope="row">想并行探索多个实现</th><td>从需求或已有实现出发，生成算子，评测不同版本，继续优化。</td><td>社区插件 <code>cake</code> 的生成与演进入口</td></tr></tbody></table></div>
+<p>这些入口来自<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/README.md">应用仓的场景插件清单</a>和<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/README.md">CAKE 社区插件说明</a>。同一需求可能有多个入口。实际选择还要核对目标芯片、工程接入方式、运行环境和插件版本。</p>
+<p>接下来用算子开发解释这些能力为什么需要配合。即使最终目标是加速整个模型，开发者也经常要先找出最耗时的计算，再决定是否值得为它单独开发算子。</p>
+</section>
+
+<!-- 02 为什么需要 CANNBot -->
+<section id="engineering">
+<div class="num">02</div>
+<h2>为什么昇腾开发需要专门的智能体？</h2>
+<p class="lead">从一句需求到一个能够交付的高性能算子，中间有三重困难。通用模型可能缺少昇腾知识，生成的代码要经过一系列工程验证，而性能瓶颈往往只有在真实设备上才能看清。</p>
+<h3 id="why-operators">算子为什么会影响整个模型的速度？</h3>
+<p>大模型训练、推理和其他深度学习任务，最终都需要被拆解为大量具体的计算操作，例如矩阵乘法、卷积、归一化、激活函数和注意力计算等。这些计算操作通常被称为<strong>算子（Operator）</strong>。</p>
+<p>同一个算子，可以有多种不同的代码实现方式。不同的实现虽然可能得到相同的计算结果，但在实际硬件上的运行效率可能存在很大差异。</p>
+<p>例如，两个数学功能完全相同的算子，一个需要 100 微秒完成计算，另一个只需要 50 微秒。如果这个算子在模型中被频繁调用，两种实现就可能给模型的整体性能带来明显差异。</p>
+<p>在这里，算子（Operator）描述一项计算及其对外接口，核函数（Kernel）承担设备上的具体执行。一个自定义算子还需要主机侧逻辑、工程文件和调用接口。</p>
+<p>芯片的峰值算力只描述理想条件下的能力。算子如何组织计算和数据搬运，会影响实际能用上多少算力。至于某个算子提速后整个模型能快多少，还取决于它占总耗时的比例以及和其他任务的重叠程度。</p>
+<h3 id="engineering-3">通用模型为什么还需要专业工具？</h3>
+<p>通用模型能借鉴已有的编程模式。以 GPU 开发为例，CUDA 和 Triton 积累了大量公开实现、技术文档和优化示例，模型有机会从中学习相似问题的解法。</p>
+<p>相比之下，昇腾算子开发涉及 AscendC、CANN、特定硬件架构和编程模型，相关公开代码和经验相对有限。</p>
+<p>CAKE 作者引用的早期一次生成实验中，AscendC 通过率最高约 2.1%，CUDA 为 44.2%–52.6%。这些数字反映特定模型、题集和提示条件。作者据此提出，公开语料较少可能是能力差距的原因之一。它们不能用来估计今天某个插件的成功率。</p>
+<p>要把模型的建议变成可靠的工程结果，CANNBot 需要把三类资源组织到一起。</p>
+<ul><li><strong>领域知识</strong>，让 AI 理解昇腾硬件、编程模型、API 和工程规范。</li><li><strong>专业工具</strong>，让 AI 能够实际执行编译、部署、测试和性能分析。</li><li><strong>执行反馈</strong>，让 AI 根据真实运行结果发现问题、修正判断并持续改进。</li></ul>
+<h3 id="engineering-2">交付前要完成的十二项工程任务</h3>
+<p>“实现这个公式”只说清了计算目标。工程交付还要求别人能安装、调用、复查结果，在出现问题时能定位到具体步骤。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="工程任务、具体需要做什么、需要解决的问题"><table class="cols3"><thead><tr><th scope="col">工程任务</th><th scope="col">具体需要做什么</th><th scope="col">需要解决的问题</th></tr></thead>
+<tbody><tr><th scope="row"><strong>理解算子需求</strong></th><td>明确数学公式、输入输出、数据类型、数据形状、参数和约束条件</td><td>这个算子究竟要计算什么？</td></tr>
+<tr><th scope="row"><strong>建立参考实现</strong></th><td>使用 PyTorch 等方式实现参考算法，准备不同输入条件下的测试用例</td><td>如何判断未来生成的算子算得对不对？</td></tr>
+<tr><th scope="row"><strong>选择技术路线</strong></th><td>根据算子类型、硬件能力和计算特征，选择合适的编程方式及代码生成路线</td><td>用什么方式实现这个算子更合适？</td></tr>
+<tr><th scope="row"><strong>制定数据分块策略</strong></th><td>确定如何拆分输入数据、分配计算任务，以及如何安排数据在不同存储层级之间搬运</td><td>如何让有限的计算和存储资源得到合理利用？</td></tr>
+<tr><th scope="row"><strong>编写算子代码</strong></th><td>实现设备侧计算逻辑、指令调度、数据搬运和同步机制</td><td>如何让芯片正确执行计算？</td></tr>
+<tr><th scope="row"><strong>构建算子工程</strong></th><td>生成工程目录、构建配置、接口定义和调用代码</td><td>如何将代码组织成可以运行和维护的工程？</td></tr>
+<tr><th scope="row"><strong>编译、打包与安装</strong></th><td>构建 CANN 自定义算子包，在目标环境中安装，并提供 Python 等调用接口</td><td>开发者能否在实际应用中调用这个算子？</td></tr>
+<tr><th scope="row"><strong>验证功能与精度</strong></th><td>使用多组输入进行测试，将结果与参考实现进行比较</td><td>不同数据类型、输入规模和边界条件下，结果是否正确？</td></tr>
+<tr><th scope="row"><strong>采集性能数据</strong></th><td>在真实 NPU 上运行算子，采集执行时间、资源使用和流水线等信息</td><td>算子实际上运行得有多快？</td></tr>
+<tr><th scope="row"><strong>分析性能瓶颈</strong></th><td>判断主要耗时来自计算、数据搬运、指令开销、同步等待还是负载不均衡</td><td>为什么运行得不够快？</td></tr>
+<tr><th scope="row"><strong>迭代优化与回归验证</strong></th><td>尝试不同实现方案，重新编译、测试并比较性能，同时检查是否引入新的精度问题</td><td>修改是否有效？是否值得继续优化？</td></tr>
+<tr><th scope="row"><strong>交付与经验沉淀</strong></th><td>保存最终代码、安装包、测试结果、性能报告和问题修复经验</td><td>其他开发者能否使用、检查和复用这次成果？</td></tr></tbody></table></div>
+<h3 id="engineering-1">为什么同一个算子会有不同的运行速度？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="组成部分、主要职责、通俗理解"><table class="cols3"><thead><tr><th scope="col">组成部分</th><th scope="col">主要职责</th><th scope="col">通俗理解</th></tr></thead>
+<tbody><tr><th scope="row">Host Tiling</th><td>决定数据如何分块、分配到哪些计算核心，以及如何安排数据处理</td><td>制定任务分配方案</td></tr>
+<tr><th scope="row">Device Kernel</th><td>在设备侧执行具体计算、数据搬运和指令调度</td><td>按照任务分配方案完成实际计算</td></tr></tbody></table></div>
+<p>如果 Host Tiling 分配不合理，即使设备侧的计算代码写得很好，也可能出现部分计算核心空闲、数据搬运效率低等问题。</p>
+<p>以一批很长的数据为例。如果一次搬入的数据放不进片上存储，计算就要分块。分得太碎，发起搬运和指令的次数会上升。分得太粗，有些核心可能提前结束，最后一块却要等很久。改变分块方式会同时影响搬运、调度和等待时间。</p>
+<h3>功能正确之后，为什么调优还需要反复尝试？</h3>
+<p>功能验证回答的是给定输入能否得到符合精度要求的结果。性能验证还要问，在同样的设备和输入上，算子花了多少时间，慢在哪里，修改后是否真的有收益。工程师通常要逐项判断。</p>
+<ul><li>计算单元一直在工作，还是经常在等数据？</li><li>相邻步骤能否融合，省掉中间结果的写回和读取？</li><li>重新分块能否让各个核心更均衡，或让搬运与计算同时进行？</li><li>同一套实现能否适应大小不同的输入？针对部分输入提速会不会拖慢其他输入？</li><li>当前耗时距离硬件条件允许的下界还有多远？额外投入一轮测试是否值得？</li></ul>
+<h3>为什么还要保存失败经验？</h3>
+<p>一次开发还会留下很多不会出现在最终源码里的信息。哪种分块让小输入更快？哪次改动在另一台设备上失效？如果只留下最后一个版本，下次遇到同类问题的人就很难判断能否照搬。后面会看到，CAKE 如何保存这些过程。</p>
+<p>工程经验往往分散在个人笔记、历史对话、编译日志和代码改动中。例如，某条修复方法只适用于特定编译器版本。丢失这个条件，下一次开发就可能重复排查，甚至引入新的问题。</p>
+<p>这解释了 CANNBot 的几项工作为什么相互依赖。专业知识帮助 Agent 选择有依据的行动，技能把行动落实到工程，测试把结果反馈给下一步，过程记录让人能够复查和复用。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S1">CAKE §1 · 研究背景与工程交付范围</a></p>
+</section>
+
+<!-- 03 六个仓库如何协作 -->
+<section id="system">
+<div class="num">03</div>
+<h2>CANNBot 的整体架构</h2>
+<p class="lead">把六个仓库放在一起看，可以沿着一项任务分清四件事。应用仓组织工作，技能、知识和编程工具支持实现，设备与评测体系检查产物，观测工具帮助团队理解 Agent 是怎样得出结果的。</p>
+<figure class="diagram" data-chart="architecture">
+<figcaption><b>CANNBot 的六个仓库如何协作？</b><button type="button" class="expand" aria-label="放大CANNBot 的六个仓库如何协作？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 956" role="img" aria-label="CANNBot 的六个仓库如何协作？根据应用仓的仓群图和各仓职责整理。实线表示任务、能力支持和结果的主要关系，虚线表示可选的观测或基准评测。这些关系不代表所有插件都会调用全部仓库。">
+<defs><marker id="arrow-architecture" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
+<rect class="group-frame" x="15" y="142" width="631" height="344" rx="13"/><text x="330.5" y="178" class="group-title">围绕具体场景组织开发</text><rect class="group-frame" x="677" y="142" width="306" height="604" rx="13"/><text x="830.0" y="178" class="group-title">观察 Agent 的工作过程</text><g class="node "><rect x="95" y="12" width="810" height="90" rx="8"/><text x="500.0" y="46" class="repo-title">开发者提出任务，选择适合的工作入口</text><text x="500.0" y="77" class="repo-sub">算子开发与调优、模型迁移、推理优化、图编译、通信等</text></g><g class="node primary"><rect x="49" y="207" width="561" height="91" rx="8"/><text x="329.5" y="241" class="repo-title">cannbot  ·  应用与工作流</text><text x="329.5" y="272" class="repo-sub">按场景组织插件，编排 Agent、技能和验收步骤</text></g><g class="node "><rect x="32" y="365" width="190" height="91" rx="8"/><text x="127.0" y="399" class="repo-title">cannbot-skills</text><text x="127.0" y="430" class="repo-sub">专业步骤与工具</text></g><g class="node "><rect x="234" y="365" width="205" height="91" rx="8"/><text x="336.5" y="399" class="repo-title">cannbot-knowledge</text><text x="336.5" y="430" class="repo-sub">领域知识与案例</text></g><g class="node "><rect x="451" y="365" width="178" height="91" rx="8"/><text x="540.0" y="399" class="repo-title">cannbot-dsl</text><text x="540.0" y="430" class="repo-sub">表达算子实现</text></g><g class="node primary"><rect x="702" y="226" width="256" height="91" rx="8"/><text x="830.0" y="260" class="repo-title">cannbot-sentry</text><text x="830.0" y="291" class="repo-sub">会话观测、采集与审计</text></g><g class="node "><rect x="49" y="541" width="561" height="91" rx="8"/><text x="329.5" y="575" class="repo-title">工程产物与设备实测</text><text x="329.5" y="606" class="repo-sub">代码、安装包、精度结果、性能记录等，随场景变化</text></g><g class="node primary"><rect x="49" y="684" width="561" height="91" rx="8"/><text x="329.5" y="718" class="repo-title">cann-bench  ·  算子评测</text><text x="329.5" y="749" class="repo-sub">按选定题目和规则检查编译、正确性与性能</text></g><g class="node "><rect x="95" y="845" width="810" height="91" rx="8"/><text x="500.0" y="879" class="repo-title">开发者或 Agent 根据证据决定下一步</text><text x="500.0" y="910" class="repo-sub">修复实现、继续优化、验收交付，或复盘并提出流程改进</text></g><path d="M520 102V207" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M610 264H702" class="edge feedback" marker-end="url(#arrow-architecture)"/><path d="M127 365V332H159V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M336 365V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M540 365V332H500V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M610 283H637V512H330V541" class="edge normal" marker-end="url(#arrow-architecture)"/><text x="450" y="505" class="edge-label">执行并验证</text><path d="M330 632V684" class="edge feedback" marker-end="url(#arrow-architecture)"/><text x="431" y="665" class="edge-label">按需做基准评测</text><path d="M49 579H21V801H164V845" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M330 775V845" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M830 317V358H948V623H830V845" class="edge feedback" marker-end="url(#arrow-architecture)"/><text x="829" y="414" class="">调用了哪些工具？</text><text x="829" y="460" class="">哪个阶段耗时较长？</text><text x="829" y="506" class="">实际执行与流程是否一致？</text><text x="829" y="552" class="">技能变更前后有何差异？</text><text x="895" y="785" class="edge-label">复盘过程</text><text x="597" y="127" class="edge-label">组织任务</text><text x="500" y="192" class="edge-label"></text>
+</svg></div><p class="caption">根据应用仓的仓群图和各仓职责整理。实线表示任务、能力支持和结果的主要关系，虚线表示可选的观测或基准评测。这些关系不代表所有插件都会调用全部仓库。</p></figure>
+<p>这张图按职责整理，参考了<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/figures/cannbot-repo-map.png">应用仓的仓群图</a>和 CAKE 的系统分层。一个仓库可以支持多种工作流，一个工作流也可以从多个地方取得能力。是否存在具体调用关系，应沿插件声明和运行记录确认。</p>
+<h3>任务怎样从应用仓进入具体工程？</h3>
+<p><strong>第一步，场景插件组织工作。</strong> 开发者在适配的工具中提出目标。应用仓提供的插件规定由谁编排、要准备哪些依赖、怎样检查阶段结果。大语言模型帮助理解需求和选择行动，Agent 则结合当前工程状态调用可用工具。</p>
+<p><strong>第二步，按需取用技能、知识和编程方式。</strong> 以数据分块为例，知识卡可以解释片上存储的限制，Skill 可以指导如何分析输入并生成方案，开发者或 Agent 可以用适合的语言表达这套方案。CANNBot DSL 是一种可选方式。采用其他语言的插件也有各自的实现路径。</p>
+<p><strong>第三步，运行产物并验证。</strong> 编译器、安装工具和真实设备提供构建、精度和性能结果。项目可以用自己的测试，也可以选用 CANN-Bench 的题目和规则做可比较的评测。一个模型迁移任务通常还需要整模型的精度和推理指标。</p>
+<p><strong>第四步，把结果和过程放在一起复查。</strong> 算子测得慢，先看设备上发生了什么。Agent 花了很久才交付，则需要看任务过程，例如是否重复编译、反复修复同一错误。配置了 Sentry 的团队可以进一步追踪会话、工具和技能调用。</p>
+<h3>同一个“慢”，可能需要三种证据</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="问题、应该查看什么、可以据此做什么决定"><table class="cols3"><thead><tr><th scope="col">问题</th><th scope="col">应该查看什么</th><th scope="col">可以据此做什么决定</th></tr></thead>
+<tbody><tr><th scope="row">这个算子算得对、跑得快吗？</th><td>项目测试或 CANN-Bench 的编译记录、逐用例精度、耗时和比较基线。</td><td>判断版本能否交付，选择需要继续检查的输入。</td></tr>
+<tr><th scope="row">芯片上的时间花在哪里？</th><td>设备性能分析（Profiling）中的计算、搬运、等待、同步和各核心执行时间。</td><td>选择下一次要验证的优化方向。</td></tr>
+<tr><th scope="row">Agent 为什么花了这么久？</th><td>会话、工具、技能和阶段记录。Sentry 可支持过程观察、采集与审计。</td><td>识别重复尝试，检查是否按流程执行，比较技能版本。</td></tr></tbody></table></div>
+<aside class="note"><b>一个容易混淆的关系</b><p>Sentry 观察 Agent 的工作过程，设备 Profiling 观察计算如何执行，CANN-Bench 按题目规则给算子评分。要解释一次修改的收益，应把三类记录关联到同一任务、代码版本、输入和环境。</p></aside>
+<p>要看清上述职责如何在一个具体场景中连起来，下面跟随 CAKE 走一遍从提出需求到交付、再到复盘的过程。</p>
+</section>
+
+<!-- 04 一次完整的算子开发 -->
+<section id="workflow">
+<div class="num">04</div>
+<h2>以 CAKE 为例，从提出需求到交付算子</h2>
+<p class="lead">CAKE 把 CANNBot 在算子开发中的许多关键做法放进了同一个场景。沿着一项任务，可以看到 Agent 怎样选择路线、调用技能、在设备上验证、并行改进实现，再把经验留给下一次任务。</p>
+<h3>为什么选择 CAKE 作为代表？</h3>
+<p><strong>CAKE</strong> 的英文全称是 Collaborative Agentic Kernel Evolution，结合它面向的硬件，可以将 CANNBot-CAKE 的完整名称译为<strong>面向昇腾 NPU 的协同智能体算子演进系统</strong>。它可以看作 CANNBot 算子工程能力的一个缩影。用户只提出一次开发需求，就可能依次遇到三个层次的问题。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="层次、核心问题、对应能力"><table class="cols3"><thead><tr><th scope="col">层次</th><th scope="col">核心问题</th><th scope="col">对应能力</th></tr></thead>
+<tbody><tr><th scope="row">自动开发</th><td>AI 能否独立完成一个算子的开发与交付？</td><td>算子生成、验证与修复</td></tr>
+<tr><th scope="row">自动调优</th><td>AI 能否基于真实硬件反馈，持续提升算子的性能？</td><td>性能分析、多方案探索与迭代优化</td></tr>
+<tr><th scope="row">持续演进</th><td>AI 能否从过去的开发任务中积累经验，改善未来的开发能力？</td><td>知识沉淀、经验复用与工作流改进</td></tr></tbody></table></div>
+<p>这三个层次分别对应工程交付、性能改善和团队经验积累。一次任务只要达到交付要求就可以结束。需要更好性能时，可以围绕同一份规格继续搜索。无论这次有没有提速，经过核对的过程记录都有机会帮助以后少走弯路。</p>
+<p>选择 CAKE 还有一个原因。它公开了从系统设计到设备实测的详细记录。来自华为的 Deng Pan、Xue-Jian Gao 等人在 2026 年 10 月公开的 <a href="https://arxiv.org/abs/2610.31034v1">CAKE 研究预印本</a>中给出了系统架构、路线选择方法、硬件条件、评测口径，以及一个包含失败与修复的 20 轮案例。读者可以把设计理由与实际结果对照起来。</p>
+<aside class="note"><b>这个例子能代表到什么程度？</b><p>CAKE 是 CANNBot 体系中的一个算子开发场景。下文的工作模式、两层演进和四个核心设计以 CAKE 为主例。模型迁移、图编译和其他算子插件可以采用不同流程。论文中的完整设计、社区插件的实现和某个客户端实际提供的功能也需要分别核对。</p></aside>
+<h3>在 CAKE 中，哪些组件负责这些工作？</h3>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-1.png" aria-label="放大原图 1，CAKE 架构。左侧是智能体、路由与技能、知识库和评测体系，右侧是跨任务的自演进智能体。"><img loading="lazy" src="assets/cake-fig-1.png" width="2395" height="1260" alt="CAKE 架构。左侧是智能体、路由与技能、知识库和评测体系，右侧是跨任务的自演进智能体。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=3">Pan 等 · CAKE 图 1 · 第 3 页</a>　从左上角开始读。生成与演进 Agent 调用专业技能，查阅共享知识，接受评测。右侧的智能体观察各层留下的记录。</figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="核心模块、中文理解、主要职责、可以理解为"><table class="cols4"><thead><tr><th scope="col">核心模块</th><th scope="col">中文理解</th><th scope="col">主要职责</th><th scope="col">可以理解为</th></tr></thead>
+<tbody><tr><th scope="row"><strong>CAKE-Agents</strong></th><td>协同智能体</td><td>理解任务、组织执行、协调算子生成、优化和评测</td><td>算子开发团队</td></tr>
+<tr><th scope="row"><strong>CAKE-Router</strong></th><td>智能路由器</td><td>根据算子特征、硬件能力和历史表现选择代码生成路线</td><td>技术方案决策者</td></tr>
+<tr><th scope="row"><strong>Skills Harness</strong></th><td>技能执行与管理机制</td><td>组织和调用 30 多个专业 Skills，管理阶段输入、输出、校验和错误恢复</td><td>开发流程执行引擎</td></tr>
+<tr><th scope="row"><strong>CAKE Book</strong></th><td>共享知识库</td><td>保存开发知识、错误案例、优化经验和经过验证的解决方案</td><td>团队共享知识库</td></tr>
+<tr><th scope="row"><strong>CAKE-Bench</strong></th><td>算子评测体系</td><td>提供任务规格、测试用例、精度要求和评分规则</td><td>测试与验收体系</td></tr>
+<tr><th scope="row"><strong>Self-Evolving Agent</strong></th><td>自演进智能体</td><td>持续分析历史任务，识别重复问题，提出知识、Skills 和路由策略的改进建议</td><td>持续改进负责人</td></tr></tbody></table></div>
+<p>CAKE-Bench 允许团队定义自己的测试任务、精度要求与评分方式。后文的 53 个算子实验选用了官方 <strong>CANN-Bench</strong> 题集。换用其他题集或评分方式后，需要重新说明比较条件。</p>
+<p>读这张图时，可以把 CAKE-Agents、Router 和 Skills 放在“谁组织任务、怎样执行”的位置，把 CAKE Book 放在“从哪里取得经验”的位置，把 Bench 放在“如何验证”的位置。自演进智能体跨越这些步骤，查阅记录并提出改进。开发者定义目标、处理关键判断、验收成果，并审核重要变更。</p>
+<p>这些是工作职责的对应。仓库提供了知识检索，还需要另查跨任务审核与回写，才能判断它覆盖了 CAKE Book 的哪些机制。类似地，具备运行观测能力也不等于自动完成了系统级演进。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S1">CAKE §1 · 架构与组件分工</a></p>
+<h3>用户从哪里开始？</h3>
+<aside class="note"><b>一条示例需求</b><p>“这段 PyTorch 代码会先后执行多次计算。请把它做成昇腾上的一个算子，保留原来的输入输出。先在给定的输入形状上核对精度，再和原实现比较耗时。如果还有优化空间，告诉我时间花在哪、下一轮准备改什么。”</p></aside>
+<p>用户可以给出自然语言、API 说明、参考代码和典型输入。已有可运行的 AscendC 工程时，也可以从已有实现开始。把目标芯片、允许误差、性能比较对象和预算说清楚，可以减少后续反复确认。</p>
+<figure class="diagram" data-chart="delivery">
+<figcaption><b>从需求到交付</b><button type="button" class="expand" aria-label="放大从需求到交付">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1605" role="img" aria-label="从需求到交付。从上向下读。未通过的分支回到修复。通过后可以沿左侧直接交付，也可以进入下方的优化循环。图中用返回代码生成代表修复，实际应回到出错的阶段。">
+<defs><marker id="arrow-delivery" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
+
+<path data-edge="A-B" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 92 L343 128"><title>A → B </title></path>
+<path data-edge="B-C" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 182 L343 213"><title>B → C </title></path>
+<path data-edge="C-D" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 267 L343 298"><title>C → D </title></path>
+<path data-edge="D-E" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 352 L343 383"><title>D → E </title></path>
+<path data-edge="E-F" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 437 L343 468"><title>E → F </title></path>
+<path data-edge="F-G" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 522 L343 553"><title>F → G </title></path>
+<path data-edge="G-H" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 607 L343 631"><title>G → H </title></path>
+<path data-edge="H-I" class="edge normal" marker-end="url(#arrow-delivery)" d="M511 695 L685 695 L685 596"><title>H → I 未通过</title></path>
+<path data-edge="I-E" class="edge normal" marker-end="url(#arrow-delivery)" d="M685 514 L685 410 L550 410"><title>I → E </title></path>
+<path data-edge="H-J" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 759 L343 809"><title>H → J 通过</title></path>
+<path data-edge="J-K" class="edge normal" marker-end="url(#arrow-delivery)" d="M343 957 L343 982 L422 982 L422 1004"><title>J → K 需要</title></path>
+<path data-edge="K-L" class="edge normal" marker-end="url(#arrow-delivery)" d="M422 1058 L422 1090"><title>K → L </title></path>
+<path data-edge="L-M" class="edge normal" marker-end="url(#arrow-delivery)" d="M422 1144 L422 1176"><title>L → M </title></path>
+<path data-edge="M-N" class="edge normal" marker-end="url(#arrow-delivery)" d="M422 1230 L422 1261"><title>M → N </title></path>
+<path data-edge="N-K" class="edge normal" marker-end="url(#arrow-delivery)" d="M604 1324 L737 1324 L737 1031 L579 1031"><title>N → K 继续优化</title></path>
+<path data-edge="N-O" class="edge normal" marker-end="url(#arrow-delivery)" d="M422 1387 L422 1438"><title>N → O 完成</title></path>
+<path data-edge="J-P" class="edge normal" marker-end="url(#arrow-delivery)" d="M137 883 L64 883 L64 1557 L201 1557"><title>J → P 直接交付</title></path>
+<path data-edge="O-P" class="edge normal" marker-end="url(#arrow-delivery)" d="M422 1490 L422 1507 L343 1507 L343 1530"><title>O → P </title></path>
+<g data-node="A" class="node primary"><rect x="163" y="14" width="360" height="78" rx="7"/><text x="343" y="47.0" class="">用户提出算子需求</text><text x="343" y="73.0" class="">或提供已有 AscendC 实现</text></g>
+<g data-node="B" class="node"><rect x="159" y="128" width="368" height="54" rx="7"/><text x="343" y="162.0" class="">理解数学语义、输入输出和约束</text></g>
+<g data-node="C" class="node"><rect x="137" y="213" width="412" height="54" rx="7"/><text x="343" y="247.0" class="">建立算子规格与 PyTorch 参考实现</text></g>
+<g data-node="D" class="node"><rect x="162" y="298" width="362" height="54" rx="7"/><text x="343" y="332.0" class="">Router 选择合适的开发路线</text></g>
+<g data-node="E" class="node"><rect x="136" y="383" width="414" height="54" rx="7"/><text x="343" y="417.0" class="">生成 Host Tiling、Kernel 和工程代码</text></g>
+<g data-node="F" class="node"><rect x="163" y="468" width="360" height="54" rx="7"/><text x="343" y="502.0" class="">编译、打包、安装与接口绑定</text></g>
+<g data-node="G" class="node"><rect x="163" y="553" width="360" height="54" rx="7"/><text x="343" y="587.0" class="">精度验证与真实设备性能测试</text></g>
+<g data-node="H" class="decision"><path d="M343 631 L511 695 L343 759 L175 695Z"/><text x="343" y="702.0" class="">功能是否正确？</text></g>
+<g data-node="I" class="node"><rect x="570" y="514" width="230" height="82" rx="7"/><text x="685" y="549.0" class="">定位问题并返回</text><text x="685" y="575.0" class="">相应阶段修复</text></g>
+<g data-node="J" class="decision"><path d="M343 809 L549 883 L343 957 L137 883Z"/><text x="343" y="890.0" class="">是否需要进一步优化？</text></g>
+<g data-node="K" class="node"><rect x="265" y="1004" width="314" height="54" rx="7"/><text x="422" y="1038.0" class="">分析性能瓶颈</text></g>
+<g data-node="L" class="node"><rect x="265" y="1090" width="314" height="54" rx="7"/><text x="422" y="1124.0" class="">并行生成多个候选方案</text></g>
+<g data-node="M" class="node"><rect x="265" y="1176" width="314" height="54" rx="7"/><text x="422" y="1210.0" class="">编译、验证、测量与比较</text></g>
+<g data-node="N" class="decision"><path d="M422 1261 L604 1324 L422 1387 L240 1324Z"/><text x="422" y="1331.0" class="">是否达到停止条件？</text></g>
+<g data-node="O" class="node"><rect x="253" y="1438" width="338" height="52" rx="7"/><text x="422" y="1471.0" class="">选择表现最佳的有效版本</text></g>
+<g data-node="P" class="node primary"><rect x="201" y="1530" width="284" height="54" rx="7"/><text x="343" y="1564.0" class="">交付算子及验证记录</text></g>
+<text x="591" y="685" class="edge-label">未通过</text>
+<text x="377" y="790" class="edge-label">通过</text>
+<text x="469" y="990" class="edge-label">需要</text>
+<text x="683" y="1180" class="edge-label">继续优化</text>
+<text x="463" y="1420" class="edge-label">完成</text>
+<text x="115" y="1021" class="edge-label">直接交付</text>
+</svg></div><p class="caption">从上向下读。未通过的分支回到修复。通过后可以沿左侧直接交付，也可以进入下方的优化循环。图中用返回代码生成代表修复，实际应回到出错的阶段。</p></figure>
+<h3>沿着这条流程，用户要做哪些判断？</h3>
+<p><strong>先确认“算什么”。</strong> Agent 将需求整理成规格，列出输入、输出、数学约束和代表性用例，再建立参考实现。如果对某类输入的预期结果有歧义，应在这里澄清。</p>
+<p><strong>再检查“能不能用”。</strong> Agent 选择代码生成路线，构建工程，编译、安装并提供调用接口。它把设备上的结果与参考实现逐项比较。哪一步失败，就根据证据回到相关阶段修复。若修复次数用完，保留失败记录供接手。</p>
+<p><strong>最后决定“还要不要更快”。</strong> 如果当前版本满足要求，可以直接验收。如果还要优化，就先保存基线，分析瓶颈，让多个候选版本在相同条件下接受测试。交付前还要在目标环境中确认最终版本。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S2">CAKE §2 · 从需求到可部署的算子</a></p>
+<h3 id="deliverables">最终希望交付什么？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="交付内容、具体包含什么、接手者能做什么"><table class="cols3"><thead><tr><th scope="col">交付内容</th><th scope="col">具体包含什么</th><th scope="col">接手者能做什么</th></tr></thead>
+<tbody><tr><th scope="row">算子规格</th><td>明确的数学语义、接口、参数、形状与数据类型约束。</td><td>判断实现是否满足原始需求。</td></tr>
+<tr><th scope="row">参考实现与测试输入</th><td>用于正确性对照的 PyTorch 代码、用例和必要的随机种子。</td><td>重复计算预期结果，复查失败输入。</td></tr>
+<tr><th scope="row">两侧源码</th><td>Host Tiling 分块逻辑与 Device Kernel 计算代码。</td><td>检查数据分配和实际执行如何配合。</td></tr>
+<tr><th scope="row">完整工程配置</th><td>构建脚本、配置、分块元数据和调用包装代码。</td><td>重新构建并继续修改。</td></tr>
+<tr><th scope="row">CANN 自定义算子包</th><td>针对目标环境构建的可安装产物。</td><td>在相应环境中安装、部署。</td></tr>
+<tr><th scope="row">Python 调用接口</th><td>把已安装的算子暴露给 Python 程序的绑定与调用方式。</td><td>在应用中实际调用。</td></tr>
+<tr><th scope="row">精度报告</th><td>不同输入下的通过情况、误差和失败记录。</td><td>确认正确性已经覆盖到哪些条件。</td></tr>
+<tr><th scope="row">性能测试与分析</th><td>设备耗时、比较基线、Profiling 数据和瓶颈分析。</td><td>判断性能是否达标，还有哪里值得优化。</td></tr>
+<tr><th scope="row">开发过程与版本来源</th><td>路线选择、技能版本、执行环境、修复过程及候选版本记录。</td><td>追查结果来自哪次修改，在已有成果上继续。</td></tr></tbody></table></div>
+<p>这份清单描述 CAKE 希望留下的完整工程成果。一次中途停止的任务可能只有部分材料。交付时应把最终包、对应源码、实际测试环境和验证结果放在一起。</p>
+<h3 id="cake-plugin">以 CAKE 为例，从研究机制找到实现入口</h3>
+<p>早期 CAKE 资料链接到 <code>cannbot-skills</code>。在本次核对的版本中，<a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/README.md">技能仓说明</a>记录了场景迁移。应用仓的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/README.md">社区插件目录</a>使用 CAKE2 名称，市场登记名为 <code>cake</code>。插件说明给出的 Claude Code 入口包括 <code>cake:cake</code> 和 <code>cake:cake-evo</code>。这是版本化的文档证据，不能代表所有客户端的实际入口。</p>
+<p>另一个容易忽略的细节是技能的来源。应用仓通常可以通过 <code>plugin-sources.json</code> 声明共享依赖。这个 CAKE 社区插件的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/plugin-sources.json">声明文件</a>中 <code>skills</code> 是空列表，插件目录本身也随附技能。只查共享技能仓会漏掉这部分实现。</p>
+<p>下文会继续区分研究机制与仓库入口。需要直接核对实现时，可以查看<a href="#mapping">机制与插件对照表</a>。</p>
+</section>
+
+<!-- 05 生成与演进两种模式 -->
+<section id="modes">
+<div class="num">05</div>
+<h2>两种工作模式怎样选择？</h2>
+<p class="lead">CANNBot 中的 CAKE 将算子生成和持续调优分成 Generation 和 Evolution 两种模式。选择时可以先看手里有没有能作为比较起点的实现，再看是否愿意为更高性能投入额外的设备时间和模型调用。</p>
+<h3>Generation · 先得到一个能交付的版本</h3>
+<p>用户可以使用自然语言描述需要开发的算子，也可以提供已有 API 说明、参考代码等材料。</p>
+<p>Agent 根据这些输入完成需求理解、参考实现、路线选择、代码生成、工程构建、验证和必要的修复，最终得到一个可部署的算子。</p>
+<p>例如，用户手里只有公式和输入样例，最先要解决的是怎么算才对、接口怎么调用、目标环境能否安装。生成过程中也可以做必要的性能分析和修复。它的主要交付目标是一份通过约定验证的实现。</p>
+<h3>Evolution · 围绕同一个目标比较多种改法</h3>
+<p>当用户已经有一个能够正确运行的算子，希望进一步提升性能时，可以进入 Evolution 模式。</p>
+<p>系统会分析当前实现的性能瓶颈，生成多个候选优化方案，通过真实设备上的运行结果进行比较，并在多轮迭代中逐步改善性能。</p>
+<p>演进模式也称 CAKE-evo。已有正确实现时可以直接建立性能基线。从需求开始时，仍需要先得到可比较的版本。保持计算语义和验收要求一致，才能判断后续改动究竟带来了多少收益。</p>
+<h3>两种模式如何衔接？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="对比维度、Generation 生成模式、Evolution 演进模式"><table class="cols3"><thead><tr><th scope="col">对比维度</th><th scope="col">Generation 生成模式</th><th scope="col">Evolution 演进模式</th></tr></thead>
+<tbody><tr><th scope="row">用户目标</th><td>帮我开发一个算子</td><td>帮我进一步优化这个算子</td></tr>
+<tr><th scope="row">典型输入</th><td>自然语言需求、API 描述、参考实现</td><td>已有算子或生成模式的产物</td></tr>
+<tr><th scope="row">核心任务</th><td>生成、构建、验证和修复</td><td>分析瓶颈、探索方案、择优迭代</td></tr>
+<tr><th scope="row">工作方式</th><td>按阶段推进</td><td>多 Agent 并行探索、多轮迭代</td></tr>
+<tr><th scope="row">主要评价标准</th><td>能否部署、功能是否正确</td><td>在正确性约束下，性能是否提升</td></tr>
+<tr><th scope="row">主要交付成果</th><td>可部署算子及验证记录</td><td>优化后的算子、候选方案与性能记录</td></tr>
+<tr><th scope="row">结束条件</th><td>满足交付要求，或在无法通过检查的阶段停止</td><td>达到性能目标附近，或用完优化预算</td></tr></tbody></table></div>
+<p>两种模式能够衔接使用。用户可以先完成生成，再根据实际性能和投入预算决定是否继续优化。</p>
+<p>例如，先要求生成一个能通过全部指定输入的版本。验收后发现大输入耗时仍然偏高，就保留第一次的代码、用例与设备记录，约定最多再做几轮优化。这样，下一轮可以从同一条基线出发，用户也可以比较每一轮新增的收益。</p>
+<aside class="note"><b>怎样判断其他插件适合哪种任务？</b><p>不同插件不一定使用 Generation 和 Evolution 这两个名称。判断入口时可以看它接受什么起点、要求哪些前置产物、怎样结束。<a href="#pypto">第 11 章</a>会用 PyPTO 的完整开发和单独调优流程作对照。</p></aside>
+</section>
+
+<!-- 06 两层演进机制 -->
+<section id="loops">
+<div class="num">06</div>
+<h2>两层演进怎样同时改善算子和开发方法？</h2>
+<p class="lead">工作模式回答用户这次想做什么。演进层次回答一条新证据会改变什么。测出某个版本更快，可以立刻影响本次交付。要把同一个做法推荐给其他任务，还要查明它在哪些条件下有效。</p>
+<figure class="diagram" data-chart="evolution">
+<figcaption><b>同一份运行记录怎样参与两层演进？</b><button type="button" class="expand" aria-label="放大同一份运行记录怎样参与两层演进？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1170" role="img" aria-label="同一份运行记录怎样参与两层演进？实线表示每层内部的执行顺序。虚线框划分两层，虚线箭头表示运行记录如何汇入系统，以及检索结果和审核后的规则如何影响后续任务。右侧的提炼可以直接提出工程变更，也可以先写入知识库再审核。">
+<defs><marker id="arrow-evolution" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
+<rect class="group-frame" x="110" y="369" width="411" height="617" rx="13"/><text x="220" y="405" class="group-title">第一层 · 算子级演进</text><rect class="group-frame" x="572" y="369" width="415" height="699" rx="13"/><text x="779.5" y="405" class="group-title">第二层 · 系统级演进</text>
+<path data-edge="A-B" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 74 L320 110"><title>A → B </title></path>
+<path data-edge="B-C" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 168 L320 199"><title>B → C </title></path>
+<path data-edge="C-D" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 257 L320 288"><title>C → D </title></path>
+<path data-edge="E-F" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 487 L320 528"><title>E → F </title></path>
+<path data-edge="F-G" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 656 L320 702"><title>F → G 继续</title></path>
+<path data-edge="G-H" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 760 L320 795"><title>G → H </title></path>
+<path data-edge="H-I" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 853 L320 890"><title>H → I </title></path>
+<path data-edge="I-E" class="edge normal" marker-end="url(#arrow-evolution)" d="M494 921 L510 921 L510 401 L452 401 L452 425"><title>I → E </title></path>
+<path data-edge="D-E" class="edge normal" marker-end="url(#arrow-evolution)" d="M320 346 L320 425"><title>D → E </title></path>
+<path data-edge="F-J" class="edge normal" marker-end="url(#arrow-evolution)" d="M164 592 L133 592 L133 1058 L157 1058"><title>F → J 完成</title></path>
+<path data-edge="K-L" class="edge normal" marker-end="url(#arrow-evolution)" d="M777 487 L777 525"><title>K → L </title></path>
+<path data-edge="L-M" class="edge normal" marker-end="url(#arrow-evolution)" d="M777 601 L777 640"><title>L → M </title></path>
+<path data-edge="M-N" class="edge normal" marker-end="url(#arrow-evolution)" d="M777 700 L777 736"><title>M → N </title></path>
+<path data-edge="M-O" class="edge normal" marker-end="url(#arrow-evolution)" d="M942 670 L970 670 L970 845 L902 845 L902 865"><title>M → O </title></path>
+<path data-edge="N-O" class="edge normal" marker-end="url(#arrow-evolution)" d="M777 814 L777 865"><title>N → O </title></path>
+<path data-edge="O-P" class="edge normal" marker-end="url(#arrow-evolution)" d="M777 925 L777 972"><title>O → P </title></path>
+<path data-edge="E-K" class="edge feedback" marker-end="url(#arrow-evolution)" d="M479.5 456 L597 456"><title>E → K </title></path>
+<path data-edge="I-K" class="edge feedback" marker-end="url(#arrow-evolution)" d="M494 921 L539 921 L539 470 L597 470"><title>I → K </title></path>
+<path data-edge="J-K" class="edge feedback" marker-end="url(#arrow-evolution)" d="M483 1058 L557 1058 L557 484 L597 484"><title>J → K </title></path>
+<path data-edge="N-B" class="edge feedback" marker-end="url(#arrow-evolution)" d="M939 775 L1018 775 L1018 139 L471 139"><title>N → B 后续任务检索经验</title></path>
+<path data-edge="P-C" class="edge feedback" marker-end="url(#arrow-evolution)" d="M841 1036 L841 1146 L21 1146 L21 228 L176 228"><title>P → C 改善未来路线选择</title></path>
+<path data-edge="P-D" class="edge feedback" marker-end="url(#arrow-evolution)" d="M777 1036 L777 1127 L40 1127 L40 317 L176 317"><title>P → D 改善未来生成与修复</title></path>
+<path data-edge="P-G" class="edge feedback" marker-end="url(#arrow-evolution)" d="M713 1036 L713 1108 L59 1108 L59 731 L179 731"><title>P → G 改善未来优化策略</title></path>
+<g data-node="A" class="node primary"><rect x="163" y="16" width="314" height="58" rx="7"/><text x="320" y="52.0" class="">用户提出算子开发需求</text></g>
+<g data-node="B" class="node"><rect x="169" y="110" width="302" height="58" rx="7"/><text x="320" y="146.0" class="">理解语义与约束</text></g>
+<g data-node="C" class="node"><rect x="176" y="199" width="288" height="58" rx="7"/><text x="320" y="235.0" class="">选择实现路线</text></g>
+<g data-node="D" class="node"><rect x="176" y="288" width="288" height="58" rx="7"/><text x="320" y="324.0" class="">生成算子</text></g>
+<g data-node="E" class="node"><rect x="160.5" y="425" width="319" height="62" rx="7"/><text x="320" y="463.0" class="">编译、精度验证与性能测试</text></g>
+<g data-node="F" class="decision"><path d="M320 528 L476 592 L320 656 L164 592Z"/><text x="320" y="599.0" class="">是否继续优化？</text></g>
+<g data-node="G" class="node"><rect x="179" y="702" width="282" height="58" rx="7"/><text x="320" y="738.0" class="">分析性能瓶颈</text></g>
+<g data-node="H" class="node"><rect x="165" y="795" width="310" height="58" rx="7"/><text x="320" y="831.0" class="">并行生成多个候选方案</text></g>
+<g data-node="I" class="node"><rect x="146" y="890" width="348" height="62" rx="7"/><text x="320" y="928.0" class="">比较结果，选择下一轮优化起点</text></g>
+<g data-node="J" class="node primary"><rect x="157" y="1027" width="326" height="62" rx="7"/><text x="320" y="1065.0" class="">交付可部署的算子</text></g>
+<g data-node="K" class="node"><rect x="597" y="425" width="360" height="62" rx="7"/><text x="777" y="463.0" class="">记录成功、失败及完整执行过程</text></g>
+<g data-node="L" class="node"><rect x="602" y="525" width="350" height="76" rx="7"/><text x="777" y="557.0" class="">Self-Evolving Agent</text><text x="777" y="583.0" class="">分析历史任务</text></g>
+<g data-node="M" class="node"><rect x="612" y="640" width="330" height="60" rx="7"/><text x="777" y="677.0" class="">提炼经验，提出改进建议</text></g>
+<g data-node="N" class="node"><rect x="615" y="736" width="324" height="78" rx="7"/><text x="777" y="769.0" class="">更新 CAKE Book，</text><text x="777" y="795.0" class="">保留来源与适用范围</text></g>
+<g data-node="O" class="node"><rect x="597" y="865" width="360" height="60" rx="7"/><text x="777" y="902.0" class="">人工审核稳定经验及工程变更</text></g>
+<g data-node="P" class="node primary"><rect x="598" y="972" width="358" height="64" rx="7"/><text x="777" y="1011.0" class="">改进 Skills、模板、路由与优化规则</text></g>
+<text x="362" y="684" class="edge-label">继续</text>
+<text x="134" y="812" class="edge-label">完成</text>
+<text x="768" y="124" class="edge-label">后续任务检索经验</text>
+<text x="104" y="210" class="edge-label">改善未来路线选择</text>
+<text x="95" y="300" class="edge-label">改善未来生成与修复</text>
+<text x="103" y="714" class="edge-label">改善未来优化策略</text>
+</svg></div><p class="caption">实线表示每层内部的执行顺序。虚线框划分两层，虚线箭头表示运行记录如何汇入系统，以及检索结果和审核后的规则如何影响后续任务。右侧的提炼可以直接提出工程变更，也可以先写入知识库再审核。</p></figure>
+<h3>第一层 · 在同一个算子上反复验证</h3>
+<p>假设初始实现已经通过精度验证。第一轮测量发现搬运耗时较长，下一轮就尝试减少中间读写。改完后再测，新的主要开销可能来自指令调度或多核分配。系统保留不同方案和对应证据，选择下一轮起点，直到交付一个符合要求的版本。这里变化的是同一份规格下的实现。</p>
+<h3>第二层 · 跨任务改进知识、技能与规则</h3>
+<p>如果多个算子在同一编译器版本上反复出现类似错误，单次修复只能让当前任务继续。把错误、版本条件和验证过的修复方法记入 CAKE Book，后来的 Agent 就有机会检索到它。若证据充分，还可以改进生成模板，或增加前置检查，让后续任务更早发现问题。</p>
+<p>图中右侧有两条路径。一次观察可以先成为带来源、待审核的知识，也可以直接形成工程变更建议。稳定经验要成为正式规则，仍需维护者审核。下次执行时，检索结果可以帮助理解约束，更新后的规则则可能改变路线选择、代码生成、修复和优化策略。</p>
+<p>生成和演进是用户面对一次任务时的两种工作方式。算子级和系统级则按改进对象划分。一次普通生成即使没有进入多轮优化，也可能暴露重复的构建错误，为后续任务提供经验。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="对比维度、算子级演进、系统级演进"><table class="cols3"><thead><tr><th scope="col">对比维度</th><th scope="col">算子级演进</th><th scope="col">系统级演进</th></tr></thead>
+<tbody><tr><th scope="row">优化对象</th><td>当前算子的实现</td><td>生成和优化算子的系统</td></tr>
+<tr><th scope="row">作用范围</th><td>单个算子、一次优化任务</td><td>跨算子、跨任务、跨用户</td></tr>
+<tr><th scope="row">主要依据</th><td>当前算子的精度、耗时和性能瓶颈</td><td>历史执行记录、重复错误、成功策略和人工反馈</td></tr>
+<tr><th scope="row">主要机制</th><td>CAKE-evo、Advisor、多方案并行探索</td><td>CAKE Book、Self-Evolving Agent、人工审核</td></tr>
+<tr><th scope="row">主要产物</th><td>性能更好的算子版本</td><td>更完善的知识库、Skills、模板和决策规则</td></tr>
+<tr><th scope="row">最终目的</th><td>提升本次交付质量</td><td>提升未来的开发能力</td></tr></tbody></table></div>
+<aside class="note"><b>两种反馈发生的时间不同</b><p>一次评测可以立即影响下一轮候选方案。跨任务经验可能要经过多次运行、反例检查和人工审核才适合推广。系统级改进也可以来自普通生成任务中的失败记录。</p></aside>
+</section>
+
+<!-- 07 四个核心设计 -->
+<section id="designs">
+<div class="num">07</div>
+<h2>支撑算子开发的四个核心设计</h2>
+<p class="lead">以 CAKE 为例，下面依次解释四个决定。用什么路线实现？怎样确认每一步都做对了？性能不够时先改什么？哪些经验值得下次继续用？</p>
+<nav class="local-nav" aria-label="本章选读"><a href="#routing">7.1　路线选择</a><a href="#skills">7.2　分阶段验证</a><a href="#tuning">7.3　性能调优</a><a href="#knowledge">7.4　知识复用</a></nav>
+<h3 id="routing">7.1　为当前算子选择合适的开发路线</h3>
+<p>同一台芯片上，逐元素计算、按索引取数和矩阵卷积对代码生成能力的要求不同。CAKE-Router 先判断哪些路线可用，再结合算子结构和历史评测，估计哪条路线更值得先试。</p>
+<p>这里的 DSL 是 Domain-Specific Language，即领域特定语言。它用于表达某一专业领域的计算逻辑，之后可以进一步转换为适合目标硬件执行的代码。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="开发路线、论文描述的主要特点"><table class="cols2"><thead><tr><th scope="col">开发路线</th><th scope="col">论文描述的主要特点</th></tr></thead>
+<tbody><tr><th scope="row"><code>DSL-A</code></th><td>较成熟的 AscendC 代码转换路线，覆盖 910 系列上的向量算子和矩阵、向量混合算子</td></tr>
+<tr><th scope="row"><code>DSL-B</code></th><td>较高层的分块式 DSL，在涉及矩阵与向量混合计算的结构上具有优势</td></tr>
+<tr><th scope="row"><code>DSL-C</code></th><td>支持向量和矩阵、向量混合算子生成，承担论文中昇腾 950 对应类型的生成任务</td></tr>
+<tr><th scope="row"><code>SIMT</code></th><td>面向适合多线程执行模型的算子，尤其涉及数据相关的不规则访问或控制流程</td></tr></tbody></table></div>
+<p>论文没有明确公开 <code>DSL-A</code>、<code>DSL-B</code>、<code>DSL-C</code> 与具体 DSL 产品名称之间的对应关系。因此，仅根据这篇论文无法确认 PyPTO 在其中对应哪条路线。</p>
+<h4 id="routing-1">Router 如何在可行路线之间选择？</h4>
+<p><strong>哪些路线能运行？</strong> 先检查目标芯片、算子类型和路线的兼容性。只有一条可行路线时直接使用。如果设备无法识别，或没有满足条件的路线，Router 会记录无法判断的原因，将路线信息交给模型继续处理。开发者也可以在规格的 <code>dsl_track</code> 字段指定路线。</p>
+<p><strong>当前任务难在哪里？</strong> 系统从规格和函数化实现中提取八个维度的特征。已收录算子可利用已有分析，新算子通常从启发式估计开始。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="特征维度、通俗解释"><table class="cols2"><thead><tr><th scope="col">特征维度</th><th scope="col">通俗解释</th></tr></thead>
+<tbody><tr><th scope="row">Tiling structure</th><td>数据如何切分，分块逻辑是否复杂</td></tr>
+<tr><th scope="row">Scheduling depth</th><td>需要协调多少层计算和执行过程</td></tr>
+<tr><th scope="row">Blocking</th><td>对矩阵或数据块的组织和处理要求</td></tr>
+<tr><th scope="row">Reduction</th><td>是否包含求和、求最大值等归约操作</td></tr>
+<tr><th scope="row">Data type and quantization</th><td>是否需要处理多种数据类型、精度或量化方式</td></tr>
+<tr><th scope="row">Data movement</th><td>数据搬运是否复杂，是否存在不规则访问</td></tr>
+<tr><th scope="row">Fusion breadth</th><td>是否涉及多个计算操作的融合</td></tr>
+<tr><th scope="row">Cube intensity</th><td>对矩阵计算单元的依赖程度</td></tr></tbody></table></div>
+<p><strong>历史表现能说明什么？</strong> 假设路线 A 过去常做简单算子，B 主要处理难题，直接比较平均分会高估 A 的优势。CAKE 将题目难度纳入估计，再比较各路线在具体特征上的表现。研究记录中，A 和 C 的原始均分相差 0.105，校正难度后，两者的总体能力估计并没有显著差异。</p>
+<p><strong>是否值得再试一条路线？</strong> 实测另一条路线要付出完整的生成、构建和评测成本。系统会考虑候选路线的不确定性，以及乐观估计下是否有机会超过当前首选。数据不够支撑分维度估计时，系统退回总体估计并记录原因。</p>
+<h4 id="routing-2">同一台 910B 上的四次选择</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="算子、DSL-A 预测分、DSL-B 预测分、DSL-C 预测分、最终选择、主要决策因素"><table class="cols6"><thead><tr><th scope="col">算子</th><th scope="col">DSL-A 预测分</th><th scope="col">DSL-B 预测分</th><th scope="col">DSL-C 预测分</th><th scope="col">最终选择</th><th scope="col">主要决策因素</th></tr></thead>
+<tbody><tr><th scope="row">GELU</th><td><strong>0.694</strong></td><td>0.463</td><td>0.613</td><td>DSL-A</td><td>基础生成能力</td></tr>
+<tr><th scope="row">Gather</th><td>0.239</td><td>0.252</td><td><strong>0.366</strong></td><td>DSL-C</td><td>数据搬运与访问特征</td></tr>
+<tr><th scope="row">Conv2D</th><td>0.165</td><td><strong>0.314</strong></td><td>0.218</td><td>DSL-B</td><td>数据分块能力</td></tr>
+<tr><th scope="row">MHA</th><td><strong>0.257</strong></td><td>0.168</td><td>0.101</td><td>DSL-A</td><td>调度复杂度</td></tr></tbody></table></div>
+<p>表中的分数是 Router 的预测归一化得分，不能直接解读为生成成功率或实际加速比。</p>
+<p>看前两行。GELU 对逐元素计算的要求较直接，A 的预测分最高。Gather 要按索引取数据，数据搬运特征的变化使 C 超过 A。卷积更看重分块，B 占优。多头注意力 MHA 的调度更复杂，A 再次排在前面。这四例展示按当前最高预测分选择的情况。</p>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-2.png" aria-label="放大原图 2，路由流程。特征与兼容性共同决定可选路线，再选择首选或探索方案，评测结果写回历史记录。"><img loading="lazy" src="assets/cake-fig-2.png" width="2390" height="1480" alt="路由流程。特征与兼容性共同决定可选路线，再选择首选或探索方案，评测结果写回历史记录。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=9">Pan 等 · CAKE 图 2 · 第 9 页</a>　左侧分支表示当前条件不足以自动选择。中间两条分支分别采用当前最优预测和安排额外探索。右侧箭头表示实测结果如何影响下次选择。</figcaption></figure>
+<h4 id="routing-3">下一次选择会发生什么变化？</h4>
+<p>CAKE 会保留每次路由选择时的相关信息，包括算子特征、候选路线、预测得分、最终选择、实际评测结果和 Skills 版本。</p>
+<p>当某条路线对应的 Skills 发生更新时，旧版本评测结果在能力估算中的权重会降低，系统也会关注新版本是否需要重新评测。</p>
+<p>CAKE 按路线和技能版本保存评测。旧版观测在估算时按半权重计入。基础设施故障等异常记录可以保留供排查，同时从能力估计中排除。这样既可以回看决策当时依据了什么，也可以在技能升级后重新测量。</p>
+<aside class="note"><b>适用范围</b><p>上述四次选择发生在 910B。按研究中的兼容表，950 的向量和矩阵、向量混合算子只剩 DSL-C 可用，SIMT 类型另走专用路线。后文 950PR 上的总成绩无法单独说明多路线选择带来了多少收益。</p></aside>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S3">CAKE §3 · 路由模型、表 2 示例与版本记录</a></p>
+<h3 id="skills">7.2　用 Skills 把开发拆成可验证的阶段</h3>
+<p>如果编译器报错，开发者需要知道是哪份文件、哪条假设出了问题。CAKE 为每个阶段保留输入、输出和检查结果。一次未完成的任务也能留下可供排查的工程资料。</p>
+<p>如果直接要求大模型一次性生成一个完整算子，模型需要同时处理数学语义、硬件编程、接口约束、工程配置、代码实现、测试和性能优化等问题。</p>
+<p>一旦最终结果出现错误，开发者可能很难判断问题究竟发生在哪一步。</p>
+<p>在 CAKE 的设计里，30 多个 Skills 覆盖需求描述、代码转换、优化、调试与评测。编排 Agent 声明自己可以调用哪些技能，执行时根据当前阶段和实现路线选用相应版本。比如，向量计算与矩阵、向量混合计算可以使用不同的代码转换技能，同时共用前面的规格定义和后面的验证步骤。</p>
+<h4 id="skills-1">一次任务会留下什么</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="开发阶段、主要任务、主要产物、如何判断是否完成"><table class="cols4"><thead><tr><th scope="col">开发阶段</th><th scope="col">主要任务</th><th scope="col">主要产物</th><th scope="col">如何判断是否完成</th></tr></thead>
+<tbody><tr><th scope="row">算子定义</th><td>提取数学语义、接口和约束</td><td><code>op_desc.json</code></td><td>输入输出、数据类型和测试条件是否完整、一致</td></tr>
+<tr><th scope="row">参考实现</th><td>建立可执行的正确性参照</td><td>PyTorch 参考代码</td><td>是否能够按照规格计算预期结果</td></tr>
+<tr><th scope="row">函数化表达</th><td>将参考实现整理为便于分析的计算形式</td><td><code>module_fn</code> 等函数化表示</td><td>能否明确表达计算逻辑和数据流</td></tr>
+<tr><th scope="row">路线选择</th><td>分析算子与硬件特征</td><td>DSL 选择和决策记录</td><td>所选路线是否支持当前任务</td></tr>
+<tr><th scope="row">代码生成</th><td>生成主机侧和设备侧实现</td><td>Host Tiling、Kernel、工程配置</td><td>代码和接口是否满足算子规格</td></tr>
+<tr><th scope="row">构建部署</th><td>编译、打包、安装和绑定接口</td><td>CANN 算子安装包、Python Binding</td><td>是否能够成功构建、安装和调用</td></tr>
+<tr><th scope="row">正确性验证</th><td>对比参考实现和实际计算结果</td><td>精度报告、失败用例</td><td>是否满足不同数据类型对应的精度要求</td></tr>
+<tr><th scope="row">性能验证</th><td>在真实设备上测量性能</td><td>耗时记录、Profiling 数据</td><td>当前性能如何，主要瓶颈在哪里</td></tr>
+<tr><th scope="row">问题修复</th><td>根据失败原因返回相应阶段</td><td>修复后的代码、重新验证结果</td><td>原问题是否解决，是否引入其他问题</td></tr></tbody></table></div>
+<h4 id="skills-2">让各阶段依据同一份算子规格工作</h4>
+<p>回到第 4 章的示例需求。“保留输入输出”需要落实到参数顺序、形状和数据类型。“核对精度”需要指定参考实现、测试输入和允许误差。“比较耗时”还要约定测量范围。若原实现包含 Python 调用开销，新实现却只计设备时间，两个数字就不能直接比较。<a href="#metrics">后面的实测案例</a>正好出现了这种情况。</p>
+<p><code>op_desc.json</code> 将自然语言需求转成后续步骤可以逐项检查的约定。它需要说明以下内容。</p>
+<ul><li>算子名称与身份信息。</li><li>数学公式和计算语义。</li><li>输入输出参数。</li><li>数据类型与形状约束。</li><li>可选参数及其取值范围。</li><li>输出形状的推导方式。</li><li>用于验证的测试用例。</li></ul>
+<p>例如，如果算子要求支持两种数据类型，但生成的接口只覆盖其中一种，系统就可以在较早阶段发现问题，减少错误一直传播到编译或部署阶段的可能。</p>
+<p>有现成的 PyTorch 参考实现时，CAKE 保留原实现，并固定随机种子，方便重复比较。随后将参考实现整理为无状态函数，让路由和代码生成步骤能够分析数据如何流动。Shape 表示张量各维度的大小，dtype 表示元素的数据类型。两者都会影响精度检查、内存占用和分块策略。</p>
+<h4 id="skills-3">失败时从哪里继续？</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="失败现象、可能需要返回的阶段"><table class="cols2"><thead><tr><th scope="col">失败现象</th><th scope="col">可能需要返回的阶段</th></tr></thead>
+<tbody><tr><th scope="row">输入输出定义存在矛盾</th><td>算子规格定义</td></tr>
+<tr><th scope="row">参考实现与预期数学语义不一致</th><td>参考实现</td></tr>
+<tr><th scope="row">当前路线不支持目标硬件</th><td>路线选择</td></tr>
+<tr><th scope="row">生成代码无法编译</th><td>代码生成或工程构建</td></tr>
+<tr><th scope="row">编译成功但安装、调用失败</th><td>打包、安装或接口绑定</td></tr>
+<tr><th scope="row">部分测试用例精度不通过</th><td>规格、参考实现、分块或设备侧代码</td></tr>
+<tr><th scope="row">精度全部通过但性能较差</th><td>性能分析与演进优化</td></tr></tbody></table></div>
+<ul><li>每个阶段的产物需要通过相应检查，才能继续推进。</li><li>每次 Skills 调用都会留下可追踪的执行记录。</li><li>对错误原因的判断需要通过实际验证来确认。</li><li>重复出现的问题应尽量回到产生问题的代码生成步骤或工程模板中解决。</li><li>重试次数受到限制，避免 Agent 在无法解决的问题上无限循环。</li></ul>
+<p>比如精度测试失败，Agent 可以先怀疑分块遗漏了尾部元素。修改代码只是检验这个猜想的一步。重新构建、运行原先失败的输入，并通过完整验证后，才能认为这个问题已经解决。若同类错误反复出现，还值得修改最初生成代码的模板。</p>
+<h4>为什么要保留中间产物？</h4>
+<p>即使任务最终没有交付，接手的人也能分清哪些步骤已经通过、哪一份产物失败、尝试过哪些修复，以及哪些判断还没有被验证。分阶段保留证据有助于检查、追踪、恢复和复现，也让不同 Agent 能围绕同一份工程继续工作。</p>
+<aside class="note"><b>接手一个算子时，可以检查这些材料</b><p>算子规格、参考实现、Host Tiling 和 Kernel 源码、构建配置、可安装的 CANN 包、Python 调用接口，以及与同一版本对应的精度结果、性能记录和来源。只看到代码或一次编译成功，还不能判断交付是否完整。</p></aside>
+<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">社区插件的生成 Agent 定义</a>列出了规格生成、参考实现、函数化、代码转换、评测、调试和执行追踪等技能，也明确了标准生成路径的适用范围。其他场景的阶段划分可以不同，见<a href="#mapping">仓库与能力对照</a>。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S2">CAKE §2 · 阶段产物、检查与失败恢复</a></p>
+<h3 id="tuning">7.3　根据真实设备的 Profiling 数据自动调优</h3>
+<p>演进模式（CAKE-evo）从一个可用实现出发。性能分析助手 Advisor 先找耗时原因，不同 Agent 再独立修改候选版本。每个版本都要重新检查正确性，才能比较速度。</p>
+<h4 id="tuning-1">先观察芯片上的实际执行过程</h4>
+<p>Profiling 可以理解为对程序运行过程的测量和分析，帮助开发者了解程序执行时究竟发生了什么。</p>
+<ul><li>当前算子的执行耗时是多少？</li><li>芯片的主要计算单元是否得到充分利用？</li><li>数据搬运是否占用了大量时间？</li><li>计算和数据搬运是否能够重叠执行？</li><li>不同计算核心之间的工作量是否均衡？</li><li>哪些输入规模下性能表现较差？</li></ul>
+<h4 id="tuning-2">用 Roofline 估计还有多大改进空间</h4>
+<p>如果数据可以按理想带宽搬运、计算单元能接近峰值吞吐，并且几条流水线可以充分重叠，完成这一组输入至少要多久？Roofline 模型把这个问题拆成四项。</p>
+<ul><li>从内存读取数据所需的时间。</li><li>写回计算结果所需的时间。</li><li>Cube 矩阵计算单元执行计算所需的时间。</li><li>Vector 向量计算单元执行计算所需的时间。</li></ul>
+<p>CAKE 取四项中最大的耗时作为估算下界。哪一项最长，也提示了应优先调查哪个方向。下图横轴表示每搬运一单位数据能完成多少计算，纵轴表示能达到的计算性能。左侧斜线受带宽限制，右侧水平线受计算峰值限制。</p>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-4.png" aria-label="放大原图 4，Roofline 模型示意，斜线表示内存带宽限制，水平线表示计算峰值。"><img loading="lazy" src="assets/cake-fig-4.png" width="1780" height="760" alt="Roofline 模型示意，斜线表示内存带宽限制，水平线表示计算峰值。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=10">Pan 等 · CAKE 图 4 · 第 10 页</a>　圆点是示意位置。图中垂直距离表示实际表现与模型上限的差距。</figcaption></figure>
+<p>假设某个算子的实际执行时间是 100 微秒，模型估算的理论下界是 50 微秒，那么两者之间存在约 2 倍的差距。</p>
+<p>不过，理论下界建立在理想化假设之上。实际执行还可能受到指令开销、数据依赖、资源竞争和同步等待等因素影响，因此不能将这个差距直接视为一定能够获得的加速收益。</p>
+<h4 id="tuning-3">把瓶颈变成可测试的修改</h4>
+<p>Advisor 会结合 Profiling 数据、算子结构和理论性能分析，判断当前最值得尝试的优化方法。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="识别出的性能瓶颈、可能存在的问题、Agent 尝试的优化方向"><table class="cols3"><thead><tr><th scope="col">识别出的性能瓶颈</th><th scope="col">可能存在的问题</th><th scope="col">Agent 尝试的优化方向</th></tr></thead>
+<tbody><tr><th scope="row">内存带宽受限</th><td>大量时间花在读取和写入数据上</td><td>算子融合、减少中间数据搬运、改进缓存使用</td></tr>
+<tr><th scope="row">Vector 计算受限</th><td>向量计算单元承担了主要耗时</td><td>调整 Tiling、优化向量指令、改进算法</td></tr>
+<tr><th scope="row">Cube 计算受限</th><td>矩阵运算效率不足</td><td>调整矩阵分块、计算调度和缓存策略</td></tr>
+<tr><th scope="row">指令或标量开销过大</th><td>发出和组织指令的开销过高</td><td>减少指令数量、调整算法、使用更合适的 API</td></tr>
+<tr><th scope="row">多核负载不均衡</th><td>部分核心已经完成，其他核心仍在运行</td><td>重新分配计算任务、优化 Host Tiling</td></tr>
+<tr><th scope="row">不同 Shape 表现差异明显</th><td>同一种实现难以覆盖不同输入规模</td><td>针对不同输入 Shape 生成专用实现</td></tr>
+<tr><th scope="row">计算与数据搬运衔接不佳</th><td>计算单元需要等待数据到达</td><td>双缓冲、优化流水线和同步机制</td></tr></tbody></table></div>
+<p>例如，假设性能分析发现，大量时间被消耗在几个相邻计算步骤之间的中间数据读写上。</p>
+<p>此时，Agent 可以尝试将这些步骤融合到同一个算子中，使中间结果尽可能保留在速度更快的片上存储中，减少对外部内存的访问。</p>
+<p>是否真正获得性能提升，仍然需要通过实际设备测试来判断。</p>
+<h4 id="tuning-4">让不同 Agent 同时试几种改法</h4>
+<p>性能分析只能提出值得验证的方向。主 Agent 会围绕同一个算子建立彼此隔离的候选版本，让子 Agent 分别尝试不同策略。下图以四个方向为例。实际并行数和策略取决于任务与预算。</p>
+<figure class="diagram" data-chart="parallel">
+<figcaption><b>多个 Agent 怎样并行探索不同方案？</b><button type="button" class="expand" aria-label="放大多个 Agent 怎样并行探索不同方案？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1138" role="img" aria-label="多个 Agent 怎样并行探索不同方案？四个 Agent 从同一个起点出发，各自验证不同的优化假设。四路结果汇合后统一比较。继续探索时回到 Advisor 重新分析，结束时先交付最佳有效版本，再提炼可复用的经验。">
+<defs><marker id="arrow-parallel" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
+
+<path data-edge="A-B" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 74 L465 110"><title>A → B </title></path>
+<path data-edge="B-C" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 168 L465 204"><title>B → C </title></path>
+<path data-edge="C-D" class="edge normal" marker-end="url(#arrow-parallel)" d="M333 262 L333 295 L126 295 L126 344"><title>C → D </title></path>
+<path data-edge="C-E" class="edge normal" marker-end="url(#arrow-parallel)" d="M400 262 L400 295 L352 295 L352 344"><title>C → E </title></path>
+<path data-edge="C-F" class="edge normal" marker-end="url(#arrow-parallel)" d="M530 262 L530 295 L578 295 L578 344"><title>C → F </title></path>
+<path data-edge="C-G" class="edge normal" marker-end="url(#arrow-parallel)" d="M597 262 L597 295 L804 295 L804 344"><title>C → G </title></path>
+<path data-edge="D-H" class="edge normal" marker-end="url(#arrow-parallel)" d="M126 434 L126 477 L311 477 L311 518"><title>D → H </title></path>
+<path data-edge="E-H" class="edge normal" marker-end="url(#arrow-parallel)" d="M352 434 L352 477 L400 477 L400 518"><title>E → H </title></path>
+<path data-edge="F-H" class="edge normal" marker-end="url(#arrow-parallel)" d="M578 434 L578 477 L530 477 L530 518"><title>F → H </title></path>
+<path data-edge="G-H" class="edge normal" marker-end="url(#arrow-parallel)" d="M804 434 L804 477 L619 477 L619 518"><title>G → H </title></path>
+<path data-edge="H-I" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 578 L465 617"><title>H → I </title></path>
+<path data-edge="I-J" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 675 L465 711"><title>I → J </title></path>
+<path data-edge="J-K" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 769 L465 800"><title>J → K </title></path>
+<path data-edge="K-C" class="edge normal" marker-end="url(#arrow-parallel)" d="M620 862 L935 862 L935 233 L659 233"><title>K → C 继续</title></path>
+<path data-edge="K-L" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 924 L465 977"><title>K → L 结束</title></path>
+<path data-edge="L-M" class="edge normal" marker-end="url(#arrow-parallel)" d="M465 1033 L465 1070"><title>L → M </title></path>
+<g data-node="A" class="node primary"><rect x="287" y="16" width="356" height="58" rx="7"/><text x="465" y="52.0" class="">当前可运行的算子</text></g>
+<g data-node="B" class="node"><rect x="287" y="110" width="356" height="58" rx="7"/><text x="465" y="146.0" class="">采集 Profiling 数据</text></g>
+<g data-node="C" class="node"><rect x="271" y="204" width="388" height="58" rx="7"/><text x="465" y="240.0" class="">Advisor 分析瓶颈和优化空间</text></g>
+<g data-node="D" class="node"><rect x="22" y="344" width="208" height="90" rx="7"/><text x="126" y="383.0" class="">Agent A</text><text x="126" y="409.0" class="">调整数据分块</text></g>
+<g data-node="E" class="node"><rect x="248" y="344" width="208" height="90" rx="7"/><text x="352" y="383.0" class="">Agent B</text><text x="352" y="409.0" class="">减少数据搬运</text></g>
+<g data-node="F" class="node"><rect x="474" y="344" width="208" height="90" rx="7"/><text x="578" y="383.0" class="">Agent C</text><text x="578" y="409.0" class="">调整指令调度</text></g>
+<g data-node="G" class="node"><rect x="700" y="344" width="208" height="90" rx="7"/><text x="804" y="383.0" class="">Agent D</text><text x="804" y="409.0" class="">尝试算子融合</text></g>
+<g data-node="H" class="node"><rect x="257" y="518" width="416" height="60" rx="7"/><text x="465" y="555.0" class="">分别编译、验证精度、测量性能</text></g>
+<g data-node="I" class="node"><rect x="282" y="617" width="366" height="58" rx="7"/><text x="465" y="653.0" class="">比较候选版本并分级</text></g>
+<g data-node="J" class="node"><rect x="282" y="711" width="366" height="58" rx="7"/><text x="465" y="747.0" class="">分析有效优化与失败原因</text></g>
+<g data-node="K" class="decision"><path d="M465 800 L620 862 L465 924 L310 862Z"/><text x="465" y="869.0" class="">是否继续探索？</text></g>
+<g data-node="L" class="node"><rect x="282" y="977" width="366" height="56" rx="7"/><text x="465" y="1012.0" class="">交付最佳有效版本</text></g>
+<g data-node="M" class="node primary"><rect x="282" y="1070" width="366" height="52" rx="7"/><text x="465" y="1103.0" class="">提炼可复用的优化经验</text></g>
+<text x="899" y="643" class="edge-label">继续</text>
+<text x="504" y="957" class="edge-label">结束</text>
+</svg></div><p class="caption">四个 Agent 从同一个起点出发，各自验证不同的优化假设。四路结果汇合后统一比较。继续探索时回到 Advisor 重新分析，结束时先交付最佳有效版本，再提炼可复用的经验。</p></figure>
+<p>论文将候选方案按照表现分为 Good、Medium 和 Poor 等等级。</p>
+<p>下一轮优化可以从不同等级的历史方案中选择起点。这样可以保留表现较好的实现，同时继续探索某些暂时表现一般、但可能包含有价值思路的方案。</p>
+<p>例如，某个版本虽然整体性能不够好，但其中的数据分块策略可能非常有效。后续轮次可以尝试将它与其他版本中有效的指令调度方法结合起来。</p>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-5.png" aria-label="放大原图 5，CAKE-evo 的迭代流程，评测后分级，Advisor 提供下一轮建议。"><img loading="lazy" src="assets/cake-fig-5.png" width="1740" height="985" alt="CAKE-evo 的迭代流程，评测后分级，Advisor 提供下一轮建议。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=11">Pan 等 · CAKE 图 5 · 第 11 页</a>　蓝色部分负责分析，绿色部分负责生成和评测。菱形判断理论余量，实际任务还受轮次预算约束。</figcaption></figure>
+<h4 id="tuning-5">下一轮为什么可能换方向？</h4>
+<p>每一轮结束后，Advisor 会分析当前最佳候选方案的 Profiling 数据，为下一轮提供进一步建议。</p>
+<p>下面是一种可能的变化过程。</p>
+<ol><li>初始版本的主要问题是数据搬运过多。</li><li>减少数据搬运之后，主要瓶颈转移到向量计算。</li><li>改善向量指令效率之后，又发现多核负载不均衡。</li><li>调整任务分配之后，系统进一步分析不同输入规模下的性能差异。</li></ol>
+<h4 id="tuning-6">什么时候停止？</h4>
+<p>停止探索后，系统保留满足正确性要求、性能最好的版本。最后还要在目标环境里验收交付包。</p>
+<p>CAKE-evo 在接近估算的耗时下界或用完预算时结束。优化结束后，系统从验证有效的修改中提取候选规则。这个步骤称为 Post-Evolution Mining（PMR），它把当前算子的优化工作与跨任务知识复用联系起来。</p>
+<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent 定义</a>描述了变体、评测、Advisor 和复盘。另一个入口 <a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/ops-perf-optimize/quickstart.md">AscendC 性能调优插件</a>围绕基线评估、前处理、诊断、实施验证和后处理组织工作。实际使用时需要区分这两套流程。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S4">CAKE §4 · 性能估计、并行搜索和策略库</a></p>
+<h3 id="knowledge">7.4　把每次开发经验转成可复用的知识</h3>
+<p>当前算子优化结束后，最终源码只保留了被采用的实现。被否决的方案、曾经错误的瓶颈判断和跨设备失败，往往更能说明一条经验在什么条件下才有效。</p>
+<h4 id="knowledge-1">把经验和成立条件一起保存</h4>
+<p>CAKE Book 采用类似 Wiki 的知识组织方式，记录昇腾算子开发中的专业知识、运行经验、问题案例和优化方法。</p>
+<p>这些知识可以在不同用户、不同 Agent 和不同算子开发任务之间复用。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="知识类型、可能记录的内容"><table class="cols2"><thead><tr><th scope="col">知识类型</th><th scope="col">可能记录的内容</th></tr></thead>
+<tbody><tr><th scope="row">硬件与编程知识</th><td>不同芯片的特性、计算单元、存储结构和编程限制</td></tr>
+<tr><th scope="row">API 与工程知识</th><td>API 使用方法、工程构建要求、安装和打包注意事项</td></tr>
+<tr><th scope="row">算子实现经验</th><td>某类算子适合采用的实现路线和分块策略</td></tr>
+<tr><th scope="row">性能优化经验</th><td>哪些优化方法在特定硬件和输入规模下有效</td></tr>
+<tr><th scope="row">错误与修复记录</th><td>编译失败、精度异常、安装失败的原因及解决方法</td></tr>
+<tr><th scope="row">无效尝试</th><td>哪些看似合理的优化策略没有带来收益，甚至导致性能下降</td></tr>
+<tr><th scope="row">人工反馈</th><td>开发者对 Agent 的错误判断、建议和实现方式作出的纠正</td></tr></tbody></table></div>
+<p>例如，某种优化在小规模输入下能够明显提升性能，但在大规模输入下反而会导致额外开销。如果只保留成功结论，后续 Agent 就可能错误地将这个方法应用到所有输入条件下。</p>
+<p>一条可查证的记录通常需要关联这些信息。</p>
+<ul><li>来源任务和运行记录。</li><li>适用的算子类型。</li><li>适用的芯片型号。</li><li>CANN 和相关软件版本。</li><li>测试时使用的输入 Shape。</li><li>精度与性能结果。</li><li>对应的 Profiling 数据。</li><li>人工审核状态。</li><li>知识的更新时间和可信程度。</li></ul>
+<p>Agent 在检索知识时，会综合考虑语义相关性、硬件和软件兼容性、证据质量、时效性以及审核状态。</p>
+<p>当新证据与旧经验产生冲突时，系统可以保留不同版本或不同适用范围的记录，方便后续判断。</p>
+<h4 id="knowledge-2">谁在追踪重复问题？</h4>
+<p>Self-Evolving Agent 会持续分析 CAKE CI 平台中的历史任务。</p>
+<p>CI 即持续集成。在这里可以理解为集中保存和管理算子生成、构建、验证、优化等运行过程的平台。</p>
+<p>自演进智能体可以沿着一次运行查阅以下材料。</p>
+<ul><li>用户提出的算子规格。</li><li>生成的参考实现和工程代码。</li><li>编译、安装及调用日志。</li><li>精度验证结果。</li><li>Profiling 数据。</li><li>Skills 调用记录。</li><li>演进过程和不同候选方案的表现。</li><li>Advisor 的分析结论。</li><li>开发者的反馈和修正记录。</li></ul>
+<p>通过分析这些信息，它可以发现跨任务重复出现的问题，并提出相应的改进建议。</p>
+<figure class="flow" aria-label="从一次观察到长期规则"><figcaption>从一次观察到长期规则</figcaption><ol><li>发现问题</li><li>保留证据</li><li>跨任务复核</li><li>提出修改</li><li>人工审核</li></ol></figure>
+<h4 id="knowledge-3">示例 · 同一种编译错误反复出现</h4>
+<p>以下是根据工作机制构造的示例。假设某版本的 CANN 接口有特殊限制，多个任务因此编译失败。</p>
+<ol><li>第一次出现问题时，Agent 分析日志并找到解决方法。</li><li>将错误现象、适用版本和修复方法写入 CAKE Book。</li><li>后续任务遇到类似问题时，Agent 可以检索并参考这条经验。</li><li>Self-Evolving Agent 发现同类错误反复出现，进一步分析共同原因。</li><li>提出修改代码生成模板或增加前置校验规则的建议。</li><li>提交 Issue 或 Pull Request，并附上历史运行证据。</li><li>维护者审核通过后，将修改合入正式工作流。</li><li>后续任务在代码生成阶段就有机会避免这类问题。</li></ol>
+<h4 id="knowledge-4">哪些经验值得写进正式工作流？</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="对比维度、CAKE Book 动态知识、Skills 和工作流中的稳定规则"><table class="cols3"><thead><tr><th scope="col">对比维度</th><th scope="col">CAKE Book 动态知识</th><th scope="col">Skills 和工作流中的稳定规则</th></tr></thead>
+<tbody><tr><th scope="row">主要内容</th><td>新发现的问题、修复方法、优化经验、版本差异</td><td>已经验证的操作流程、模板、校验和决策规则</td></tr>
+<tr><th scope="row">更新速度</th><td>相对灵活</td><td>需要更充分的验证与审核</td></tr>
+<tr><th scope="row">使用方式</th><td>Agent 根据当前任务检索</td><td>在相关工作流中直接执行</td></tr>
+<tr><th scope="row">适用情况</th><td>新鲜、特殊或尚需进一步验证的知识</td><td>稳定、重复有效、适合长期使用的经验</td></tr>
+<tr><th scope="row">维护机制</th><td>保存来源、适用范围和审核状态</td><td>通过代码或规则变更，经人工审核后合入</td></tr></tbody></table></div>
+<p>新鲜、偶发或与版本强相关的观察，可以先保存在 CAKE Book，注明审核状态。反复有效、适用条件清楚的经验，可以进一步写成技能的固定参考、模板或校验规则。如果新的运行证据与旧规则冲突，系统也可以提出缩小适用范围或修订规则的建议。</p>
+<p>这里的“自演进”主要改变检索到的知识、提示词、工具调用流程、路由和修复规则。维护者决定是否合入正式仓库。仅凭这套机制，不能推断底层模型参数在持续更新。</p>
+<aside class="note"><b>哪些环节已有证据？</b><p>研究展示了从运行记录收集问题、保存来源与审核状态、供后续任务检索的过程。要知道某条经验让后续成功率提高了多少，还需要在相同任务和预算下比较启用与关闭检索的结果。公开知识仓与 CAKE Book 的关系见<a href="#mapping">仓库对照</a>。</p></aside>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S5">CAKE §5 · 共享知识、运行证据和审核机制</a></p>
+<h3 id="mapping">这四个设计在仓库里能找到哪些对应？</h3>
+<p>“支持调优”可以指论文描述了一套算法、插件定义了一条流程，也可以指开发者在某个产品版本中确实能执行它。核对时要分别找到机制、实现入口和实际运行证据。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="关心的机制、在仓库里能对应到什么、仍需区分或核实什么"><table class="cols3"><thead><tr><th scope="col">关心的机制</th><th scope="col">在仓库里能对应到什么</th><th scope="col">仍需区分或核实什么</th></tr></thead>
+<tbody><tr><th scope="row"><a href="#skills">分阶段生成</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">生成 Agent</a>声明规格、参考、转换、评估、调试和追踪技能。</td><td>该文件将标准路径限定为 Vector 算子。其他路径要另查 Agent、设备和具体版本。</td></tr>
+<tr><th scope="row"><a href="#tuning">并行演进</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent</a>描述并行变体、评测、Advisor 和复盘。还有<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial.md">部分流程子 Agent</a>。</td><td>定义能说明预期执行方式。实际并行度、费用、暂停和恢复体验需要运行记录。</td></tr>
+<tr><th scope="row"><a href="#routing">实现路线</a></th><td>有独立的 <a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial-simt.md">SIMT 子流程</a>，应用仓也有不同语言的场景插件。</td><td>无法仅据这些目录确认四路线统计模型已完整集成，也无法还原匿名 DSL 名称。</td></tr>
+<tr><th scope="row"><a href="#knowledge">知识复用</a></th><td>知识仓提供知识卡，CAKE 插件也声明了文档检索等技能。</td><td>文档检索不能单独证实跨用户写回、审核、过期处理和规则更新整套机制。</td></tr>
+<tr><th scope="row"><a href="#evaluation">评测与追踪</a></th><td>算子评测、Agent 过程追踪和设备 Profiling 分别能回答正确性、执行过程和耗时问题。</td><td>需要通过同一次运行、同一版本和同一环境关联，才可解释一次修改的收益。</td></tr></tbody></table></div>
+<p>这些对应关系说明从哪里开始查证。要判断某个安装版本中的实际行为，还需要把插件声明、依赖版本与同一次运行留下的文件对起来。<a href="#repo-sources">来源部分</a>列出了各仓版本和安装差异。</p>
+</section>
+
+<!-- 08 实测案例与结果 -->
+<section id="examples">
+<div class="num">08</div>
+<h2>用 CANNBot 开发和调优算子，效果怎么样？</h2>
+<p class="lead">先看 CAKE 在 53 个算子上能覆盖多少输入，再跟进一个算子的 20 轮调优。前者帮助判断覆盖范围，后者展示性能怎样改善、付出了什么成本，以及为什么最后还需要修复。以下均为研究团队报告的结果。</p>
+<nav class="local-nav" aria-label="本章选读"><a href="#evaluation">8.1　整体开发能力</a><a href="#case">8.2　单算子调优</a><a href="#metrics">如何理解加速比</a></nav>
+<h3 id="evaluation">8.1　面对不同难度的算子，能完成多少？</h3>
+<h4>在哪台设备上，测了哪些任务？</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="项目、实验设置"><table class="cols2"><thead><tr><th scope="col">项目</th><th scope="col">实验设置</th></tr></thead>
+<tbody><tr><th scope="row">测试硬件</th><td>Ascend 950PR</td></tr>
+<tr><th scope="row">评测题集</th><td>CANN-Bench v1.1</td></tr>
+<tr><th scope="row">算子数量</th><td>53 个</td></tr>
+<tr><th scope="row">难度等级</th><td>Level 1–4</td></tr>
+<tr><th scope="row">每个算子的标准用例</th><td>20 个</td></tr>
+<tr><th scope="row">每个算子的隐藏用例</th><td>80 个</td></tr>
+<tr><th scope="row">总测试用例</th><td>5,300 个</td></tr></tbody></table></div>
+<p>标准用例与隐藏用例的区别，可以理解为已知测试条件与额外保留的测试条件。隐藏用例有助于观察算子面对更多输入条件时的表现。</p>
+<h4>这些成绩是怎样汇总出来的？</h4>
+<p>作者采用 2026 年 10 月 15 日榜单快照，在 1.1.0–1.1.2 各修订版中，按算子、按标准集和隐藏集分别取最佳结果。综合分按照编译 20%、功能正确性 30%、性能 50% 计算，再对 53 个算子和两组测试集等权平均。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="指标、论文报告结果"><table class="cols2"><thead><tr><th scope="col">指标</th><th scope="col">论文报告结果</th></tr></thead>
+<tbody><tr><th scope="row">编译成功的算子</th><td>53/53</td></tr>
+<tr><th scope="row">编译成功率</th><td><strong>100%</strong></td></tr>
+<tr><th scope="row">标准测试用例通过率</th><td><strong>100%（1,060/1,060）</strong></td></tr>
+<tr><th scope="row">隐藏测试用例通过率</th><td><strong>98.28%（4,167/4,240）</strong></td></tr>
+<tr><th scope="row">全部标准用例通过的算子</th><td>53/53</td></tr>
+<tr><th scope="row">全部隐藏用例通过的算子</th><td>38/53</td></tr>
+<tr><th scope="row">标准测试集平均得分</th><td>79.31/100</td></tr>
+<tr><th scope="row">隐藏测试集平均得分</th><td>77.95/100</td></tr>
+<tr><th scope="row">综合平均得分</th><td><strong>78.63/100</strong></td></tr>
+<tr><th scope="row">摘要报告的相对基线平均加速比</th><td><strong>1.334×</strong></td></tr></tbody></table></div>
+<aside class="note"><b>98.28% 与 38/53 回答的是两个问题</b><p>4,240 个隐藏输入中有 73 个未通过。按输入计算，通过率为 98.28%。如果要求同一个算子的 80 个隐藏输入全部通过，则有 38 个算子达标，另有 15 个至少失败一次。两者都不能换算成首次生成成功率。</p></aside>
+<h4>为什么标准用例全部通过，综合平均分却只有 78.63 分？</h4>
+<p>一个算子可以对所有已测输入都给出正确答案，同时仍然比性能基线慢。综合分一半来自性能，编译和功能正确性合计占另一半。再加上隐藏集仍有未通过的输入，最终得分会和标准用例通过率拉开距离。标准集平均分为 79.31，隐藏集为 77.95，两者等权得到 78.63。</p>
+<h4 id="evaluation-2">难度提高后，分数怎样变化？</h4>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-7.png" aria-label="放大原图 7，四个难度等级的平均得分与用例通过率。标准集通过率均为 100%，高难度的隐藏集得分下降。"><img loading="lazy" src="assets/cake-fig-7.png" width="2255" height="1000" alt="四个难度等级的平均得分与用例通过率。标准集通过率均为 100%，高难度的隐藏集得分下降。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=16">Pan 等 · CAKE 图 7 · 第 16 页</a>　左图同时考虑编译、正确性和性能，右图只看通过比例。即使标准用例全部通过，性能仍会拉开分数。</figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="难度、算子数量、标准用例通过率、隐藏用例通过率、标准集平均分、隐藏集平均分"><table class="cols6"><thead><tr><th scope="col">难度</th><th scope="col">算子数量</th><th scope="col">标准用例通过率</th><th scope="col">隐藏用例通过率</th><th scope="col">标准集平均分</th><th scope="col">隐藏集平均分</th></tr></thead>
+<tbody><tr><th scope="row">Level 1</th><td>8</td><td>100%</td><td>100%</td><td>86.86</td><td>91.76</td></tr>
+<tr><th scope="row">Level 2</th><td>16</td><td>100%</td><td>99.22%</td><td>82.07</td><td>80.31</td></tr>
+<tr><th scope="row">Level 3</th><td>21</td><td>100%</td><td>98.21%</td><td>76.32</td><td>76.46</td></tr>
+<tr><th scope="row">Level 4</th><td>8</td><td>100%</td><td>94.84%</td><td>74.11</td><td>63.34</td></tr></tbody></table></div>
+<p>最难的 Level 4 有 8 个算子，隐藏用例通过率为 94.84%，综合得分为 63.34。两列不能相减来估计性能损失。若要追查某个算子的得分，还要查看它的逐项计分、失败输入与耗时基线。摘要中的平均加速比 1.334× 也没有在正文详细展开聚合方法。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S6">CAKE §6 · 图 7、榜单快照和观测证据</a></p>
+<h3 id="case">8.2　对一个已经能运行的算子，继续优化能快多少？</h3>
+<h4>为什么选择 EngramGateFusion？</h4>
+<p><code>EngramGateFusion</code> 是 CANN-Bench 中的一个 Level 3 算子，涉及门控递推计算和扩张深度卷积等计算过程。</p>
+<p>该任务提供数学规格和正确性参考实现，但没有提供官方优化好的 Kernel 作为性能基线。</p>
+<p>因此，作者采用三个不同的参照对象。</p>
+<ol><li>CAKE 自己生成的第一个可运行版本。</li><li>原始、未融合的 PyTorch 组合实现。</li><li>根据硬件能力估算的理论执行时间下界。</li></ol>
+<p>三个参照分别回答不同问题。第一轮实现用来衡量迭代收益。未融合的 PyTorch 组合实现原本要发起大约一百次小算子调用，可以用来观察融合效果。理论下界则提示在理想条件下还有多大的差距。</p>
+<h4>20 轮优化取得了什么结果？</h4>
+<figure class="bars"><figcaption>同一台 Ascend 910B2 上，20 组输入的设备总耗时</figcaption><div><span>第 1 轮</span><i></i><b>1,451.7 μs</b></div><div><span>第 19 轮</span><i style="width:53.43%"></i><b>775.7 μs</b></div><p><strong>耗时减少 46.6%</strong>　共节省 676.0 微秒。以第 1 轮实现为基线。</p></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="指标、结果"><table class="cols2"><thead><tr><th scope="col">指标</th><th scope="col">结果</th></tr></thead>
+<tbody><tr><th scope="row">优化轮数</th><td>20 轮</td></tr>
+<tr><th scope="row">生成候选版本</th><td>36 个</td></tr>
+<tr><th scope="row">大模型调用次数</th><td>1,037 次</td></tr>
+<tr><th scope="row">测试输入配置</th><td>20 组</td></tr>
+<tr><th scope="row">第 1 轮设备总耗时</th><td>1,451.7 μs</td></tr>
+<tr><th scope="row">第 19 轮设备总耗时</th><td>775.7 μs</td></tr>
+<tr><th scope="row"><strong>设备总耗时下降</strong></th><td><strong>46.6%</strong></td></tr>
+<tr><th scope="row"><strong>相对初始版本加速比</strong></th><td><strong>1.87×</strong></td></tr>
+<tr><th scope="row">平均实际耗时与理论下界之比</th><td>25.7× → 12.6×</td></tr>
+<tr><th scope="row">本地评分</th><td>64.53 → 72.80</td></tr>
+<tr><th scope="row">最终官方评分</th><td>71.30</td></tr>
+<tr><th scope="row">最终官方测试用例</th><td>20/20 通过</td></tr></tbody></table></div>
+<p>开发和轮次间性能测量在 Ascend 910B2 上进行，最终官方评分使用 Ascend 910C。</p>
+<h4>性能提升来自哪些修改？</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="优化阶段、Agent 的主要发现与行动"><table class="cols2"><thead><tr><th scope="col">优化阶段</th><th scope="col">Agent 的主要发现与行动</th></tr></thead>
+<tbody><tr><th scope="row">第 1 轮</th><td>获得第一个可以正确运行的算子版本，建立初始性能基线</td></tr>
+<tr><th scope="row">第 2 轮</th><td>发现向量 API 的固定调用开销较大，开始优先减少调用次数</td></tr>
+<tr><th scope="row">第 3 轮</th><td>调整计算遍历方式，减少卷积操作所需的缓冲空间</td></tr>
+<tr><th scope="row">第 6–10 轮</th><td>引入双缓冲、根据输入 Shape 调整 Tiling，并重新分析指令使用方式</td></tr>
+<tr><th scope="row">第 12 轮</th><td>尝试将部分计算转移至其他计算单元，经过验证后放弃该方向</td></tr>
+<tr><th scope="row">第 17 轮</th><td>组合多项代码优化，并修正之前可能过早排除有效方案的判断规则</td></tr>
+<tr><th scope="row">第 19 轮</th><td>通过调整权重计算方式，减少重复乘法操作，进一步降低执行时间</td></tr>
+<tr><th scope="row">第 20 轮</th><td>完成最终验证、打包，并修复在另一台设备上暴露的运行问题</td></tr></tbody></table></div>
+<p>第 2 轮的一个发现很有代表性。发起一次向量 API 调用本身就有固定成本，减少调用次数可能比缩短每次处理的数据长度更有效。第 3 轮又改变了遍历顺序，按序列位置除以膨胀系数后的余数分组，缩小了卷积所需的环形缓冲区。到第 19 轮，通过提前合并权重，每一行计算都可以少做一次乘法。</p>
+<figure class="original"><a class="enlarge" href="assets/cake-fig-6.png" aria-label="放大原图 6，20 轮优化。蓝线是相对未融合 PyTorch 的融合指标，灰柱是每轮大模型调用数。"><img loading="lazy" src="assets/cake-fig-6.png" width="2255" height="1175" alt="20 轮优化。蓝线是相对未融合 PyTorch 的融合指标，灰柱是每轮大模型调用数。"><span>放大 ↗</span></a><figcaption><a href="https://arxiv.org/pdf/2610.31034v1#page=13">Pan 等 · CAKE 图 6 · 第 13 页</a>　看左轴了解融合指标的变化，看右轴了解探索成本。第 20 轮只有验证、打包和修复，没有新增计时，虚线沿用第 19 轮数值。</figcaption></figure>
+<h4>没有被采用的尝试也有成本吗？</h4>
+<p>尝试也有成本。第 12 轮探索将部分计算转移到其他单元，用掉 94 次模型调用，最终放弃了这个方向。整个过程生成 36 个变体，调用大模型 1,037 次。单看最佳耗时，很容易遗漏这部分投入。</p>
+<h4>第 19 轮已经跑得最快，为什么还需要第 20 轮？</h4>
+<p>论文提到，算子在本地开发环境中已经通过验证，但第一次提交到官方评测环境时，有 12 个测试用例失败。</p>
+<p>原因与 Host 侧计算的片上缓冲区空间和设备侧实际数据布局不一致有关，而不同设备的硬件配置进一步暴露了这一问题。</p>
+<p>开发设备有 48 个向量核心，评测设备有 40 个，按输入形状选择的执行方式也可能改变。第 20 轮让主机侧和设备侧从同一份头文件推导片上缓冲区布局，消除了两边计算不一致的问题。最后一轮用了 186 次模型调用。修复后的包通过全部 20 个官方用例，其中 6 个结果逐位一致，其余与参考值最多相差一个 bf16 末位单位。</p>
+<p>本地分数与官方分数来自不同设备和验收路径，不能据二者差值判断性能衰退。20 轮因预算用完而停止。</p>
+<h4 id="metrics">1.87×、29.5× 和 98.2× 分别在比较什么？</h4>
+<div class="scroll" tabindex="0" role="region" aria-label="指标、数值、实际含义"><table class="cols3"><thead><tr><th scope="col">指标</th><th scope="col">数值</th><th scope="col">实际含义</th></tr></thead>
+<tbody><tr><th scope="row">整体基准平均加速比</th><td>1.334×</td><td>论文摘要报告的整体相对基线结果</td></tr>
+<tr><th scope="row">单算子迭代加速比</th><td>1.87×</td><td>第 19 轮相对第 1 轮的同设备、同口径耗时改善</td></tr>
+<tr><th scope="row">相对未融合 PyTorch 的端到端平均加速比</th><td>29.5×</td><td>最终融合实现与原始未融合实现的同口径端到端比较</td></tr>
+<tr><th scope="row">图 6 中的融合指标</th><td>45.5× → 98.2×</td><td>比较 PyTorch 端到端耗时与设备 Kernel 耗时，用于观察演进趋势</td></tr>
+<tr><th scope="row">与理论耗时下界的差距</th><td>25.7× → 12.6×</td><td>衡量实际执行时间与模型估算下界之间的距离</td></tr></tbody></table></div>
+<p>图 6 的 98.2× 把未融合 PyTorch 的端到端时间与设备 Kernel 时间放在一起。采用相同端到端口径时，作者报告算术平均 29.5×、几何平均 27.6×。如果关心演进本身带来了多少提升，最直接的依据仍是同一开发设备上第 1 轮到第 19 轮的 <strong>1.87×</strong>。这些数字均不能直接外推到整个模型。</p>
+<p>因此，评价“多轮优化带来多少变化”，应比较同一开发设备上的 1,451.7 与 775.7 微秒。评价“这个融合实现比原始写法快多少”，应选计时范围一致的端到端数据。评价“是否值得再投入”，还要看每轮新增收益、调用成本和可用设备时间。</p>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S4.SS4">CAKE §4.4 · 实验条件、逐轮变化与最终修复</a></p>
+</section>
+
+<!-- 09 价值与局限 -->
+<section id="limits">
+<div class="num">09</div>
+<h2>CANNBot 带来了什么，哪些判断还需要证据？</h2>
+<p class="lead">从刚才的案例可以看出，自动化能够覆盖一条相当长的工程流程。但“最终做出来了”“通常一次就能做出来”“相比人工更省成本”是三个不同的问题，需要不同证据。</p>
+<h3>第一，围绕可交付的工程组织工作</h3>
+<p>把需求定义、代码生成、构建安装、接口绑定、精度验证和性能测量放在同一个任务中，能让开发者检查最后拿到的包是否符合最初要求。对接手者而言，可调用的接口、可重复的用例与对应源码同样重要。</p>
+<h3>第二，用真实设备的结果检验判断</h3>
+<p>Agent 可以根据硬件知识提出优化假设。候选方案是否值得保留，要看相同条件下精度和耗时怎样变化。EngramGateFusion 的案例既记录了有效修改，也记录了投入很多调用后被否决的方案。跨设备验证还暴露了本地测试没有发现的问题。</p>
+<h3>第三，让复杂任务可以追踪、修复和接手</h3>
+<p>将过程拆成有产物、有通过条件的阶段，能帮助开发者分清失败发生在规格、构建、调用还是计算本身。其他 Agent 或工程师也有依据从已完成的工作继续。恢复后仍然要检查输入、环境或接口是否发生了变化。</p>
+<h3>第四，让有效经验有机会影响下一次开发</h3>
+<p>记录一次优化为什么奏效、在哪些输入上失效，再将稳定经验写入知识、技能和规则，可以减少后续开发中重复试错的成本。现有资料描述了这种复用如何发生。它在更长时间、更多团队中究竟带来多少收益，仍需要跟踪验证。</p>
+<h3>已有证据能支持多大范围的结论？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="观察、可以据此判断、还不能据此推断"><table class="cols3"><thead><tr><th scope="col">观察</th><th scope="col">可以据此判断</th><th scope="col">还不能据此推断</th></tr></thead>
+<tbody><tr><th scope="row">950PR 上 53 个算子的择优汇总</th><td>该组实验达到了较高的测试用例覆盖率。</td><td>任意新任务首次生成的成功率，或全部隐藏用例都能通过。</td></tr>
+<tr><th scope="row">910B 上的四个路线选择示例</th><td>特征差异可能改变预测排序，历史决策有记录可查。</td><td>950PR 成绩由四条路线竞争带来。某些类型在兼容性检查后只有一条路线可用。</td></tr>
+<tr><th scope="row">910B2 开发、910C 验收的单算子案例</th><td>在这个具体任务上，实测反馈与多轮搜索改善了性能，最后还需要修复。</td><td>其他算子都能降低 46.6% 耗时，或整个模型也有相同比例的改善。</td></tr>
+<tr><th scope="row">知识写入、检索与规则审核记录</th><td>系统设计允许跨任务保留有来源的经验。</td><td>任一插件已经完整交付该机制，或它独立贡献了多少正确率与性能收益。</td></tr></tbody></table></div>
+<p>这些数据是研究团队报告的结果，本报告未复跑 NPU 实验。整体榜单、路由示例和单算子演进使用了不同硬件。这里的 53 题属于 CANN-Bench v1.1，不能与后续 Season 2 默认的 60 题直接横比。</p>
+<h3>还需要进一步回答哪些问题？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="尚待进一步验证的问题、原因"><table class="cols2"><thead><tr><th scope="col">尚待进一步验证的问题</th><th scope="col">原因</th></tr></thead>
+<tbody><tr><th scope="row">用户提交一个全新需求后，一次生成成功的概率是多少？</th><td>当前整体数据采用多个结果择优汇总</td></tr>
+<tr><th scope="row">智能路由相比固定路线究竟提升了多少？</th><td>尚缺少相同任务、相同预算下的完整对照实验</td></tr>
+<tr><th scope="row">CAKE Book 对未来任务的成功率贡献有多大？</th><td>已展示写入、审核和检索机制，但尚未单独量化复用收益</td></tr>
+<tr><th scope="row">各类 Skills 分别贡献了多少能力？</th><td>整体实验主要评价完整工作流</td></tr>
+<tr><th scope="row">多轮演进对不同类型的算子是否普遍有效？</th><td>详细的 20 轮优化过程主要通过一个算子案例展示</td></tr>
+<tr><th scope="row">自动调优需要多少时间和计算成本？</th><td>单个案例已使用 1,037 次模型调用，整体成本仍需更多数据</td></tr>
+<tr><th scope="row">相对人工专家开发能够节省多少工作量？</th><td>尚缺少系统性的人工对照和开发效率研究</td></tr>
+<tr><th scope="row">如何判断继续优化是否值得？</th><td>理论上限、实际可实现收益和资源成本之间仍需要权衡</td></tr>
+<tr><th scope="row">开发者应该如何监督、干预和接管 Agent？</th><td>论文主要描述系统架构与工程机制，用户交互设计尚未充分展开</td></tr></tbody></table></div>
+<p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S7">CAKE §7 · 实验范围与后续评估</a></p>
+<p>若要评价一次真实使用，值得同时记录首次结果、最终结果、失败和重试次数、耗费的模型与设备资源、人工介入时间，以及验收环境。这样既能看最后做到了什么，也能判断过程是否值得。</p>
+</section>
+
+<!-- 10 产品体验设计洞察 -->
+<section id="experience">
+<div class="num">10</div>
+<h2>开发者怎样理解、监督和接管长任务？</h2>
+<p class="lead">当 Agent 可以连续执行多个工程步骤，开发者需要知道任务进展、判断依据和何时需要自己决定。下面从算子任务推导体验需求。已有设计和文档会单独指出，其余内容是待验证的设计推演。</p>
+<h3 id="experience-1">离开后再回来，先找回任务上下文</h3>
+<p>从 CAKE 的工作机制来看，一次算子开发可能涉及多个执行阶段、多次工具调用、多个 Agent、多个候选版本和多轮验证。</p>
+<ul><li>Agent 现在进行到哪一步了？</li><li>哪些阶段已经完成？</li><li>当前正在调用什么工具？</li><li>已经产生了哪些可以查看的工程文件？</li><li>哪些检查已经通过？</li><li>哪些问题还没有解决？</li><li>当前需要我做什么？</li><li>如果任务停止，我能够从哪里继续？</li></ul>
+<p>对于长时间运行的任务，用户还需要能够在离开之后重新进入，并快速恢复对任务的理解。</p>
+<h3 id="experience-2">把“完成”说清楚</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="状态、实际含义"><table class="cols2"><thead><tr><th scope="col">状态</th><th scope="col">实际含义</th></tr></thead>
+<tbody><tr><th scope="row">已生成</th><td>已经产生代码和工程文件</td></tr>
+<tr><th scope="row">已编译</th><td>代码能够成功通过构建</td></tr>
+<tr><th scope="row">已安装</th><td>算子已经进入目标运行环境</td></tr>
+<tr><th scope="row">可调用</th><td>应用能够通过相应接口执行算子</td></tr>
+<tr><th scope="row">精度通过</th><td>在已测试的用例中满足计算正确性要求</td></tr>
+<tr><th scope="row">已完成性能测试</th><td>已经获得真实设备上的性能数据</td></tr>
+<tr><th scope="row">已完成调优</th><td>已经结束当前优化任务，并选择有效版本</td></tr>
+<tr><th scope="row">已完成交付验证</th><td>最终交付物已通过目标环境要求的检查</td></tr></tbody></table></div>
+<p><code>EngramGateFusion</code> 在本地通过、官方环境首次提交失败的案例，也说明了展示验证环境和验证范围的重要性。</p>
+<p>交付状态应能追到对应版本、用例和设备。若开发环境全部通过，但目标环境还没测，开发者需要同时看到这两个事实。</p>
+<h3 id="experience-3">让关键决策可以回查</h3>
+<ul><li>为什么选择当前 DSL 路线？</li><li>还有哪些备选路线？</li><li>哪些路线因为硬件限制被排除了？</li><li>Agent 根据什么数据判断当前存在性能瓶颈？</li><li>为什么优先尝试这个优化方向？</li><li>这次判断参考了哪些历史经验？</li><li>之前的尝试失败后，Agent 为什么改变策略？</li></ul>
+<p>在交互设计中，可以根据用户需要逐层展开信息，先提供简明的决策结论，再允许开发者查看原始数据和工程细节。</p>
+<p>例如，在 Gather 路由示例中，第一层可以只说明数据搬运特征影响了选择。进一步展开时，再列出候选路线、兼容性、预测分、技能版本和后续实测结果。</p>
+<h3 id="experience-4">比较候选版本，决定是否还值得继续</h3>
+<p>下面是为说明交互而构造的<strong>示例数据</strong>。方案 C 没有通过精度验证，因此不参与最快版本的比较。方案 D 算得正确，但比初始实现更慢。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="候选版本、优化方向、精度状态、执行耗时、相对初始版本、当前判断"><table class="cols6"><thead><tr><th scope="col">候选版本</th><th scope="col">优化方向</th><th scope="col">精度状态</th><th scope="col">执行耗时</th><th scope="col">相对初始版本</th><th scope="col">当前判断</th></tr></thead>
+<tbody><tr><th scope="row">初始版本</th><td>原始实现</td><td>通过</td><td>100 μs</td><td>1.00×</td><td>比较基线</td></tr>
+<tr><th scope="row">方案 A</th><td>调整数据分块</td><td>通过</td><td>85 μs</td><td>1.18×</td><td>有效提升</td></tr>
+<tr><th scope="row">方案 B</th><td>减少数据搬运</td><td>通过</td><td>72 μs</td><td>1.39×</td><td>当前最优</td></tr>
+<tr><th scope="row">方案 C</th><td>调整指令调度</td><td>未通过</td><td>—</td><td>—</td><td>需要修复</td></tr>
+<tr><th scope="row">方案 D</th><td>改变缓存策略</td><td>通过</td><td>105 μs</td><td>0.95×</td><td>性能下降</td></tr></tbody></table></div>
+<p>通过这种方式，用户可以快速理解 Agent 正在探索什么、哪些方向已经被验证、当前最佳版本是什么，以及哪些尝试值得继续。</p>
+<p>一个候选版本、一个执行它的 Agent 和一个用户可见的会话，可能是三种不同对象。比较方案时应保留候选版本的来源、修改方向、对应运行和验证环境。仅按会话排列，很难回答哪一版可以交付。</p>
+<h3 id="experience-5">还值得再运行一轮吗？</h3>
+<p>真实案例中的 1,037 次模型调用提醒我们，节省的设备运行时间和开发阶段花掉的时间属于两笔成本。要决定是否继续，开发者还需要知道以下信息。</p>
+<ul><li>当前已经优化了多少轮？</li><li>已经消耗了多少时间和资源？</li><li>相对初始版本提升了多少？</li><li>最近几轮是否仍然存在明显收益？</li><li>当前距离性能目标还有多远？</li><li>是否值得继续投入？</li><li>能否提前停止并保留当前最佳版本？</li><li>能否调整预算或指定新的优化方向？</li></ul>
+<p>这意味着，演进任务需要同时呈现<strong>优化收益、投入成本和剩余空间</strong>。</p>
+<h3 id="experience-6">什么时候需要人介入？</h3>
+<ul><li>修正 Agent 对数学语义的理解。</li><li>调整输入范围或目标硬件。</li><li>指定某条技术路线。</li><li>查看并修改中间生成的代码。</li><li>对失败原因作出补充说明。</li><li>选择一个历史版本继续优化。</li><li>停止当前探索方向。</li><li>审核 Agent 提出的知识或规则更新。</li></ul>
+<p>这就要求产品考虑如何让开发者在自动执行过程中进行适当干预，并保留之前已经完成的工作和相关证据。</p>
+<p>一次接管应保留当时使用的规格、执行环境、修改前后的代码和验证记录。如果开发者改了精度要求，原来通过的版本可能需要重新验证。</p>
+<h3 id="experience-7">经验可以被质疑和纠正</h3>
+<ul><li>这条经验来自哪个算子？</li><li>在什么芯片和软件版本上验证过？</li><li>当时使用的输入规模与当前任务是否相似？</li><li>是一次运行中的观察，还是经过多次验证的稳定规律？</li><li>是否已经经过人工审核？</li><li>如果发现不适用，我能否纠正它？</li><li>这次纠正是否会影响未来任务？</li></ul>
+<p>因此，知识库相关体验还需要考虑来源追溯、适用范围、审核状态和反馈机制。</p>
+<h3 id="surfaces">同一个决策，在不同产品里怎样呈现？</h3>
+<p>Design Lab 已有一份<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#overview">CANNBot CLI 设计模式</a>，可以对照其中的会话分组、状态提示和键盘操作，理解多任务的展示方式。这是设计资料。某个版本的 CLI、IDE 或 Web 是否能从任务直接定位性能记录、重试阶段或接管候选版本，需要以对应构建和操作记录为准。</p>
+<p>在具体任务中，可以把“工作流允许做什么”和“工作台如何呈现”分开对照。例如，<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/ops-perf-optimize/quickstart.md">性能调优插件的使用说明</a>给出自动化和交互式两种方式。开发者可以让 Agent 按已确认目标连续推进，也可以在分析或试改后暂停，审阅证据、调整约束再继续。这个事实有助于理解为什么界面需要呈现等待原因。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="工程任务中的时刻、已有的 CLI 设计参照、仍需在产品中核对"><table class="cols3"><thead><tr><th scope="col">工程任务中的时刻</th><th scope="col">已有的 CLI 设计参照</th><th scope="col">仍需在产品中核对</th></tr></thead>
+<tbody><tr><th scope="row">提交需求，进入具体工作</th><td><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p01">常驻指令台</a>与<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p02">发送即下钻</a>描述从选择 Agent 到进入原生会话的过程。</td><td>是否能看到本次选用的插件、设备和工作目录？</td></tr>
+<tr><th scope="row">多个任务同时运行</th><td><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p03">会话舱与分组列表</a>提供分组和单会话两种预览。</td><td>一次演进内部的候选版本是否能对应到独立会话？两者不一定一一对应。</td></tr>
+<tr><th scope="row">部分任务需要人处理</th><td><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p04">字形状态语言</a>与<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p05">注意力召回队列</a>描述如何提示等待和审批。</td><td>从提醒返回任务时，能否直接看到待决问题、验证证据和可继续的步骤？</td></tr></tbody></table></div>
+<p>假设一次调优中有两个版本通过精度检查，另一个版本在大输入下失败。不同入口可以围绕同一份证据，突出各自最适合完成的动作。下表是设计推演。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="入口、开发者此刻关心什么、可供验证的设计方向"><table class="cols3"><thead><tr><th scope="col">入口</th><th scope="col">开发者此刻关心什么</th><th scope="col">可供验证的设计方向</th></tr></thead>
+<tbody><tr><th scope="row">终端</th><td>我还在输入另一条命令，哪些任务必须现在处理？</td><td>在分组预览里标明等待原因，允许通过键盘回到失败用例，同时保留原先的输入。</td></tr>
+<tr><th scope="row">IDE</th><td>哪个改动引入了误差？可以只撤回这一处吗？</td><td>把失败输入、参考结果、候选版本与代码差异关联起来，修改后从受影响的验证步骤继续。</td></tr>
+<tr><th scope="row">Web</th><td>几个 Agent 各自在尝试什么？哪个版本值得保留？</td><td>并排比较候选方案，标记最佳有效版本、耗时和预算。允许从汇总结果回到具体测试记录。</td></tr></tbody></table></div>
+<h3 id="design-map">从工作机制到产品体验的对照</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="工作机制、开发者的需要、可研究的交互"><table class="cols3"><thead><tr><th scope="col">工作机制</th><th scope="col">开发者的需要</th><th scope="col">可研究的交互</th></tr></thead>
+<tbody><tr><th scope="row">Generation 与 Evolution</th><td>明确当前任务目标</td><td>生成与优化模式选择、任务目标设置</td></tr>
+<tr><th scope="row">分阶段生成</th><td>了解开发进度和完成范围</td><td>阶段进度、状态展示、中间产物</td></tr>
+<tr><th scope="row">Skills 调用</th><td>理解 Agent 正在执行什么</td><td>工具调用记录、输入输出、执行结果</td></tr>
+<tr><th scope="row">智能路由</th><td>理解技术方案选择原因</td><td>路线说明、备选方案、决策依据</td></tr>
+<tr><th scope="row">多 Agent 并行协作</th><td>了解多个任务之间的关系</td><td>Agent 分组、并行任务管理、执行状态</td></tr>
+<tr><th scope="row">分阶段验证</th><td>判断哪些结果已经可靠</td><td>编译、部署、精度和性能状态分离</td></tr>
+<tr><th scope="row">错误恢复</th><td>理解失败原因并继续任务</td><td>问题定位、修复记录、恢复入口</td></tr>
+<tr><th scope="row">Profiling 驱动调优</th><td>理解性能问题及改进依据</td><td>性能瓶颈、代码关联、优化建议</td></tr>
+<tr><th scope="row">多轮演进</th><td>比较不同版本和性能收益</td><td>优化趋势、候选方案对比、最佳版本</td></tr>
+<tr><th scope="row">优化预算</th><td>判断是否值得继续投入</td><td>成本统计、预算设置、暂停与停止</td></tr>
+<tr><th scope="row">工程产物留存</th><td>检查、下载和接管成果</td><td>文件组织、版本管理、交付物清单</td></tr>
+<tr><th scope="row">CAKE Book</th><td>理解经验来源及适用条件</td><td>知识引用、证据追溯、经验纠正</td></tr>
+<tr><th scope="row">Self-Evolving Agent</th><td>掌握共享能力如何变化</td><td>变更记录、人工审核、规则更新管理</td></tr></tbody></table></div>
+<aside class="note"><b>一次任务结束后，开发者应能回答什么？</b><p>交付的是哪一个版本？它在哪些环境和输入上通过了验证？为了得到它，系统试过什么、放弃了什么？如果要继续，我能从哪一步接手？</p></aside>
+<p>其中最需要深入理解的一类判断是性能优化。开发者既要知道 Agent 改了什么，也要能在芯片的实际执行过程中验证它为什么有效。PyPTO 和性能分析工具提供了一个具体的观察场景。</p>
+</section>
+
+<!-- 11 PyPTO 与性能分析 -->
+<section id="pypto">
+<div class="num">11</div>
+<h2>CANNBot 对 PyPTO 开发和性能分析有什么影响？</h2>
+<p class="lead">对 PyPTO 开发者，已经可以从应用仓查到专门组织开发和调优的插件。进一步把 Agent 的判断、代码改动与性能泳道关联起来，是可以验证的工具设计方向。两类证据需要分开看。</p>
+<h3 id="pypto-workflow">PyPTO 插件已经怎样组织开发和调优？</h3>
+<p>应用仓的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/pypto-op-orchestrator/README.md">PyPTO 算子插件</a>明确区分完整开发和单独调优。完整流程有七个阶段。Golden 指用于核对输出的正确性参照。</p>
+<figure class="flow" aria-label="PyPTO 插件文档中的七个阶段"><figcaption>PyPTO 插件文档中的七个阶段</figcaption><ol><li>需求规划</li><li>Golden 生成</li><li>算子设计</li><li>验证准备</li><li>算子实现</li><li>精度验证</li><li>性能调优</li></ol></figure>
+<p>如果仅做调优，需要保留前面的开发产物和阶段记录，供 Agent 检查前置条件。未指定性能目标时，工作流仍要求检查精度回归和产物。指定目标后要核对实测耗时，若以达到硬件极限为理由结束，也要提交可核实的论证。</p>
+<p>这个例子说明，两个工作流都可能要求先验证正确性、再调优。要判断它们是否使用同一套路由、并行搜索或知识回写，仍需更具体的代码与运行证据。</p>
+<aside class="note"><b>PyPTO 与 CAKE 的关系</b><p>可以确认 CANNBot 提供专门的 PyPTO 工作流。CAKE 使用 DSL-A、DSL-B 和 DSL-C 等匿名名称，尚不能确认 PyPTO 对应哪条路线，也不能从共同的开发步骤推断 PyPTO 已经采用全部 CAKE 机制。</p></aside>
+<h3>哪些机制值得带到 PyPTO 工具中？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="可以借鉴的做法、开发者需要判断什么、可能的工具支持"><table class="cols3"><thead><tr><th scope="col">可以借鉴的做法</th><th scope="col">开发者需要判断什么</th><th scope="col">可能的工具支持</th></tr></thead>
+<tbody><tr><th scope="row">选择技术路线</th><td>为什么当前设备和算子适用这种方案？</td><td>列出约束、可选实现与排除原因，区分预测与实测。</td></tr>
+<tr><th scope="row">按阶段验收</th><td>当前步骤依赖哪些输入？失败后从哪里继续？</td><td>呈现阶段产物、失败位置、修复记录和需要重做的检查。</td></tr>
+<tr><th scope="row">根据 Profiling 调优</th><td>慢在哪里？修改是否真的缩短耗时？</td><td>串联设备时间区间、代码位置、优化建议与复测结果。</td></tr>
+<tr><th scope="row">跨任务复用经验</th><td>这个旧案例与当前任务有多相似？</td><td>提供来源、芯片、输入规模、版本和例外条件，允许用户纠正判断。</td></tr></tbody></table></div>
+<h3>性能分析如何参与 Agent 的下一次决策？</h3>
+<p>在 CAKE-evo 的工作方式中，性能工具提供的数据会影响候选方案、下一轮的优化方向和是否停止。把这种工作方式用于 PyPTO，可以沿着下面的过程检查证据。</p>
+<figure class="diagram" data-chart="profile">
+<figcaption><b>从性能现象追到复测结果</b><button type="button" class="expand" aria-label="放大从性能现象追到复测结果">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 224" role="img" aria-label="从性能现象追到复测结果。比较前后结果后，回到瓶颈分析。若原先的问题已缓解，就检查是否出现新瓶颈，再决定是否修改下一版。">
+<defs><marker id="arrow-profile" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
+
+<path data-edge="A-B" class="edge normal" marker-end="url(#arrow-profile)" d="M156.5 65 L173.5 65"><title>A → B </title></path>
+<path data-edge="B-C" class="edge normal" marker-end="url(#arrow-profile)" d="M314.5 65 L331.5 65"><title>B → C </title></path>
+<path data-edge="C-D" class="edge normal" marker-end="url(#arrow-profile)" d="M472.5 65 L489.5 65"><title>C → D </title></path>
+<path data-edge="D-E" class="edge normal" marker-end="url(#arrow-profile)" d="M630.5 65 L647.5 65"><title>D → E </title></path>
+<path data-edge="E-F" class="edge normal" marker-end="url(#arrow-profile)" d="M788.5 65 L805.5 65"><title>E → F </title></path>
+<path data-edge="F-G" class="edge normal" marker-end="url(#arrow-profile)" d="M946.5 65 L963.5 65"><title>F → G </title></path>
+<path data-edge="G-C" class="edge normal" marker-end="url(#arrow-profile)" d="M1034 107 L1034 176 L402 176 L402 107"><title>G → C </title></path>
+<g data-node="A" class="node primary"><rect x="15.5" y="23" width="141" height="84" rx="7"/><text x="86" y="72.0" class="">运行算子</text></g>
+<g data-node="B" class="node"><rect x="173.5" y="23" width="141" height="84" rx="7"/><text x="244" y="59.0" class="">采集</text><text x="244" y="85.0" class="">性能数据</text></g>
+<g data-node="C" class="node"><rect x="331.5" y="23" width="141" height="84" rx="7"/><text x="402" y="59.0" class="">分析</text><text x="402" y="85.0" class="">性能瓶颈</text></g>
+<g data-node="D" class="node"><rect x="489.5" y="23" width="141" height="84" rx="7"/><text x="560" y="59.0" class="">提出</text><text x="560" y="85.0" class="">优化假设</text></g>
+<g data-node="E" class="node"><rect x="647.5" y="23" width="141" height="84" rx="7"/><text x="718" y="72.0" class="">修改代码</text></g>
+<g data-node="F" class="node"><rect x="805.5" y="23" width="141" height="84" rx="7"/><text x="876" y="59.0" class="">重新运行</text><text x="876" y="85.0" class="">并验证</text></g>
+<g data-node="G" class="node primary"><rect x="963.5" y="23" width="141" height="84" rx="7"/><text x="1034" y="59.0" class="">比较优化</text><text x="1034" y="85.0" class="">前后结果</text></g>
+</svg></div><p class="caption">比较前后结果后，回到瓶颈分析。若原先的问题已缓解，就检查是否出现新瓶颈，再决定是否修改下一版。</p></figure>
+<h3 id="profile-ux">泳道图怎样帮助开发者核对一次优化？</h3>
+<p>泳道图将不同计算单元或任务沿同一时间轴排开。以“计算单元在等数据”为例，Agent 可能建议双缓冲，让一块数据计算时，下一块数据已经开始搬运。下面用等长的两批工作说明这种假设。</p>
+<figure class="lanes"><figcaption>设计示意 · 同样两批数据，移动第二次搬运的开始时间</figcaption><div class="laneTitle">顺序执行</div><div class="lane"><b>数据搬运</b><span style="grid-column:2/5">搬运 A</span><span style="grid-column:8/11">搬运 B</span></div><div class="lane compute"><b>计算</b><span style="grid-column:5/8">计算 A</span><span style="grid-column:11/14">计算 B</span></div><div class="laneTitle">允许搬运和计算重叠</div><div class="lane"><b>数据搬运</b><span style="grid-column:2/5">搬运 A</span><span style="grid-column:5/8">搬运 B</span></div><div class="lane compute"><b>计算</b><span style="grid-column:5/8">计算 A</span><span style="grid-column:8/11">计算 B</span></div><small>时间向右延伸 →　仅说明重叠关系，未使用设备测量数据。</small></figure>
+<h4>1. Agent 从哪些运行现象判断存在瓶颈？</h4>
+<p>如果 Agent 说计算单元在等数据，用户应能跳转到具体的等待区间，查看涉及哪些计算单元、哪些搬运任务尚未完成、等待持续了多久。时间上相邻的两个事件也需要结合依赖关系核实。</p>
+<h4>2. 为什么优先尝试这个方向？</h4>
+<p>如果搬运 B 必须等计算 A 结束才能使用同一块缓冲区，准备第二块缓冲区就可能让它提前开始。开发者还要检查片上空间是否足够，以及是否存在必须保留的同步约束。</p>
+<h4>3. Agent 修改了什么代码？</h4>
+<p>从一段时间区间定位到对应的搬运、同步或计算语句，比较修改前后的代码，并保留发起这次改动的假设。这样才能区分改动来自分块、缓冲策略，还是其他同时发生的变化。</p>
+<h4>4. 复测结果支持原来的判断吗？</h4>
+<p>应对齐设备、输入、版本和计时范围，再把优化前后的泳道放在一起。重点检查以下变化。</p>
+<ul><li>等待时间是否减少。</li><li>数据搬运与计算是否产生更多重叠。</li><li>各计算核心是否更加均衡。</li><li>原来的瓶颈是否得到缓解。</li><li>是否出现新的性能问题。</li><li>总耗时是否实际下降。</li></ul>
+<h4>5. 这次经验能用于其他算子吗？</h4>
+<p>即使局部等待缩短，也要复查整体耗时和精度。额外的缓冲空间、同步成本或其他核心的拖延都可能抵消收益。如果这种改法有效，应保留适用的 Shape、硬件与直接证据，方便下一次检索。</p>
+<h3>让一次优化可以从头查到尾</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="环节、用户希望看到的内容"><table class="cols2"><thead><tr><th scope="col">环节</th><th scope="col">用户希望看到的内容</th></tr></thead>
+<tbody><tr><th scope="row">运行现象</th><td>泳道中发生了什么</td></tr>
+<tr><th scope="row">瓶颈判断</th><td>哪些数据支持当前判断</td></tr>
+<tr><th scope="row">优化假设</th><td>为什么这种修改可能有效</td></tr>
+<tr><th scope="row">代码变更</th><td>Agent 具体修改了哪些代码</td></tr>
+<tr><th scope="row">复测结果</th><td>性能发生了什么变化，精度是否仍然正确</td></tr>
+<tr><th scope="row">经验沉淀</th><td>这次优化结论能够在什么条件下复用</td></tr></tbody></table></div>
+<p>例如，一条完整的结论应当能说清楚，哪组输入在等什么、为什么尝试双缓冲、哪段代码发生了变化、复测是否真的减少等待，以及哪些输入没有收益。只有把这些条件留下，下一次遇到相似任务的人才能决定是否复用。</p>
+<aside class="note"><b>回到开发者最初的问题</b><p>从最初的需求，到可用的算子，再到下一次可检索的经验，CANNBot 的价值取决于开发者能否看懂并验证每一次关键变化。对性能工具而言，尤其值得验证的是，用户能否从一句优化建议直接找到运行证据，做出接受、纠正或继续探索的决定。</p></aside>
+</section>
+
+<!-- 12 来源与术语 -->
+<section id="sources">
+<div class="num">12</div>
+<h2>来源、版本与常用术语</h2>
+<p class="lead">要判断一项能力适用于什么场景，可以分别查仓库中的实现入口、对应产品的设计或使用说明，以及带有硬件条件的运行记录。以下列出本报告采用的材料与证据边界。</p>
+<h3 id="repo-sources">仓库版本与实现入口</h3>
+<p>仓库核对日期为 2026 年 12 月 5 日。应用范围主要依据<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/README.md">应用仓说明</a>，插件组织与安装关系依据<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">仓库架构说明</a>。各仓的提交和主要文件列在下表。CLI 示例来自本站<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html">设计模式</a>。本报告未安装验证各端，也未复跑论文实验。</p>
+<p>下表前六项构成第 3 章的系统视图。最后一项提供生态收录和分发信息。仓名链接定位到对应提交的说明文件或索引。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="要查的能力、仓库与提交、可以从这里了解什么"><table class="cols3"><thead><tr><th scope="col">要查的能力</th><th scope="col">仓库与提交</th><th scope="col">可以从这里了解什么</th></tr></thead>
+<tbody><tr><th scope="row">任务组织与交付</th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">cannbot</a> <code>6e3bfdd7</code></td><td>维护插件、流程、Agent、Hooks 和安装器。先从具体场景找到入口，再核对插件的技能依赖和适配客户端。</td></tr>
+<tr><th scope="row">领域技能</th><td><a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/docs/feature-list.md">cannbot-skills</a> <code>0e6b9c68</code></td><td>用各领域的 <code>SKILL.md</code>、脚本、模板和参考资料描述如何执行专业步骤。部分场景编排已迁往应用仓。</td></tr>
+<tr><th scope="row">描述算子实现</th><td><a href="https://gitcode.com/cann/cannbot-dsl/blob/4a257de95e7fcff09d4432504a9c89f64dd10c16/docs/zh/guide/overview.md">cannbot-dsl</a> <code>4a257de9</code></td><td>用 Python 表达分块、片上存储、搬运和计算。样例有助于理解开发语言与设备代码之间的关系。</td></tr>
+<tr><th scope="row">检索知识</th><td><a href="https://gitcode.com/cann/cannbot-knowledge/blob/c234ad30cf08391830e7f5e6dd09522f89f5cfec/knowledge/index.md">cannbot-knowledge</a> <code>c234ad30</code></td><td>提供编程、API、调优、排障等知识卡及检索服务。可以顺着索引核对原始资料和适用条件。</td></tr>
+<tr><th scope="row">观察 Agent 运行</th><td><a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/README-zh.md">cannbot-sentry</a> <code>67ac13c3</code></td><td>Insight 展示会话和工具时间线，CPX 采集上下文，Sift 用于审计与评估。Agent 花了多久和设备运行一个算子花了多久，来自不同层面的观测。</td></tr>
+<tr><th scope="row">评价算子</th><td><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/spec/benchmark_spec.md">cann-bench</a> <code>2111d82d</code></td><td>定义题集、用例、精度和性能评分。当前快照默认 Season 2 共 60 题。查历史实验要回到<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/archives/season1/README.md">第一季归档</a>核对修订。</td></tr>
+<tr><th scope="row">生态收录与分发</th><td><a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">agent-skills</a> <code>25ff511d</code></td><td>昇腾生态的技能索引与分发入口。<code>official/CANNBot</code> 引用指定版本的技能仓，收录关系本身不能证明某个客户端已经安装。</td></tr></tbody></table></div>
+<aside class="note"><b>为什么仓库中的版本和安装版本可能不同？</b><p>应用仓记录的共享技能子模块提交为 <code>fd4c2b18</code>，生态技能索引指向 <code>c24e8b5b</code>，独立技能仓快照为 <code>0e6b9c68</code>。按<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/script/docs/cannbot-workflows.md">统一安装说明</a>，依赖公共技能的通用源码安装默认获取相应分支的最新提交，也可指定版本。npm 安装使用包内资源。复查实装时，应结合插件声明、安装包和 <code>cannbot-plugin.json</code> 中的记录。</p></aside>
+<h3 id="product-sources">产品形态与用户群的依据</h3>
+<p>终端部分参考多会话分组、输入和键盘交互设计。IDE 部分参考 Agent 任务确认、API 推荐、文档生成、差异审阅和质检场景。Web 部分参考环境连接、对话过程、Agent 编组、技能、插件和定时任务设计。这里按任务推断使用人群，未进行用户规模统计。</p>
+<p>编码工具接入以应用仓安装说明为依据。DeepSeek Harness 工作台另见<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/dsh/docs/workbench.md">工作区与会话说明</a>。报告没有将这些文档与其他端的设计稿视为同一版界面，也没有验证所有插件在各端的可用性。</p>
+<h3 id="sources-2">CAKE 机制与实验数据</h3>
+<p>Deng Pan、Xue-Jian Gao 等，华为。<strong>CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU</strong>，arXiv:2610.31034v1，2026 年 10 月 22 日，23 页。<a href="https://arxiv.org/abs/2610.31034v1">摘要与版本</a> · <a href="https://arxiv.org/html/2610.31034v1">HTML 全文</a> · <a href="https://arxiv.org/pdf/2610.31034v1">PDF</a>。</p>
+<p>标注“CAKE 图”的六幅英文图截自 v1 图 1、2、4、5、6、7，中文图注为本报告解读。六仓架构图根据应用仓分工整理。中文流程图解释工作机制，耗时对比使用原文数据，候选方案示例和泳道图用于说明交互思路。</p>
+<details><summary>按问题查阅研究章节与图表</summary><div class="scroll" tabindex="0" role="region" aria-label="章节、PDF 页码、主要内容"><table class="cols3"><thead><tr><th scope="col">章节</th><th scope="col">PDF 页码</th><th scope="col">主要内容</th></tr></thead>
+<tbody><tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S1">Section 1</a></th><td>第 1–4 页</td><td>研究背景、系统定位、相关工作</td></tr>
+<tr><th scope="row">Figure 1</th><td>第 3 页</td><td>CAKE 整体架构及组件关系</td></tr>
+<tr><th scope="row">Table 1</th><td>第 4 页</td><td>与其他昇腾算子生成和优化系统的比较</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S2">Section 2</a></th><td>第 5–6 页</td><td>从用户需求到可部署算子的完整流程</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S2.SS1">Section 2.1</a></th><td>第 5–6 页</td><td>Skills 组织、阶段校验、错误恢复与执行追踪</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S3">Section 3</a></th><td>第 6–8 页</td><td>自适应路由和不同开发路线的选择</td></tr>
+<tr><th scope="row">Table 2、Figure 2</th><td>第 8–9 页</td><td>具体路由案例和路由决策流程</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S4">Section 4</a></th><td>第 8–13 页</td><td>性能瓶颈分析、多 Agent 协作和演进式优化</td></tr>
+<tr><th scope="row">Figure 4、Figure 5</th><td>第 10–11 页</td><td>理论性能上限及多轮优化机制</td></tr>
+<tr><th scope="row">Table 4</th><td>第 12 页</td><td>不同性能瓶颈与优化策略的对应关系</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S4.SS4">Section 4.4</a></th><td>第 11–13 页</td><td>EngramGateFusion 的完整优化案例</td></tr>
+<tr><th scope="row">Figure 6</th><td>第 13 页</td><td>20 轮演进轨迹、性能变化与模型调用次数</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S5">Section 5</a></th><td>第 13–15 页</td><td>CAKE Book、知识管理与系统级自演进</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S6">Section 6</a></th><td>第 15–16 页</td><td>实验数据、路由案例与知识复用证据</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S7">Section 7–8</a></th><td>第 16–17 页</td><td>研究范围、未来工作与结论</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/pdf/2610.31034v1#page=18">Appendix A</a></th><td>第 18–23 页</td><td>Ascend 950、Regbase SIMD 与 SIMT 编程路径</td></tr></tbody></table></div></details>
+<h3 id="glossary">常用术语速查</h3>
+<p><strong>Agent、Skill 与插件。</strong> Agent 根据目标和反馈决定下一步。Skill 描述一类工作的步骤、工具和检查条件。插件把完成某个场景所需的能力组织起来，接入相应的编码工具。</p>
+<p><strong>CAKE、CAKE-Bench 与 CANN-Bench。</strong> CAKE 是这里用作示例的协同智能体算子演进系统。CAKE-Bench 允许在工作流中定义评测任务。CANN-Bench 提供这次研究实际采用的算子题集与评分规则。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="术语、在这份报告中的含义"><table class="cols2"><thead><tr><th scope="col">术语</th><th scope="col">在这份报告中的含义</th></tr></thead>
+<tbody><tr><th scope="row">NPU / CANN</th><td>NPU 是执行神经网络等计算的处理器。CANN 提供在昇腾硬件上开发、编译、运行和优化应用的软件能力。</td></tr>
+<tr><th scope="row">Operator / Kernel</th><td>算子规定计算语义和对外接口。核函数是在设备上执行具体计算的代码。</td></tr>
+<tr><th scope="row">Host / Device</th><td>Host 组织任务和数据分配，Device 执行设备侧计算。</td></tr>
+<tr><th scope="row">Tiling / Shape / dtype</th><td>分块方法、数据各维度的大小、元素的数据类型。它们共同影响资源占用和执行方式。</td></tr>
+<tr><th scope="row">DSL / SIMT</th><td>DSL 是服务特定领域的语言。SIMT 是单指令多线程执行模型。CAKE 用这些名称区分实现路线。</td></tr>
+<tr><th scope="row">Cube / Vector</th><td>分别侧重矩阵计算和向量计算的硬件单元。</td></tr>
+<tr><th scope="row">Golden / 基线</th><td>Golden 提供正确性参照。性能基线提供速度比较对象，两者可能来自不同实现。</td></tr>
+<tr><th scope="row">Profiling / Roofline</th><td>前者测量实际运行，后者根据计算与带宽等条件估算性能上限。</td></tr>
+<tr><th scope="row">CI / PR</th><td>持续集成用于组织运行和检查。拉取请求用于提交变更，供维护者审查。</td></tr></tbody></table></div>
+</section>
+</article></div>
+<footer><a href="../../index.html?tab=research">← 返回业务研究</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<dialog aria-labelledby="imageTitle"><div class="viewerbar"><b id="imageTitle"></b><button type="button" id="zoom">放大细节</button><button type="button" id="close" autofocus>关闭</button></div><div class="canvas" tabindex="0" role="region" aria-label="放大图，可滚动查看细节"><img alt=""></div></dialog>
+</body></html>

@@ -21,10 +21,24 @@ jobs:
         run: python3 tools/sync_catalog.py --check
       - name: Collect site files
         run: |
-          mkdir -p "$RUNNER_TEMP/site"
-          cp -R index.html _catalog.json _shared design "$RUNNER_TEMP/site/"
-          cd "$RUNNER_TEMP/site/design/cannbot-cli-patterns"
-          cp cannbot-cli-patterns.html index.html
+          python3 - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          site = Path(os.environ["RUNNER_TEMP"]) / "site"
+          site.mkdir(parents=True)
+          shutil.copy2("index.html", site)
+          shutil.copy2("_catalog.json", site)
+          shutil.copytree("_shared", site / "_shared")
+          catalog = json.loads(Path("_catalog.json").read_text(encoding="utf-8"))
+          for entry in catalog["entries"]:
+              folder = Path(entry["intent"]) / entry["id"]
+              dest = site / folder
+              shutil.copytree(folder, dest)
+              shutil.copy2(dest / (entry["id"] + ".html"), dest / "index.html")
+          PY
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: ${{ runner.temp }}/site
