@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 170">
+  <title>深色 IDE 插件工作台</title>
+  <desc>左侧是工程树，中间是代码差异和终端，右侧插件列出变更文件、差异预览和对话输入区。</desc>
+  <rect x=".5" y=".5" width="281" height="169" rx="8" fill="#101215" stroke="#454852"/>
+  <path fill="#202227" d="M1 9a8 8 0 0 1 8-8h264a8 8 0 0 1 8 8v8H1Z"/>
+  <g fill="#777984"><circle cx="11" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><circle cx="27" cy="9" r="2"/></g>
+  <rect x="111" y="5" width="61" height="8" rx="3" fill="#30333d"/>
+  <path stroke="#777984" stroke-width="1.7" stroke-linecap="round" d="M43 9h14m6 0h10m6 0h9M250 9h5m6 0h5"/>
+
+  <!-- Activity rail and project tree -->
+  <path fill="#1d2026" d="M15 19h39v139H15z"/>
+  <g fill="#737987">
+    <rect x="4.5" y="25" width="6" height="6" rx="1.5"/>
+    <rect x="4.5" y="37" width="6" height="6" rx="1.5"/>
+    <rect x="4.5" y="49" width="6" height="6" rx="1.5"/>
+    <rect x="4.5" y="61" width="6" height="6" rx="1.5"/>
+    <rect x="4.5" y="73" width="6" height="6" rx="1.5" fill="#4385d6"/>
+  </g>
+  <path fill="#243c61" d="M16 102h37v10H16z"/>
+  <path fill="#70baff" d="M16 102h2v10h-2z"/>
+  <path fill="#838996" d="M19 36h4v3h-4zM23 45h4v3h-4zM23 54h4v3h-4zM27 63h4v3h-4zM27 72h4v3h-4zM23 126h4v3h-4zM23 135h4v3h-4z"/>
+  <path fill="#9e8ce2" d="M31 81h3v3h-3zM31 90h3v3h-3zM31 105h3v3h-3zM31 116h3v3h-3z"/>
+  <g fill="none" stroke-width="1.7" stroke-linecap="round">
+    <path stroke="#bdc4d0" d="M20 26h18M37 107h12"/>
+    <path stroke="#747985" d="M26 38h18M30 47h15M30 56h12M34 65h14M34 74h10M37 83h12M37 92h9M37 118h10M30 128h16M30 137h12"/>
+  </g>
+
+  <!-- Editor tabs, inline diff and terminal -->
+  <path fill="#16191d" d="M56 19h129v100H56zM56 122h129v36H56z"/>
+  <path fill="#24272e" d="M56 19h129v12H56zM56 122h129v10H56z"/>
+  <path fill="#333740" d="M56 19h43v12H56z"/>
+  <path fill="#48272f" d="M56 61h129v17H56z"/>
+  <path fill="#183e34" d="M56 78h129v18H56z"/>
+  <path fill="#ec797e" d="M56 61h2v17h-2z"/>
+  <path fill="#55c998" d="M56 78h2v18h-2z"/>
+  <g fill="none" stroke-width="1.7" stroke-linecap="round">
+    <path stroke="#70baff" d="M63 25h26M62 127h17"/>
+    <path stroke="#bcc2cd" d="M71 38h18M108 46h16M98 54h27M95 67h23M118 74h22M102 84h18M125 91h22M91 103h21M77 139h54M78 146h30"/>
+    <path stroke="#626977" d="M106 25h24m7 0h16M87 127h14m6 0h18M61 38h3M61 46h3M61 54h3M61 67h3M61 74h3M61 84h3M61 91h3M61 103h3M61 111h3M133 38h12M131 46h29M131 54h14M124 67h30M146 74h11M126 84h32M153 91h16M119 103h29M80 111h20M138 139h31M115 146h23"/>
+    <path stroke="#b29ae9" d="M95 38h13M80 46h20M80 67h9M89 84h7M71 103h14"/>
+    <path stroke="#73bafa" d="M114 38h12M88 54h5M88 74h23M96 91h13M63 139h8M63 153h10"/>
+    <path stroke="#87cb97" d="M115 91h4M63 146h8"/>
+  </g>
+
+  <!-- Assistant, file changes, diff preview and composer -->
+  <rect x="188" y="19" width="91" height="139" rx="3" fill="#1d2026"/>
+  <path fill="#8064dc" d="M194 25h21v4h-21z"/>
+  <g fill="#858a96"><circle cx="253" cy="27" r="1.5"/><circle cx="262" cy="27" r="1.5"/><circle cx="271" cy="27" r="1.5"/></g>
+  <rect x="193" y="36" width="80" height="11" rx="4" fill="#30333d"/>
+  <rect x="193" y="63" width="80" height="54" rx="3" fill="#292d36"/>
+  <path fill="#141619" d="M197 87h72v25h-72z"/>
+  <path fill="#48272f" d="M197 90h72v9h-72z"/>
+  <path fill="#183e34" d="M197 99h72v9h-72z"/>
+  <rect x="193" y="126" width="80" height="26" rx="3" fill="#141619" stroke="#71bbff"/>
+  <g fill="none" stroke-width="1.7" stroke-linecap="round">
+    <path stroke="#c1c6d1" d="M199 41h32M194 54h42M206 70h34M206 80h26M201 95h29M201 104h39M199 134h37"/>
+    <path stroke="#757c89" d="M237 41h14M242 54h20M236 95h15M246 104h13M199 145h9m5 0h14"/>
+    <path stroke="#71bbff" d="M242 131v6M232 145h8"/>
+    <path stroke="#7cd39a" d="M249 70h6M249 80h6"/>
+    <path stroke="#ef8587" d="M260 70h6M260 80h6"/>
+  </g>
+  <g fill="#7cd39a"><circle cx="200" cy="70" r="1.9"/><circle cx="200" cy="80" r="1.9"/></g>
+  <circle cx="265" cy="144" r="4" fill="#539de8"/>
+  <path fill="#48505d" d="M10 162h15v3H10zM30 162h23v3H30zM211 162h15v3h-15zM231 162h10v3h-10zM246 162h22v3h-22z"/>
+</svg>

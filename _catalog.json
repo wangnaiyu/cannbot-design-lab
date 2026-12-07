@@ -38,6 +38,10 @@
     ],
     "topics": [
       {
+        "id": "operator-development",
+        "label": "算子开发"
+      },
+      {
         "id": "multi-agent",
         "label": "多 Agent 协作"
       },
@@ -49,6 +53,18 @@
     "gens": []
   },
   "entries": [
+    {
+      "id": "cannbot-overview",
+      "title": "认识 CANNBot",
+      "intent": "research",
+      "sub": "domain",
+      "summary": "了解 CANNBot 的产品入口与六个仓库如何分工。以 CAKE 为例，看懂算子开发、并行调优、经验复用及其对产品体验的影响。",
+      "cover": "cover.svg?v=d719f5af5479",
+      "topics": [
+        "operator-development",
+        "multi-agent"
+      ]
+    },
     {
       "id": "cannbot-cli-patterns",
       "title": "CANNBot CLI 设计模式",
