@@ -7,9 +7,9 @@
 <meta name="description" content="从昇腾开发者手里的任务出发，了解 CANNBot 的场景插件、算子生成、设备调优、知识复用，以及六个协作仓库、生态分发和不同产品入口的分工。">
 <link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
 <script src="../../_shared/theme.js?v=d9894fa4c500"></script>
-<link rel="stylesheet" href="assets/report.css">
+<link rel="stylesheet" href="assets/report.css?v=591c79b43130">
 <link rel="stylesheet" href="assets/deck.css?v=b64378e8c403">
-<script defer src="assets/report.js"></script>
+<script defer src="assets/report.js?v=ae800c3f92d9"></script>
 <script defer src="assets/deck.js?v=d6fda3bdd1f0"></script>
 </head>
 <body id="top">
@@ -51,9 +51,9 @@
 <header class="hero"><div>
 <div class="kicker">领域研究　/　昇腾开发工具</div>
 <h1>认识 CANNBot</h1>
-<p>CANNBot 帮助开发者在昇腾上开发算子、迁移模型和优化推理。从产品入口和仓库分工出发，以 CAKE 为例，看看智能体怎样把一项需求做成可交付的算子，再根据设备实测结果改进它。</p>
-<div class="meta">2026 年 12 月 7 日更新　·　仓库分析、研究案例与体验设计</div>
-<nav class="jump" aria-label="选读"><a href="#system">看系统架构 ↓</a><a href="#workflow">走一遍算子开发 ↓</a><a href="#mapping">对照论文与实现 ↓</a><a href="#examples">读实测案例 ↓</a></nav>
+<p>CANNBot 是面向昇腾 CANN 开发的专业智能体系统。开发者选择场景插件，让智能体协助开发算子、迁移模型和优化推理。本文从一次任务出发，追踪插件怎样组织工作、能力来自哪些仓库，以及哪些结果已经得到验证。</p>
+<div class="meta">2026 年 12 月 8 日更新　·　仓库分析、研究案例与体验设计</div>
+<nav class="jump" aria-label="选读"><a href="#system">看系统架构 ↓</a><a href="#hccl-case">看角色交接 ↓</a><a href="#workflow">走一遍算子开发 ↓</a><a href="#mapping">对照论文与实现 ↓</a><a href="#examples">读实测案例 ↓</a></nav>
 </div><img src="assets/cover.svg" width="800" height="450" alt="从代码、数据分块到 NPU 执行的分层示意"></header>
 <div class="editions" role="tablist" aria-label="阅读版本" hidden>
   <button role="tab" id="reportTab" aria-selected="true" aria-controls="report">报告版</button>
@@ -1027,6 +1027,10 @@
 <h2>为什么需要 CANNBot？</h2>
 <p class="lead">CANN 是昇腾 AI 处理器的软件平台。开发者要把模型部署到昇腾神经网络处理器（NPU）上，通常会接触编程接口、编译工具、运行环境和性能分析工具。<strong>CANNBot 把这些领域知识与操作组织成编码智能体可以执行的任务。</strong> 开发者可以在适配的编码工具中使用相应的场景插件。</p>
 <p>这里的 Agent 指能够理解目标、调用工具并根据结果决定下一步行动的智能体。一个 Skill（技能）描述一项专业工作怎么做。插件则把完成某类任务所需的 Agent、技能、脚本和执行规则组织起来。具体组合随插件而异。</p>
+<p><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/README.md">应用仓说明</a>把 CANNBot 定位为 CANN 社区的“Infra 智能体层”。这里的 Infra 指开发基础设施。不同场景都要查接口、准备环境、执行验证、处理失败。把这些方法和工具组织起来，新的任务就能复用其中一部分。CANN 提供编译、运行和分析能力，昇腾处理器执行计算。</p>
+<aside class="note"><b>“智能开发助手”“智能体”和“智能体系统”分别指什么？</b><p>向使用者介绍用途时，可以说“智能开发助手”。讨论架构时，用“专业智能体系统”更准确。CANNBot 是整套系统，<code>cannbot</code> 也是其中应用仓的名字。任务中负责设计、审查或验证的某个 Agent，才是一个具体角色。角色如何运行取决于宿主和插件。</p></aside>
+<figure class="flow"><figcaption>开发者怎样用它完成一次任务？</figcaption><ol><li>在编码工具中<br>提出需求和验收条件</li><li>选择场景插件<br>准备工程与环境</li><li>智能体按流程<br>查资料、改代码、调用工具</li><li>查看结果和缺项<br>决定交付、修复或继续优化</li></ol></figure>
+<p>例如“让这个算子更快”，至少要说明和哪一版比较、在哪块芯片上测、哪些输入必须算对。如果目前只能生成代码，开发者拿到的是待验证的实现。能否交付，要看后续的构建、精度和计时证据。<a href="#capability-map">插件怎样取得这些能力？</a></p>
 <template class="chapter-links"><a href="#why-specialist">开发难点</a><a href="#why-operators">算子与模型</a><a href="#engineering-3">领域知识与工具</a><a href="#engineering-2">十二项工程任务</a><a href="#engineering-1">芯片执行</a><a href="#engineering-5">迭代调优</a><a href="#engineering-6">失败经验</a></template>
 <h3 id="why-specialist">为什么昇腾开发需要专门的智能体？</h3>
 <p>从一句需求到一个能够交付的高性能算子，开发者要解决四类问题。通用模型可能缺少昇腾知识，生成的代码要经过一系列工程验证，性能瓶颈往往只有在真实设备上才能看清。即使这次交付成功，换了芯片或软件版本，过去的经验也需要重新判断。</p>
@@ -1082,6 +1086,7 @@
 <p class="lead">一位模型工程师想把推理服务迁到昇腾，一位算子开发者想让其中一段计算跑得更快，另一位工具维护者想知道智能体为什么反复在编译阶段失败。他们都可能用到 CANNBot，但接触的是不同部分。</p>
 <p>从业务上看，CANNBot 覆盖算子开发与调优、模型迁移与推理优化，也延伸到图编译、通信和运行时等 CANN 开发场景。图编译会把一组相互依赖的计算放在一起安排，运行时负责让这些工作在实际设备上执行。不同场景需要不同的工具、交付物和验收方式。</p>
 <aside class="note"><b>从这次核对中可以确定什么？</b><p>同一套开发方法可以由不同插件执行。直调插件有可追踪的任务依赖和验收脚本，模型插件区分迁移与基线之上的探索，CAKE 把比较对象细化到每轮候选。<a href="#bundle-check">一次组装对照</a>说明技能版本会改变可用内容。<a href="#feedback-evidence">跨任务的知识复用</a>还要补上来源、审核和后续采用记录。文中把论文结果、仓库实现与<a href="#checks">本地验证</a>分别标明。</p></aside>
+<p><strong>同一项任务有三类读者。</strong> 使用者要选对插件并看懂交付结果，集成者要让宿主找到正确版本的角色、技能和工具，维护者要判断一次失败该修改代码、修订技能，还是调整工作流。三者可能是同一个人。产品入口适合按任务组织，排障时再展开来源与版本。</p>
 <h3 id="audiences">从仓库看，谁在构建和复用这些能力？</h3>
 <p>仓库保存代码、技能、知识和评测方法。直接查阅或修改它们的，通常是需要接入工作流、开发算子、维护工具或评价效果的人。下表按工作任务归纳典型使用者。同一位工程师可以同时承担几种角色。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="仓库、主要作用、谁会直接用到"><table class="cols3"><thead><tr><th scope="col">仓库</th><th scope="col">主要作用</th><th scope="col">谁会直接用到</th></tr></thead>
@@ -1120,7 +1125,40 @@
 <h2>CANNBot 的整体架构</h2>
 <p class="lead">CANNBot 把开发方法装进场景插件，由编码工具（宿主）中的 Agent 在项目工作区执行。按职责看，五个以 CANNBot 命名的仓库支撑开发与观测，CANN-Bench 提供独立的算子评测。再追问技能从哪里取得，还会遇到第七个仓库 Ascend/agent-skills。</p>
 <p>应用仓组织工作，技能、知识和编程工具支持实现，设备与评测体系检查产物，观测工具帮助团队理解 Agent 是怎样得出结果的。</p>
-<template class="chapter-links"><a href="#repo-map">职责全景</a><a href="#assembly">插件与版本</a><a href="#interfaces">跨仓关系</a><a href="#direct-case">直调算子</a><a href="#model-case">模型推理</a><a href="#system-2">性能与观测</a></template>
+<template class="chapter-links"><a href="#capability-map">插件与仓库</a><a href="#hccl-case">角色怎样交接</a><a href="#repo-map">职责全景</a><a href="#assembly">插件与版本</a><a href="#interfaces">跨仓关系</a><a href="#direct-case">直调算子</a><a href="#model-case">模型推理</a><a href="#system-2">性能与观测</a></template>
+<h3 id="capability-map">场景插件、Agent 和技能，能与六个仓库逐一对应吗？</h3>
+<p><strong>两种划分是多对多关系。</strong> 从任务看，场景插件是开发者选用的一组能力。Agent 负责判断和行动，工作流规定顺序、交接与回退，技能说明某一步怎么做，知识提供判断依据，工具执行操作并返回结果。这是产品使用与任务执行的视角。插件可以包含或引用其余几项，它们本身也有层次。</p>
+<p>从工程维护看，仓库是存放、复用和发布实现的地方。通用技能可以独立更新，场景规则可以跟插件一起维护，观测和评测可以服务多个场景。<strong>代码放在哪里、安装时选了什么、这次实际调用了什么，是三个不同的问题。</strong> 仓库边界也不足以推断团队分工或运行时有几个独立服务。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="任务中的职责、实现位置与核对方法"><table class="cols3"><thead><tr><th scope="col">从任务看</th><th scope="col">从实现看</th><th scope="col">怎样核对一次使用</th></tr></thead><tbody>
+<tr><th scope="row">场景插件<br>要完成什么</th><td><code>cannbot</code> 按场景组织入口、依赖清单和宿主适配。一个插件可以提供开发、调优或单独评审等不同入口。</td><td>看宿主能否发现该入口、装入哪个版本，以及本次选择了哪条路径。</td></tr>
+<tr><th scope="row">专业智能体<br>谁来判断和执行</th><td>应用仓可以用 Markdown 定义角色、职责、可用技能与输出要求。宿主结合模型、上下文和权限执行。一个角色定义可以多次使用。</td><td>角色文件说明预期分工。要确认独立审查，需查实际调用、输入版本和审查产物。文件数不能用来推算模型数或并发数。</td></tr>
+<tr><th scope="row">工作流<br>何时能继续</th><td>插件可用指令、流程文件、编排器和检查脚本共同规定顺序。部分约束由代码判断，部分依赖 Agent 遵循说明。</td><td>查谁提交了结果、脚本是否被调用、失败是否真的阻止了后续步骤。</td></tr>
+<tr><th scope="row">技能<br>这一步怎么做</th><td><code>cannbot-skills</code> 提供共享方法。应用仓也有通用编排技能和插件自带技能。一个技能可以附带脚本、模板和参考资料。</td><td>沿安装清单找到实际文件，再看调用记录和输出。<code>SKILL.md</code> 与角色定义都可以是文本，区别在于它们分别规定方法和职责。</td></tr>
+<tr><th scope="row">知识与工具<br>依据什么、用什么做</th><td>知识可来自 <code>cannbot-knowledge</code>、插件资料或目标工程。工具包括技能脚本、可选的 <code>cannbot-dsl</code> 工具链，以及环境中的 CANN 编译、运行和分析工具。</td><td>查引用的资料、适用版本、实际命令、输出与设备条件。知识库有一张卡片，只能说明有资料可查。</td></tr>
+<tr><th scope="row">观测与评测<br>怎样复查</th><td><code>cannbot-sentry</code> 可观察 Agent 的执行过程，<code>cann-bench</code> 可按题集评价算子。二者都能跨场景使用。</td><td>先确认是否接入。会话记录解释开发过程，基准成绩解释指定条件下的产物表现，整模型收益还要另测。</td></tr>
+</tbody></table></div>
+<figure class="diagram" data-chart="plugin-reuse">
+<figcaption><b>两个插件共用编排方法，各自选择专业技能</b><button type="button" class="expand" aria-label="放大插件与技能源关系图">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 396" role="img" aria-label="直调和 PyPTO 插件都声明应用仓的工作流编排器，另外各自从共享技能仓选择专业技能。箭头表示清单选用关系。">
+<defs><marker id="arrow-reuse" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="tip"/></marker></defs>
+<text x="450" y="28" class="group-title">应用仓 cannbot 中的通用技能</text>
+<g class="node"><rect x="255" y="46" width="390" height="56" rx="9"/><text x="450" y="81">harness/workflow-orchestrator</text></g>
+<path class="edge" d="M450 102V125H222V150" marker-end="url(#arrow-reuse)"/><path class="edge" d="M450 125H678V150" marker-end="url(#arrow-reuse)"/>
+<g class="node primary"><rect x="24" y="151" width="396" height="74" rx="10"/><text x="222" y="181">直调算子插件</text><text class="repo-sub" x="222" y="208">ops-direct-invoke</text></g>
+<g class="node primary"><rect x="480" y="151" width="396" height="74" rx="10"/><text x="678" y="181">PyPTO 算子插件</text><text class="repo-sub" x="678" y="208">pypto-op-orchestrator</text></g>
+<rect class="group-frame" x="5" y="266" width="890" height="125" rx="12"/>
+<path class="edge" d="M222 276V226" marker-end="url(#arrow-reuse)"/><path class="edge" d="M678 276V226" marker-end="url(#arrow-reuse)"/>
+<g class="node"><rect x="24" y="276" width="396" height="66" rx="8"/><text x="222" y="302">分块设计、精度调试等</text><text class="repo-sub" x="222" y="327">如 ascendc-tiling-design</text></g>
+<g class="node"><rect x="480" y="276" width="396" height="66" rx="8"/><text x="678" y="302">参考结果生成、算子验证等</text><text class="repo-sub" x="678" y="327">如 pypto-golden-generate</text></g>
+<text x="450" y="374" class="group-title">共享技能仓 cannbot-skills 中的专业技能</text>
+</svg></div><p class="caption">箭头表示插件清单选用了哪些来源。对照<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/plugin-sources.json">直调清单</a>、<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/plugin-sources.json">PyPTO 清单</a>和<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-orchestrator/SKILL.md">编排技能</a>，可以同时看到一个插件跨仓取用、多种插件复用同一方法。图中只列部分声明，调用顺序要看各自工作流。</p></figure>
+<p>反过来看，CAKE 社区插件的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/plugin-sources.json">共享技能列表</a>为空，目录内却有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/cake-code-review/SKILL.md">代码审查技能</a>。只搜共享仓会漏掉它。只数清单也会高估可用能力，直调插件就曾因<a href="#bundle-check">所选技能版本缺文件</a>而组装失败。</p>
+<h3 id="hccl-case">同一个插件里，谁有权把“已实现”改成“审查通过”？</h3>
+<p>以集合通信算子插件 <code>hccl-op-generator</code> 为例。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/hccl-op-generator/AGENTS.md">编排说明</a>把设计、开发、审查和验证交给四个角色。编排器选择路径并检查状态。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/hccl-op-generator/plugin-sources.json">插件清单</a>另列九项共享技能，包括环境检查、设计、调试和测试。四个角色和九项技能解决的是不同问题。</p>
+<figure class="flow"><figcaption>AICPU 开发路径中的交接顺序（按流程声明简化）</figcaption><ol><li>架构师<br>设计与测试计划</li><li>验证者<br>保留旧包和基线</li><li>开发者<br>提交实现</li><li>审查者<br>独立检视</li><li>验证者<br>构建并测试候选</li><li>编排器<br>核对版本与证据</li></ol></figure>
+<p>验证者在实现前后各出现一次，前一次保存比较依据，后一次检查候选。只请求独立评审时，插件另有只读入口，可以只做审查。由此可见，同一个插件可以有多条路径，同一个角色也能在不同阶段承担不同任务。</p>
+<aside class="note"><b>本地验证 · 同样写着 PASS，下一步可以完全不同</b><p>把状态固定为“已实现”（<code>IMPLEMENTED</code>），直接调用<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/hccl-op-generator/workflows/scripts/workflow_policy.py">流程策略脚本</a>。开发者报通过，脚本拒绝越权推进。换成<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/hccl-op-generator/agents/hccl-reviewer.md">审查者</a>报通过，状态才变成“审查通过”，下一位是验证者。审查者报失败，则安排开发者修复后再审。<a href="#hccl-check">查看七组输入与返回值</a>。</p></aside>
+<p>这解释了为什么需要区分角色、工作流和证据。角色说明谁负责，工作流判断这份结论能让任务走到哪一步。即使脚本接受了审查结果，仍要核对实际审查记录、候选源码和测试报告。该例没有验证宿主是否每次都调用脚本，也没有测量通信性能。</p>
 <h3 id="repo-map">从开发者的工作区看六个仓库</h3>
 <p>以“替换一段慢计算”为例。开发者在宿主里选插件，提供工程、参考输出和目标设备。插件组织角色和步骤，宿主提供模型会话、文件和命令执行能力。真正编译、安装、运行和采样还要有匹配的工具链与设备。一次任务可以只用到图中的一部分。</p>
 <figure class="diagram" data-chart="architecture">
@@ -1256,6 +1294,7 @@
 <div class="num">04</div>
 <h2>以 CAKE 为例，从提出需求到交付算子</h2>
 <p class="lead">CAKE 把 CANNBot 在算子开发中的许多关键做法放进了同一个场景。沿着一项任务，可以看到 Agent 怎样选择路线、调用技能、在设备上验证、并行改进实现，再把经验留给下一次任务。</p>
+<p><strong>读论文时可以先分清两种协作。</strong> 前面 HCCL 的四个角色分担一份实现的设计、修改、审查和验证。CAKE 演进时还会让多个探索者尝试不同改法，再按同一条件比较候选。前者要查职责与交接，后者还要查候选起点、评测条件和搜索预算。看到多个 Agent 的名字，仍需确认它们是否并行、是否在比较同一目标。下文的机制来自论文，仓库对应关系见<a href="#mapping">实现对照</a>。</p>
 <h3>为什么选择 CAKE 作为代表？</h3>
 <p><strong>CAKE</strong> 的英文全称是 Collaborative Agentic Kernel Evolution，结合它面向的硬件，可以将 CANNBot-CAKE 的完整名称译为<strong>面向昇腾 NPU 的协同智能体算子演进系统</strong>。它可以看作 CANNBot 算子工程能力的一个缩影。用户只提出一次开发需求，就可能依次遇到三个层次的问题。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="层次、核心问题、对应能力"><table class="cols3"><thead><tr><th scope="col">层次</th><th scope="col">核心问题</th><th scope="col">对应能力</th></tr></thead>
@@ -1842,6 +1881,7 @@
 <tr><th scope="row">910B2 开发、910C 验收的单算子案例</th><td>在这个具体任务上，实测反馈与多轮搜索改善了性能，最后还需要修复。</td><td>其他算子都能降低 46.6% 耗时，或整个模型也有相同比例的改善。</td></tr>
 <tr><th scope="row">知识写入、检索与规则审核记录</th><td>系统设计允许跨任务保留有来源的经验。</td><td>任一插件已经完整交付该机制，或它独立贡献了多少正确率与性能收益。</td></tr></tbody></table></div>
 <p>这些数据是研究团队报告的结果，本报告未复跑 NPU 实验。整体榜单、路由示例和单算子演进使用了不同硬件。这里的 53 题属于 CANN-Bench v1.1，不能与后续 Season 2 默认的 60 题直接横比。</p>
+<aside class="note"><b>怎样判断“这个插件支持这项能力”？</b><p>先写清任务和目标环境，再逐层核对。清单里有入口，可以说“已声明”。能找到执行逻辑，可以说明它检查了什么。目标宿主的加载记录能证明“本次已加载”，调用与输出记录能证明“本次执行”。要说“有效”，还需要同条件的基线和验收结果。要说“下次也能受益”，则要跟到后续任务的采用与复测。</p><p>例如可以分别报告“插件带有调优技能”“本轮运行了调优”“指定输入提速”“整模型推理提速”。每往后一步，都要补充相应证据。</p></aside>
 <h3>还需要进一步回答哪些问题？</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="尚待进一步验证的问题、原因"><table class="cols2"><thead><tr><th scope="col">尚待进一步验证的问题</th><th scope="col">原因</th></tr></thead>
 <tbody><tr><th scope="row">用户提交一个全新需求后，一次生成成功的概率是多少？</th><td>当前整体数据采用多个结果择优汇总</td></tr>
@@ -1862,6 +1902,14 @@
 <div class="num">10</div>
 <h2>开发者怎样理解、监督和接管长任务？</h2>
 <p class="lead">当 Agent 可以连续执行多个工程步骤，开发者需要知道任务进展、判断依据和何时需要自己决定。下面从算子任务推导体验需求。已有设计和文档会单独指出，其余内容是待验证的设计推演。</p>
+<h3 id="task-visibility">界面应该先展示任务，什么时候展开实现细节？</h3>
+<p>仓库关系适合排查来源，工作流更适合解释进度。以<a href="#hccl-case">通信算子的角色交接</a>为例，开发者首先需要看到“实现已提交，等待独立审查”。如果审查失败，再展开失败依据、需要修改的文件和下一位负责人。若问题是缺少技能，才需要定位插件清单、安装来源和版本。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="任务中需要回答的问题与建议呈现的证据"><table class="cols3"><thead><tr><th scope="col">何时查看</th><th scope="col">先回答用户的问题</th><th scope="col">需要追查时再展开</th></tr></thead><tbody>
+<tr><th scope="row">选择插件</th><td>能从我现有的代码开始吗？能做到生成、编译还是上板验证？</td><td>宿主支持、依赖来源、缺失工具、设备权限和可选路径。</td></tr>
+<tr><th scope="row">等待执行</th><td>现在由谁处理？在等设备、等我确认，还是正在修复？</td><td>本次角色调用、所用技能、工具返回值、最近一次有效产物和回退原因。</td></tr>
+<tr><th scope="row">接收结果</th><td>交付哪一版？哪些输入通过了？还有什么没测？</td><td>源码与包的对应关系、基线、逐例结果。若宣称整模型变快，还应提供端到端对照。</td></tr>
+</tbody></table></div>
+<p><strong>怎样检验这个设计推断？</strong> 给两组参与者同一份中断任务记录，分别按仓库和按任务阶段呈现，保留相同的证据入口。观察他们能否找到最后一次有效验证、选对恢复步骤，以及是否误把“审查通过”理解为“设备测试通过”。另请维护者定位缺失技能的来源，检查简化首屏后排障是否变慢。这是建议的可用性测试，尚无用户实测结论。</p>
 <h3 id="experience-1">离开后再回来，先找回任务上下文</h3>
 <p>从 CAKE 的工作机制来看，一次算子开发可能涉及多个执行阶段、多次工具调用、多个 Agent、多个候选版本和多轮验证。</p>
 <ul><li>Agent 现在进行到哪一步了？</li><li>哪些阶段已经完成？</li><li>当前正在调用什么工具？</li><li>已经产生了哪些可以查看的工程文件？</li><li>哪些检查已经通过？</li><li>哪些问题还没有解决？</li><li>当前需要我做什么？</li><li>如果任务停止，我能够从哪里继续？</li></ul>
@@ -1939,6 +1987,7 @@
 <div class="num">11</div>
 <h2>CANNBot 对 PyPTO 开发和性能分析有什么影响？</h2>
 <p class="lead">对 PyPTO 开发者，已经可以从应用仓查到专门组织开发和调优的插件。进一步把 Agent 的判断、代码改动与性能泳道关联起来，是可以验证的工具设计方向。两类证据需要分开看。</p>
+<p>以<a href="#capability-map">两个插件共用的编排技能</a>为例，PyPTO 工具可以沿用“当前阶段、待补条件、下一步”的展示方式。具体证据则要回到 PyPTO 工程，例如参考结果、实现版本、精度差异和设备采样。两条流程共用编排器，不能据此假定输入、阶段数或验收标准相同。</p>
 <h3 id="pypto-workflow">PyPTO 插件已经怎样组织开发和调优？</h3>
 <p>应用仓的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/README.md">PyPTO 算子插件</a>明确区分完整开发和单独调优。完整流程有七个阶段。Golden 指用于核对输出的正确性参照。</p>
 <figure class="flow" aria-label="PyPTO 插件文档中的七个阶段"><figcaption>PyPTO 插件文档中的七个阶段</figcaption><ol><li>需求规划</li><li>Golden 生成</li><li>算子设计</li><li>验证准备</li><li>算子实现</li><li>精度验证</li><li>性能调优</li></ol></figure>
@@ -2007,7 +2056,7 @@
 <div class="num">12</div>
 <h2>来源、版本与常用术语</h2>
 <p class="lead">要判断一项能力适用于什么场景，可以分别查仓库中的实现入口、对应产品的设计或使用说明，以及带有硬件条件的运行记录。以下列出本报告采用的材料与证据边界。</p>
-<template class="chapter-links"><a href="#repo-sources">七仓版本</a><a href="#checks">本地检查</a><a href="#product-sources">产品依据</a><a href="#sources-2">论文索引</a><a href="#glossary">术语</a></template>
+<template class="chapter-links"><a href="#repo-sources">七仓版本</a><a href="#checks">本地检查</a><a href="#hccl-check">通信流程实测</a><a href="#product-sources">产品依据</a><a href="#sources-2">论文索引</a><a href="#glossary">术语</a></template>
 <h3 id="repo-sources">仓库版本与实现入口</h3>
 <p>2026 年 12 月 7 日逐仓核对本地 master 的提交和工作树，未同步远端。下列链接按镜像提交定位，不代表线上最新版。应用范围主要依据<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/README.md">应用仓说明</a>，插件组织与安装关系依据<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/repository-guide.md">仓库架构说明</a>。各仓的提交和主要文件列在下表。CLI 示例来自本站<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html">设计模式</a>。本报告未安装验证各端，也未复跑论文实验。</p>
 <p>下表前六项构成第 3 章的系统视图。最后一项提供生态收录和分发信息。仓名链接定位到对应提交的说明文件或索引。</p>
@@ -2030,6 +2079,18 @@
 <tr><th scope="row">CAKE 停止检查</th><td>用合成 JSON 单独调用脚本，六种输入的结果见<a href="#fastgelu">FastGelu 示例后的验证</a>。</td><td>只验证脚本返回值。仍需真实宿主调用、完整逐例报告和最终候选记录。</td></tr>
 </tbody></table></div>
 <p>若继续实测，优先保留三组可交叉核对的材料。第一组是宿主构建、插件来源、依赖提交和设备环境。第二组是同一任务的规格、阶段日志、实际加载产物与逐例结果。第三组是后续任务检索到的经验、采用理由和复测结果。它们分别用于回答“装了什么”“这次是否通过”“下次是否受益”。</p>
+<h3 id="hccl-check">补充检查 · 通信插件怎样选择引擎和判断交接？</h3>
+<p>2026 年 12 月 8 日，用 Python 3.12.16 单独运行应用仓 <code>fdb5a9e6</code> 的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/hccl-op-generator/workflows/scripts/workflow_policy.py">工作流策略脚本</a>。前四项用 <code>route --requirement</code> 传入表中原文。后三项用 <code>transition</code>，固定 <code>--engine AICPU --state IMPLEMENTED</code>，采用默认修复轮次 0，分别传入 <code>--actor</code> 和 <code>--result</code>。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="七次通信流程策略检查"><table class="cols3"><thead><tr><th scope="col">输入</th><th scope="col">脚本返回与退出码</th><th scope="col">可观察的判断</th></tr></thead><tbody>
+<tr><th scope="row">开发标准通信算子</th><td>ROUTE · 0</td><td>默认选 AICPU。</td></tr>
+<tr><th scope="row">使用 CCU</th><td>ROUTE · 0</td><td>选择 CCU 流程。</td></tr>
+<tr><th scope="row">AICPU 或 CCU</th><td>ASK_ENGINE · 1</td><td>引擎标记冲突，要求澄清。</td></tr>
+<tr><th scope="row">使用 AIV</th><td>BLOCK · 1</td><td>超出该流程支持范围，停止。</td></tr>
+<tr><th scope="row">hccl-developer / PASS</th><td>REJECT · 1</td><td>提交角色不符，仍为 IMPLEMENTED。</td></tr>
+<tr><th scope="row">hccl-reviewer / PASS</th><td>ADVANCE · 0</td><td>进入 REVIEW_PASS，下一角色为验证者。</td></tr>
+<tr><th scope="row">hccl-reviewer / REVIEW_FAIL</th><td>REPAIR · 0</td><td>修复轮次变为 1，先开发再审查。退出码 0 表示脚本给出了有效决定，此时审查仍未通过。</td></tr>
+</tbody></table></div>
+<p>本次输入是人为构造的角色与状态。未启动宿主、调用模型、构建算子或连接 NPU。另对照应用仓 <a href="https://gitcode.com/cann/cannbot/blob/2eb3276c14a20f557f539ae86430f42a3b1ec416/plugins-official/hccl-op-generator/workflows/scripts/workflow_policy.py">2eb3276c 的同一脚本</a>，文件内容一致。本次补查只涉及上述路径，前面的七仓版本和组装实验仍按原快照解释。</p>
 <h3 id="product-sources">产品形态与用户群的依据</h3>
 <p>终端部分参考多会话分组、输入和键盘交互设计。IDE 部分参考 Agent 任务确认、API 推荐、文档生成、差异审阅和质检场景。Web 部分参考环境连接、对话过程、Agent 编组、技能、插件和定时任务设计。这里按任务推断使用人群，未进行用户规模统计。</p>
 <p>编码工具接入以应用仓安装说明为依据。DeepSeek Harness 工作台另见<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/dsh/docs/workbench.md">工作区与会话说明</a>。报告没有将这些文档与其他端的设计稿视为同一版界面，也没有验证所有插件在各端的可用性。</p>
@@ -2054,6 +2115,8 @@
 <tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S7">Section 7–8</a></th><td>第 16–17 页</td><td>研究范围、未来工作与结论</td></tr>
 <tr><th scope="row"><a href="https://arxiv.org/pdf/2610.31034v1#page=18">Appendix A</a></th><td>第 18–23 页</td><td>Ascend 950、Regbase SIMD 与 SIMT 编程路径</td></tr></tbody></table></div></details>
 <h3 id="glossary">常用术语速查</h3>
+<p><strong>CANNBot、宿主与应用仓。</strong> CANNBot 指面向 CANN 开发的专业智能体系统。宿主是加载相应能力、提供模型会话和工具权限的编码环境。应用仓 <code>cannbot</code> 维护场景入口与编排。<a href="#capability-map">任务分工与仓库分工</a>可以交叉查阅。</p>
+<p><strong>工作流与工具。</strong> 工作流规定何时做什么、怎样判断能否继续。工具执行一次具体动作，如编译、测试或采样。角色定义描述预期行为，一次执行还要有宿主、输入、状态和输出记录。</p>
 <p><strong>Agent、Skill 与插件。</strong> Agent 根据目标和反馈决定下一步。Skill 描述一类工作的步骤、工具和检查条件。插件把完成某个场景所需的能力组织起来，接入相应的编码工具。</p>
 <p><strong>CAKE、CAKE-Bench 与 CANN-Bench。</strong> CAKE 是这里用作示例的协同智能体算子演进系统。CAKE-Bench 允许在工作流中定义评测任务。CANN-Bench 提供这次研究实际采用的算子题集与评分规则。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="术语、在这份报告中的含义"><table class="cols2"><thead><tr><th scope="col">术语</th><th scope="col">在这份报告中的含义</th></tr></thead>
