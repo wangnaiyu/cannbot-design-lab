@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>认识 CANNBot · CANNBot Design Lab</title>
-<meta name="description" content="从昇腾开发者手里的任务出发，了解 CANNBot 的场景插件、算子生成、设备调优、知识复用，以及六个仓库和不同产品入口的分工。">
+<meta name="description" content="从昇腾开发者手里的任务出发，了解 CANNBot 的场景插件、算子生成、设备调优、知识复用，以及六个协作仓库、生态分发和不同产品入口的分工。">
 <link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
 <script src="../../_shared/theme.js?v=d9894fa4c500"></script>
 <link rel="stylesheet" href="assets/report.css">
-<link rel="stylesheet" href="assets/deck.css">
+<link rel="stylesheet" href="assets/deck.css?v=b64378e8c403">
 <script defer src="assets/report.js"></script>
-<script defer src="assets/deck.js"></script>
+<script defer src="assets/deck.js?v=d6fda3bdd1f0"></script>
 </head>
 <body id="top">
-<a class="skip" href="#scope">跳到正文</a>
+<a class="skip" href="#engineering">跳到正文</a>
 <header class="bar">
 <nav class="pdl-shell pdl-shell--bar" aria-label="CANNBot Design Lab 导航">
   <div class="pdl-shell__row">
@@ -45,15 +45,15 @@
     </div>
   </div>
 </nav>
-<label class="mobile">目录<select id="jump"><option value="scope">01　业务范围与使用人群</option><option value="engineering">02　为什么需要 CANNBot</option><option value="system">03　六个仓库如何协作</option><option value="workflow">04　一次完整的算子开发</option><option value="modes">05　生成与演进两种模式</option><option value="loops">06　两层演进机制</option><option value="designs">07　四个核心设计</option><option value="examples">08　实测案例与结果</option><option value="limits">09　价值与局限</option><option value="experience">10　产品体验设计洞察</option><option value="pypto">11　PyPTO 与性能分析</option><option value="sources">12　来源与术语</option></select><a href="#top">回到顶部</a></label>
+<label class="mobile">目录<select id="jump"><option value="engineering">01　为什么需要 CANNBot</option><option value="scope">02　业务范围与使用人群</option><option value="system">03　仓库分工与工作流</option><option value="workflow">04　一次完整的算子开发</option><option value="modes">05　生成与演进两种模式</option><option value="loops">06　两层演进机制</option><option value="designs">07　四个核心设计</option><option value="examples">08　实测案例与结果</option><option value="limits">09　价值与局限</option><option value="experience">10　产品体验设计洞察</option><option value="pypto">11　PyPTO 与性能分析</option><option value="sources">12　来源与术语</option></select><a href="#top">回到顶部</a></label>
 <div id="meter" aria-hidden="true"></div></header>
 <main class="wrap">
 <header class="hero"><div>
 <div class="kicker">领域研究　/　昇腾开发工具</div>
 <h1>认识 CANNBot</h1>
 <p>CANNBot 帮助开发者在昇腾上开发算子、迁移模型和优化推理。从产品入口和仓库分工出发，以 CAKE 为例，看看智能体怎样把一项需求做成可交付的算子，再根据设备实测结果改进它。</p>
-<div class="meta">2026 年 12 月 5 日更新　·　仓库分析、研究案例与体验设计</div>
-<nav class="jump" aria-label="选读"><a href="#system">看系统架构 ↓</a><a href="#workflow">走一遍开发流程 ↓</a><a href="#examples">读实测案例 ↓</a></nav>
+<div class="meta">2026 年 12 月 7 日更新　·　仓库分析、研究案例与体验设计</div>
+<nav class="jump" aria-label="选读"><a href="#system">看系统架构 ↓</a><a href="#workflow">走一遍算子开发 ↓</a><a href="#mapping">对照论文与实现 ↓</a><a href="#examples">读实测案例 ↓</a></nav>
 </div><img src="assets/cover.svg" width="800" height="450" alt="从代码、数据分块到 NPU 执行的分层示意"></header>
 <div class="editions" role="tablist" aria-label="阅读版本" hidden>
   <button role="tab" id="reportTab" aria-selected="true" aria-controls="report">报告版</button>
@@ -66,7 +66,7 @@
       <aside class="deck-side" hidden aria-label="逐页导航"><div class="side-head"><b>逐页导航</b><button type="button" data-view="show" aria-label="收起导航">×</button></div><div class="thumb-list"></div></aside>
       <div class="side-grip" role="separator" tabindex="0" aria-label="调整导航宽度" aria-orientation="vertical" hidden></div>
       <div class="deck-stage" aria-roledescription="幻灯片放映" role="region" aria-label="认识 CANNBot" tabindex="-1"><div class="screen"><div class="film">
-<div class="slide split" data-key="scope" data-chapter="scope" data-target="scope" data-act="业务范围与使用人群">
+<div class="slide split" data-key="scope" data-chapter="engineering" data-target="engineering" data-act="业务背景">
         <div class="cover-composition">
           <div><h2>认识 CANNBot</h2><p>开发者可以在终端、IDE、Web 或适配的编码工具中提出任务。CANNBot 把昇腾领域知识、专业工具和执行流程交给智能体，帮助开发者实现算子、迁移模型和优化推理。</p><span class="cover-author">wangnaiyu</span></div>
           <img src="assets/deck-chip.svg" width="680" height="465" alt="从代码、数据分块到芯片执行">
@@ -74,9 +74,80 @@
 <aside class="speaker-notes" hidden>
 <p data-note="task">认识 CANNBot</p>
 <p data-note="opening-question">如果拿到一段能运行的模型代码，谁来把它做成可交付的昇腾算子？</p>
-<p data-note="talking-points">先用全景图定位用户入口，再用一条需求串起算子交付、四项设计、实测和产品体验。时间有限时，按 3 打开总览，重点讲第 2、3、9、10、13、19、23、25、27、31、34、35 页。</p>
+<p data-note="talking-points">先讲平台和助手的分工，再讲四个开发难点。有人追问时，点击相应的一行查看案例。直接翻页进入业务全景。短讲可按 3 打开总览，选讲第 2、3、4、5、10、11、14、20、24、26、28、32、35、36 页。</p>
 <p data-note="audience-question">算子只是 CANNBot 的一个业务切面。案例的数字来自 CAKE 研究。</p>
-<p data-note="transition">先从开发者每天打开的工具看起，再沿着一项任务找到背后的仓库。</p></aside>
+<p data-note="transition">先把模型放到昇腾上运行，看看开发者会接触哪些工具，CANNBot 在哪里帮忙。</p></aside>
+</div>
+<div class="slide background-page" data-key="platform" data-chapter="engineering" data-target="engineering" data-act="业务背景" data-content-ref="engineering" data-content-name="CANN 与 CANNBot" hidden>
+<h2>CANNBot 是面向昇腾 CANN 开发的一套<span class="story-brand">专业智能体系统</span>，是 CANN 社区的 Infra 智能体层</h2>
+<p class="premise">开发者在编码工具中选用 CANNBot 场景插件，赋能智能体领域知识与经验，协助开发者完成算子开发、模型迁移和性能优化等任务。</p>
+<div class="slide-body"><div class="platform-story">
+  <div class="story-boundary" aria-hidden="true" data-reveal="3"></div>
+  <div class="story-actors" data-reveal="2">
+    <div><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>开发者</b></div>
+    <div><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M2 7h20m-15 3 2 2-2 2m5 0h4"/></svg><b>编码工具</b><span>Claude Code、OpenCode、Codex 等</span></div>
+  </div>
+  <ol class="story-path" data-reveal="2" aria-label="开发者如何使用 CANNBot">
+    <li><span>提出需求</span></li>
+    <li><span>加载 CANNBot</span></li>
+    <li><span>调用接口、编译、运行、分析</span></li>
+    <li><span>返回结果</span></li>
+  </ol>
+  <div class="story-core">
+    <div class="story-plugin"><h3><span>CANNBot 场景插件</span><i class="title-leader" data-reveal="3" aria-hidden="true"></i></h3>
+<div class="cap cap-flow"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v6a3 3 0 0 0 3 3H14M10 6h5a3 3 0 0 1 3 3v3m-3-3 3 3 3-3"/></svg><b>工作流<small lang="en">Workflows</small></b><span>规定交接条件和失败后的回退步骤</span></div>
+<div class="cap cap-agent"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="4"/><path d="M12 3v3M8 12v1m8-1v1m-6 4h4"/></svg><b>专业智能体<small lang="en">Agents</small></b><span>理解任务目标，选择技能与工具，安排下一步</span>
+  <i class="row-leader" data-reveal="3" aria-hidden="true"><svg viewBox="0 0 57 64" preserveAspectRatio="none">
+    <path pathLength="1" d="M0 0 C29 0 21 64 57 64" stroke="currentColor" stroke-width="1.25" fill="none"/>
+  </svg></i>
+</div>
+<div class="cap cap-skill"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><b>专业技能<small lang="en">Skills</small></b><span>提供环境检查、算子调试和性能优化的方法</span>
+  <i class="row-leader" data-reveal="3" aria-hidden="true"><svg viewBox="0 0 57 168" preserveAspectRatio="none">
+    <path pathLength="1" d="M0 0 C29 0 21 168 57 168" stroke="currentColor" stroke-width="1.25" fill="none"/>
+  </svg></i>
+</div>
+<div class="cap cap-book"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg><b>领域知识<small lang="en">Knowledge</small></b><span>查阅开发经验、适用的接口与芯片限制</span></div>
+<div class="cap cap-terminal"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg><b>脚本与工具</b><span>运行测试，验证计算结果</span></div>
+    </div>
+    <div class="story-exchange"><span>调用接口与工具 ↓</span><span>↑ 读取运行结果</span></div>
+    <div class="story-cann"><h3>CANN 软件平台</h3>
+<div class="cap cap-api"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg><b>编程接口</b><span>描述计算，调用算子</span></div>
+<div class="cap cap-build"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10M7 4.5l10 5v5"/></svg><b>编程工具</b><span>把代码构建成可运行的产物</span></div>
+<div class="cap cap-run"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><b>运行环境</b><span>加载算子，调度设备执行</span></div>
+<div class="cap cap-perf"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M4 17v-5h4v5h3V7h4v10h3V3h3v14"/></svg><b>性能分析工具</b><span>查看耗时、搬运和等待</span></div>
+      <div class="story-npu"><svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><b>昇腾处理器（NPU）</b><span>执行模型中的计算，产生输出和运行数据</span></div>
+    </div>
+  </div>
+  <div class="story-examples" data-reveal="3">
+    <div class="scene-ex"><h3>面向一类开发任务的能力包</h3><ul><li><b>算子开发</b>场景</li><li><b>模型迁移</b>场景</li><li><b>推理优化</b>场景</li></ul></div>
+    <div class="agent-ex"><h3>执行任务的专业角色</h3><ul><li><span class="md-sheet" aria-hidden="true">.md</span><b>架构师</b><small lang="en">Agent</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>算子开发</b><small lang="en">Agent</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>性能调优</b><small lang="en">Agent</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>代码审查</b><small lang="en">Agent</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>验证</b><small lang="en">Agent</small></li></ul></div>
+    <div class="skill-ex"><h3>可复用的专业工作方法</h3><ul><li><span class="md-sheet" aria-hidden="true">.md</span><b>分块设计</b><small lang="en">Skill</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>精度验证</b><small lang="en">Skill</small></li><li><span class="md-sheet" aria-hidden="true">.md</span><b>性能数据采集</b><small lang="en">Skill</small></li></ul></div>
+  </div>
+</div></div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">从场景插件讲到开发者如何使用它，再解释插件、智能体和技能各自承担什么工作。</p>
+<p data-note="opening-question">开发者提出一个昇腾开发需求后，谁来决定下一步，又由谁执行计算？</p>
+<p data-note="talking-points">第一步，从下往上看。NPU 执行计算，CANN 提供接口和工具，场景插件把领域知识与开发方法交给智能体。第二步，沿左侧读。开发者在编码工具中选用 CANNBot 场景插件，赋能智能体领域知识与经验，协助开发者完成算子开发、模型迁移和性能优化等任务。第三步，看右侧。以算子开发为例，开发者按任务选插件，智能体分工协作。开发角色可以用分块设计技能，验证角色可以用精度验证技能。工作流规定交接条件，测试失败时可以回到相应步骤。</p>
+<p data-note="audience-question">右侧的角色和技能是举例。图中的 .md 表示可用 Markdown 文件描述角色和方法。实际执行还依赖编码工具、模型、脚本和目标环境。一个插件可以组织多个角色，同一技能也可以跨场景复用。</p>
+<p data-note="transition">有了通用编码工具，开发者为什么还需要懂昇腾的智能体？</p>
+</aside>
+</div>
+<div class="slide background-page" data-key="why-cannbot" data-chapter="engineering" data-target="why-specialist" data-act="业务背景" data-content-ref="why-specialist" data-content-name="为什么需要 CANNBot" hidden>
+<h2>为什么昇腾开发需要专门的智能体？</h2>
+<p class="premise">模型中的矩阵乘法等计算称为算子。要让一个算子在昇腾上算得准、跑得快，开发者需要解决四个问题。</p>
+<div class="slide-body"><div class="reason-map"><div class="reason-head"><span>开发者面对的困难</span><span>专门的智能体怎样帮忙</span></div><div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 31c-4-4-9-5-15-4V5c6-1 11 0 15 4 4-4 9-5 15-4v22c-6-1-11 0-15 4V9"/></svg><div><h3>实现受芯片和软件版本约束</h3><p>哪些接口能用？数据块能放进芯片的存储空间吗？</p></div><b aria-hidden="true">→</b><p>核对芯片和接口版本，给出可行方案及限制。</p><a class="reason-open" href="#deck-device-fit" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="实现受芯片和软件版本约束，查看分块示例">分块示例<span aria-hidden="true"> ›</span></a></div>
+<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 3 3 5-6m4 4h13M5 18l3 3 5-6m4 4h13M5 27l3 3 5-6m4 4h13"/></svg><div><h3>交付跨越多个工程环节</h3><p>从写好代码到安装、调用和验收，出错该查哪一步？</p></div><b aria-hidden="true">→</b><p>分步执行并保存结果，定位出错的环节。</p><a class="reason-open" href="#deck-engineering" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="交付跨越多个工程环节，查看十二项任务">十二项任务<span aria-hidden="true"> ›</span></a></div>
+<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a13 13 0 0 1 22-7l3 4m0-9v9h-9M31 20a13 13 0 0 1-22 7l-3-4m0 9v-9h9"/></svg><div><h3>性能取舍需要设备反馈</h3><p>一个算子耗时减半，整个模型能快多少？</p></div><b aria-hidden="true">→</b><p>在设备上定位瓶颈，复测精度和整体耗时。</p><a class="reason-open" href="#deck-operator-cost" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="性能取舍需要设备反馈，查看耗时对比">耗时对比<span aria-hidden="true"> ›</span></a></div>
+<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a13 13 0 1 1 2 11M5 6v9h9M18 10v9l6 3"/></svg><div><h3>经验有适用条件</h3><p>换了芯片、输入形状或编译器，原方案还管用吗？</p></div><b aria-hidden="true">→</b><p>记录成败条件，方便下次查找和复验。</p><a class="reason-open" href="#deck-failure-memory" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="经验有适用条件，查看跨设备案例">跨设备案例<span aria-hidden="true"> ›</span></a></div>
+</div><div class="callout"><strong>CANNBot 用场景插件组织这些工作。</strong> 开发者可以据此检查哪一版能用、为什么更快、哪些条件下还需要重测。</div></div>
+<div class="credit">业务背景　·　插件能力和设备支持需按版本核对</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">为什么昇腾开发需要专门的智能体？</p>
+<p data-note="opening-question">如果开发者已经有通用编码工具，还需要补上什么？</p>
+<p data-note="talking-points">从左到右讲每一行。有人追问时，点击对应行展开案例。工程旅程可以按阶段选讲。按 Esc 返回本页，向右翻页进入业务范围。</p>
+<p data-note="audience-question">这是对领域需求和支持方式的归纳。各插件的实现深度与可用范围不同。</p>
+<p data-note="transition">接下来看业务范围与使用人群。先在全景图里找到开发者熟悉的入口，再看这些任务由哪些仓库支持。</p>
+</aside>
 </div>
 <div class="slide" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
 <h2>CANNBot 全景图</h2>
@@ -210,26 +281,7 @@
 <p data-note="opening-question">在 IDE 和终端发起相似任务，执行流程一定一样吗？</p>
 <p data-note="talking-points">把界面、场景插件、实际运行环境分开讲。举例说，工作台可以连远端 Linux 环境，界面所在的机器未必承担设备测试。</p>
 <p data-note="audience-question">设计稿不能证明已经上线，也不能证明跨端状态同步。</p>
-<p data-note="transition">无论从哪一端进入，工程仍然要过同样的验收关。</p></aside>
-</div>
-<div class="slide" data-key="engineering" data-chapter="engineering" data-target="engineering-2" data-act="业务范围与使用人群" hidden>
-<h2>一次算子交付，至少要回答四组工程问题</h2>
-<p class="premise">通用模型可能缺少 AscendC、硬件和工具链经验。即便生成了外观合理的代码，开发者仍需逐项验证。下面把十二项工作按验收目的放在一起。</p>
-
-<div class="slide-body"><ol class="track"><li>定义正确答案</li><li>把算法落到芯片上</li><li>交给工程实际调用</li><li>根据实测决定是否交付</li></ol>
-<table><thead>
-<tr><th>要回答的问题</th><th>具体工程任务</th><th>留下什么供下一步检查</th></tr></thead><tbody>
-<tr><td>01　究竟算什么？</td><td>理解公式、形状、数据类型和边界。建立 PyTorch 参考实现及测试输入。</td><td>规格、参考输出、允许误差</td></tr>
-<tr><td>02　如何高效执行？</td><td>选择技术路线，制定分块策略，编写设备侧计算、搬运和同步逻辑。</td><td>主机侧分块方案、设备侧核函数</td></tr>
-<tr><td>03　其他人能用吗？</td><td>构建工程与接口，编译、打包和安装，实际调用并核对功能与精度。</td><td>安装包、调用示例、逐用例验证结果</td></tr>
-<tr><td>04　还要改哪里？</td><td>采集性能数据，分析瓶颈，迭代优化并回归验证，交付版本并记录经验。</td><td>可比较的耗时、改动原因、最终版本与限制</td></tr></tbody></table></div>
-<div class="credit">算子工程任务 · 对应报告第 2 章的十二项工作</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">一次算子交付，至少要回答四组工程问题</p>
-<p data-note="opening-question">一次编译成功，能回答表中几个问题？</p>
-<p data-note="talking-points">用分块举例。片上存储有限，需要把大输入拆成小块，并安排计算与搬运。拆得过细会增加调度开销，过大又可能放不下。</p>
-<p data-note="audience-question">这四组按验收目的归类。真实流程会在失败时回到前面的步骤。</p>
-<p data-note="transition">这些工作分别由哪些仓库支持？</p></aside>
+<p data-note="transition">同一项任务可以从不同工具发起。接下来沿着工作流，看看各仓库分别提供什么能力。</p></aside>
 </div>
 <div class="slide" data-key="system" data-chapter="system" data-target="system" data-act="业务范围与使用人群" hidden>
 <h2>五个 CANNBot 仓库组织开发，CANN-Bench 提供评测</h2>
@@ -554,7 +606,7 @@
 <tr><td>技能从哪里来？</td><td>插件声明中的共享技能列表为空，目录本身随附技能。单查独立技能仓会遗漏实现。</td><td>打开具体 Agent 定义与技能文件，核对安装后的内容。</td></tr>
 <tr><td>路线是否全部可用？</td><td>研究展示多条生成路线。社区插件的标准生成 Agent 写明 Vector 范围。</td><td>按任务类型、芯片和实装版本验证可用路线。</td></tr>
 <tr><td>哪些经验能影响以后？</td><td>公开仓库有知识检索和运行观测能力。</td><td>继续查来源、审核、回写和后续命中记录，才能确认跨任务效果。</td></tr></tbody></table><div class="callout">复查一次运行时，同时记录应用仓提交、依赖来源、安装版本和运行环境。只看仓库今天的默认分支，无法重建当时的行为。</div></div>
-<div class="credit">应用仓 6e3bfdd7 · 社区插件说明、Agent 定义与依赖声明</div>
+<div class="credit">应用仓 fdb5a9e6 · 社区插件说明、Agent 定义与依赖声明</div>
 <aside class="speaker-notes" hidden>
 <p data-note="task">从研究机制追到仓库，要检查具体插件和版本</p>
 <p data-note="opening-question">看到论文中的能力，怎样判断今天能否用到？</p>
@@ -791,7 +843,7 @@
 <tr><th>问题</th><th>优先阅读</th><th>重点核对</th></tr></thead><tbody>
 <tr><td>系统如何工作？</td><td><a href="https://arxiv.org/abs/2610.31034v1" target="_blank" rel="noopener">CANNBot-CAKE · arXiv v1 ↗</a>，Deng Pan、Xue-Jian Gao 等，2026 年 10 月</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">图 1</a> 看架构，<a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">图 2</a> 看路由，<a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">图 4</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">图 5</a> 看性能判断与搜索。</td></tr>
 <tr><td>实验支持什么？</td><td>同一预印本的<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 与实验章节。对照 CANN-Bench 第一季归档。</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 跟踪单个算子的多轮试验，<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 比较不同难度。先看设备、题集、版本和分母。</td></tr>
-<tr><td>当前仓库有什么？</td><td><a href="#repo-sources">报告中的仓库版本与文件入口</a>，2026 年 12 月 5 日核对</td><td>从应用仓找到插件，再看技能、知识、编程工具、观测和评测的具体提交。</td></tr>
+<tr><td>当前仓库有什么？</td><td><a href="#repo-sources">报告中的仓库版本与文件入口</a>，2026 年 12 月 7 日核对</td><td>从应用仓找到插件，再看技能、知识、编程工具、观测和评测的具体提交。</td></tr>
 <tr><td>用户实际看到什么？</td><td><a href="#product-sources">产品与使用人群依据</a>、<a href="#glossary">术语速查</a>及相应版本的操作记录</td><td>区分界面设计、文档说明和真实运行。报告未逐端实测，也未复跑 NPU 实验。</td></tr></tbody></table><div class="callout">六幅英文插图取自上述 CAKE 预印本。中文流程、对照图和讲解示例依据报告整理。实验结果保留原研究的比较条件。</div></div>
 <div class="credit">CANNBot Design Lab · 研究资料与术语</div>
 <aside class="speaker-notes" hidden>
@@ -805,6 +857,128 @@
       <aside class="talk-notes" hidden aria-label="本页讲解备注"><div class="side-head"><b>讲解备注</b><button type="button" aria-label="收起备注">×</button></div><div class="note-copy"></div></aside>
       <div class="overview" hidden role="region" aria-label="全部演示页" tabindex="-1"></div>
     </div>
+    <dialog id="detailDialog" aria-labelledby="detailTitle">
+      <div class="detail-bar">
+        <strong id="detailTitle"></strong>
+        <button type="button" id="detailNotes" aria-pressed="false" title="讲解备注（N，投屏时观众也可见）">备注</button>
+        <button type="button" id="detailClose" title="返回痛点汇总（Esc）" autofocus>返回汇总 ×</button>
+      </div>
+      <nav class="detail-steps" aria-label="选择工程旅程阶段" hidden></nav>
+      <div class="detail-viewport">
+        <div class="detail-pages">
+<div class="detail-group" hidden>
+<div class="slide background-page" data-key="device-fit" data-chapter="engineering" data-target="engineering-1" data-act="业务背景" data-content-ref="engineering-1" data-content-name="分块与芯片执行" hidden>
+<h2>同一个算子，分块和调度方式会改变运行时间</h2>
+<p class="premise">主机侧决定数据怎么分块、交给哪些核心。设备侧的核函数负责搬运和计算。通用模型给出的写法，还要对照目标芯片的接口、存储和调度限制。</p>
+<div class="slide-body"><div class="core-demo"><div><h3>分配不均，所有工作要等最忙的核心完成</h3><div class="core-line"><span>核 1</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="core-line"><span>核 2</span><div><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><div class="core-line"><span>核 3</span><div><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><div class="core-line"><span>核 4</span><div><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><p>4 个核心共处理 12 块数据。其他核心做完时，核 1 还有 4 块。</p></div><div><h3>重新分配，让四个核心同时完成</h3><div class="core-line"><span>核 1</span><div><i></i><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><div class="core-line"><span>核 2</span><div><i></i><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><div class="core-line"><span>核 3</span><div><i></i><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><div class="core-line"><span>核 4</span><div><i></i><i></i><i></i><i class="idle"></i><i class="idle"></i><i class="idle"></i></div></div><p>如果每块耗时相同，平均分配后，完成时间从 6 个时间单位缩短到 3 个。</p></div></div>
+<div class="core-legend"><i></i>计算一块数据 <i class="idle"></i>空闲或已经完成 <span>时间向右推进 →</span></div>
+<div class="callout"><strong>选分块方案还要看芯片。</strong> 块太大可能放不进片上存储，块太小又会增加搬运和指令开销。智能体需要查平台资料、调用编译工具，再用设备数据检验分块方案。</div></div>
+<div class="credit">多核调度示意　·　假设各块独立、耗时相同，忽略额外调度开销　·　报告第 1 章</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">同一个算子，分块和调度方式会改变运行时间</p>
+<p data-note="opening-question">公式和数据量都没有变，为什么换一种分法可能更快？</p>
+<p data-note="talking-points">逐行看同一核心的工作量。这个理想例子只隔离了负载不均的问题。实际还要看分块大小、访问模式和同步。</p>
+<p data-note="audience-question">图中差异不能用来预测实际加速比。CAKE 论文也只把公开经验相对有限列为通用模型表现差异的一种可能解释。</p>
+<p data-note="transition">返回汇总。如果听众追问分块前后还要做什么，可以打开十二项工程任务。</p>
+</aside>
+</div>
+</div>
+<div class="detail-group" hidden>
+<div class="slide background-page" data-step="任务总览" data-key="engineering" data-chapter="engineering" data-target="engineering-2" data-act="业务背景" data-content-ref="engineering-2" data-content-name="十二项工程任务" hidden>
+<h2>从一个公式到可交付的算子，开发者要完成十二项工作</h2>
+<p class="premise">以开发一个自定义算子为例。开发者先定义正确答案，再把实现接进工程，最后根据设备结果决定交付哪一版。</p>
+<div class="slide-body"><div class="journey-all"><div><h3>确定规格和方案</h3><p>先约定怎样算对，选出能在目标芯片上运行的方案。</p><ol><li><b>01</b>理解算子需求</li><li><b>02</b>建立参考实现</li><li><b>03</b>选择技术路线</li><li><b>04</b>制定数据分块策略</li></ol></div><div><h3>实现并验证算子</h3><p>从源码做到可调用的安装包，逐例核对结果。</p><ol><li><b>05</b>编写算子代码</li><li><b>06</b>构建算子工程</li><li><b>07</b>编译、打包与安装</li><li><b>08</b>验证功能与精度</li></ol></div><div><h3>调优、回归与交付</h3><p>用设备数据决定改哪里，把有效版本和限制交给下一位开发者。</p><ol><li><b>09</b>采集性能数据</li><li><b>10</b>分析性能瓶颈</li><li><b>11</b>迭代优化与回归验证</li><li><b>12</b>交付与经验沉淀</li></ol></div></div><div class="callout"><strong>出错时可以回到前面的环节。</strong> 第 8 步发现尾部算错，可能要回到第 4 步检查分块。第 11 步只要改了实现，就要重新构建并核对精度。</div></div>
+<div class="credit">算子开发旅程　·　根据报告第 1 章归纳，具体插件可以合并步骤或从已有产物开始</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">从一个公式到可交付的算子，开发者要完成十二项工作</p>
+<p data-note="opening-question">如果已经生成了核函数，离交付还有多远？</p>
+<p data-note="talking-points">先沿三列从左到右读，每列从上往下看四步。请听众找出第一次能够检查真实安装包的位置。</p>
+<p data-note="audience-question">这是一条典型任务路径。它概括交付责任，没有规定每个插件都要串行运行十二次。</p>
+<p data-note="transition">用一个很小的例子走一遍。假设我们要交付一个求绝对值的算子。</p>
+</aside>
+</div>
+<div class="slide background-page" data-step="01–04 规格与方案" data-key="journey-spec" data-chapter="engineering" data-target="engineering-2" data-act="业务背景" data-content-ref="engineering-2" data-content-name="十二项工程任务" hidden>
+<h2>动手写代码前，先约定怎么算对、怎样分块</h2>
+<p class="premise">假设开发者要实现逐元素求绝对值的 Abs 算子，输入和输出都是 float16。即使公式只有一行，仍要说清支持哪些输入。</p>
+<div class="slide-body"><div class="journey-detail"><div class="journey-steps"><div class="journey-labels" aria-hidden="true"><span>工程环节</span><span>开发者做什么</span><span>要解决的问题</span><span>交给下一步</span></div><div class="journey-step"><h3><b>01</b>理解算子需求</h3><p><small>开发者做什么</small>写清公式、输入输出的形状和类型，约定参数与误差。</p><p class="journey-question"><small>要解决的问题</small>边界输入算不算在支持范围内？</p><p><small>交给下一步</small>算子规格与边界清单</p></div><div class="journey-step"><h3><b>02</b>建立参考实现</h3><p><small>开发者做什么</small>用 PyTorch 等写出参照，准备常规和边界输入，保存期望输出。</p><p class="journey-question"><small>要解决的问题</small>用哪些结果判断新实现算得对不对？</p><p><small>交给下一步</small>参考代码、输入与标准输出</p></div><div class="journey-step"><h3><b>03</b>选择技术路线</h3><p><small>开发者做什么</small>核对芯片、接口和算子特征，筛选可用的编程方式。</p><p class="journey-question"><small>要解决的问题</small>哪些路线能运行，又能接入现有工程？</p><p><small>交给下一步</small>选定路线、理由和限制</p></div><div class="journey-step"><h3><b>04</b>制定数据分块策略</h3><p><small>开发者做什么</small>估算片上空间，安排每个核心处理哪些块、何时搬运。</p><p class="journey-question"><small>要解决的问题</small>最后一块不足整块时，怎样避免漏算或越界？</p><p><small>交给下一步</small>分块方案与尾块处理规则</p></div></div></div><div class="callout"><strong>把一个容易漏掉的输入写进用例。</strong> 假设每块处理 32 个元素，长度为 33 的输入会多出一个尾块。让最后一个值为 −3，期望输出就是 3。</div></div>
+<div class="credit">算子开发旅程　·　Abs 为教学示例，按报告第 1 章的工程任务推演</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">动手写代码前，先约定怎么算对、怎样分块</p>
+<p data-note="opening-question">只写“实现绝对值”还缺哪些条件？</p>
+<p data-note="talking-points">先看下方的第 33 个元素，再回到四步。规格要允许这种长度，参照要给出结果，分块方案还要能处理它。</p>
+<p data-note="audience-question">32 只是方便解释的示例块长，真实取值要看设备、类型和存储。</p>
+<p data-note="transition">有了参照和方案，怎样证明工程实际调用了正确的实现？</p>
+</aside>
+</div>
+<div class="slide background-page" data-step="05–08 实现与验证" data-key="journey-build" data-chapter="engineering" data-target="engineering-2" data-act="业务背景" data-content-ref="engineering-2" data-content-name="十二项工程任务" hidden>
+<h2>把算子装进目标环境，逐例检查实际调用的版本</h2>
+<p class="premise">继续看长度为 33 的输入。即使编译成功，也要确认实际加载了哪一版，再检查最后一个元素是否按预期写回。</p>
+<div class="slide-body"><div class="journey-detail"><div class="journey-steps"><div class="journey-labels" aria-hidden="true"><span>工程环节</span><span>开发者做什么</span><span>要解决的问题</span><span>交给下一步</span></div><div class="journey-step"><h3><b>05</b>编写算子代码</h3><p><small>开发者做什么</small>实现设备侧计算、数据搬运和同步，按分块方案处理尾部。</p><p class="journey-question"><small>要解决的问题</small>各核心能否读到正确的数据，写回完整结果？</p><p><small>交给下一步</small>设备代码与主机侧分块逻辑</p></div><div class="journey-step"><h3><b>06</b>构建算子工程</h3><p><small>开发者做什么</small>组织源码、接口定义、构建配置和调用示例。</p><p class="journey-question"><small>要解决的问题</small>另一位工程师能按同样的参数构建和调用吗？</p><p><small>交给下一步</small>工程目录与构建入口</p></div><div class="journey-step"><h3><b>07</b>编译、打包与安装</h3><p><small>开发者做什么</small>构建自定义算子包，在目标环境安装，通过 Python 等接口调用。</p><p class="journey-question"><small>要解决的问题</small>应用实际加载的是刚构建的版本吗？</p><p><small>交给下一步</small>安装包、构建日志与加载路径</p></div><div class="journey-step"><h3><b>08</b>验证功能与精度</h3><p><small>开发者做什么</small>用多组形状和类型逐例对照参考输出，保存失败输入。</p><p class="journey-question"><small>要解决的问题</small>常规输入和边界输入都在允许误差内吗？</p><p><small>交给下一步</small>逐例精度结果与复现条件</p></div></div></div><div class="callout"><strong>如果末项仍为 −3，先保留失败输入。</strong> 加载了旧包就回到第 7 步。若加载正确，再核查第 4、5 步的尾块范围与写回逻辑。修复后重跑全部用例。</div></div>
+<div class="credit">算子开发旅程　·　Abs 为教学示例，按报告第 1 章的工程任务推演</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">把算子装进目标环境，逐例检查实际调用的版本</p>
+<p data-note="opening-question">如果代码已经改对，结果为什么还可能是旧的？</p>
+<p data-note="talking-points">沿安装记录定位二进制，再沿测试报告找到出错的输入。只有把二者对齐，才能决定先查安装还是先查代码。</p>
+<p data-note="audience-question">这里的失败是假设。末项错误只能缩小排查范围，不能直接证明分块有问题。</p>
+<p data-note="transition">当每个用例都算对了，下一轮优化值得做吗？</p>
+</aside>
+</div>
+<div class="slide background-page" data-step="09–12 调优与交付" data-key="journey-tune" data-chapter="engineering" data-target="engineering-2" data-act="业务背景" data-content-ref="engineering-2" data-content-name="十二项工程任务" hidden>
+<h2>决定保留哪一版，要同时看精度、耗时和适用条件</h2>
+<p class="premise">假设 Abs 已通过精度检查。开发者准备换一种分块方式，减少大输入的搬运开销，同时还要照顾带尾块的小输入。</p>
+<div class="slide-body"><div class="journey-detail"><div class="journey-steps"><div class="journey-labels" aria-hidden="true"><span>工程环节</span><span>开发者做什么</span><span>要解决的问题</span><span>交给下一步</span></div><div class="journey-step"><h3><b>09</b>采集性能数据</h3><p><small>开发者做什么</small>固定设备、输入和基线，测量耗时，采集计算与搬运时间线。</p><p class="journey-question"><small>要解决的问题</small>计时从哪里开始？包含调用开销吗？</p><p><small>交给下一步</small>计时口径、基线与设备记录</p></div><div class="journey-step"><h3><b>10</b>分析性能瓶颈</h3><p><small>开发者做什么</small>对照各核心活动，区分计算、搬运、指令开销和同步等待。</p><p class="journey-question"><small>要解决的问题</small>哪段等待拖长了总时间？先改哪里最有把握？</p><p><small>交给下一步</small>瓶颈证据与待测假设</p></div><div class="journey-step"><h3><b>11</b>迭代优化与回归验证</h3><p><small>开发者做什么</small>修改分块或调度，重新编译，逐例复测精度和耗时。</p><p class="journey-question"><small>要解决的问题</small>提速是否稳定？其他输入有无退化？值得再试吗？</p><p><small>交给下一步</small>候选对照、保留或回退理由</p></div><div class="journey-step"><h3><b>12</b>交付与经验沉淀</h3><p><small>开发者做什么</small>保存代码、安装包、复测方法和报告，记录失败方案与适用条件。</p><p class="journey-question"><small>要解决的问题</small>换一个人或一台设备，能复现并判断能否复用吗？</p><p><small>交给下一步</small>交付版本、环境与已知限制</p></div></div></div><div class="callout"><strong>如果大输入变快，小输入反而变慢，</strong>先核对两类输入的使用频率和验收要求。可以按形状分别选择方案，也可以回退。把取舍和未覆盖的输入写进交付记录。</div></div>
+<div class="credit">算子开发旅程　·　Abs 为教学示例，按报告第 1 章的工程任务推演</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">决定保留哪一版，要同时看精度、耗时和适用条件</p>
+<p data-note="opening-question">平均时间缩短了，是否就该替换旧版？</p>
+<p data-note="talking-points">看每组输入的精度与耗时。若决定按形状分流，还要覆盖路径切换的边界，再回到模型中验证。</p>
+<p data-note="audience-question">优化可以在预算耗尽、达到目标或没有可靠收益时结束，停止原因要和验收结论分开。</p>
+<p data-note="transition">返回汇总。若要讨论换设备后如何复验，可以打开跨设备案例。</p>
+</aside>
+</div>
+</div>
+<div class="detail-group" hidden>
+<div class="slide background-page" data-key="operator-cost" data-chapter="engineering" data-target="why-operators" data-act="业务背景" data-content-ref="why-operators" data-content-name="算子与模型耗时" hidden>
+<h2>一个算子耗时减半，整次推理能省多少时间？</h2>
+<p class="premise">模型会反复执行矩阵乘法、归一化等计算。每一种有明确输入、输出和计算规则的操作都可以看作一个算子。</p>
+<div class="slide-body"><div class="time-example"><div class="time-heading"><h3>假设一次推理原来需要 200 μs</h3><span>各段串行，只有紫色部分发生变化</span></div>
+<div class="time-row"><b>原实现</b><div><span class="work" style="width:50%">目标算子　100 μs</span><span style="width:50%">其余计算　100 μs</span></div><strong>200 μs</strong></div>
+<div class="time-row"><b>优化后</b><div><span class="work" style="width:25%">50 μs</span><span style="width:50%">其余计算　100 μs</span><span class="saved" style="width:25%">省下 50 μs</span></div><strong>150 μs</strong></div>
+<div class="time-read"><div><b>50%</b><p>目标算子的耗时降幅</p></div><div><b>25%</b><p>整次推理的耗时降幅</p></div><p>先在目标设备上找出耗时多、调用频繁的计算。改完后，用相同输入复测整个模型。如果计算与通信重叠，局部节省的时间可能不会全部反映在响应速度上。</p></div></div></div>
+<div class="credit">算术示例　·　使用同一计时范围，数值仅用于解释局部与整体的关系</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">一个算子耗时减半，整次推理能省多少时间？</p>
+<p data-note="opening-question">如果一个算子从 100 微秒降到 50 微秒，整次推理也会减半吗？</p>
+<p data-note="talking-points">沿同一时间轴看两条带。其余计算保持不变，省下的 50 微秒只占原来总耗时的四分之一。</p>
+<p data-note="audience-question">真实模型可能并行执行。若节省的时间本来就和其他工作重叠，最终收益可能更小。</p>
+<p data-note="transition">回到汇总。判断一次调优是否值得保留，需要在目标设备上分别核对算子耗时和整次推理耗时。</p>
+</aside>
+</div>
+</div>
+<div class="detail-group" hidden>
+<div class="slide background-page" data-key="failure-memory" data-chapter="engineering" data-target="engineering-6" data-act="业务背景" data-content-ref="engineering-6" data-content-name="为什么还要保存失败经验" hidden>
+<h2>换一台芯片，原先通过的版本也可能出错</h2>
+<p class="premise">CAKE 论文记录了一次 EngramGateFusion 算子交付。开发设备和正式验收设备的核心数不同，原来没有暴露的内存布局问题影响了验收。</p>
+<div class="slide-body"><div class="handoff"><div><small>开发　·　Ascend 910B2</small><h3>48 个向量核</h3><p>团队在这台设备上逐轮比较候选。第 19 轮已经显著缩短了设备耗时。</p></div>
+<div class="fault"><small>首次正式验收　·　Ascend 910C</small><h3>20 例中有 12 例失败</h3><p>目标设备有 40 个向量核。主机侧估算的片上缓冲区布局与设备代码实际使用的布局不一致。</p></div>
+<div><small>第 20 轮　·　修复后复验</small><h3>20 例全部通过</h3><p>两侧改用同一份头文件推导布局。团队重新打包，在正式验收设备上逐例检查。</p></div></div>
+<div class="reuse-strip"><strong>给下一次开发留下什么？</strong><p>把芯片型号、分块条件、失败输入和修复版本一起保存。下一位开发者遇到跨设备差异时，就知道可以先核对两侧的内存布局。</p></div></div>
+<div class="credit">CAKE 论文 §4.4、图 6　·　数字来自作者实验，保存与复查建议由本报告归纳</div>
+<aside class="speaker-notes" hidden>
+<p data-note="task">换一台芯片，原先通过的版本也可能出错</p>
+<p data-note="opening-question">只给下一位开发者一份最终源码，他能知道为什么要共用这份头文件吗？</p>
+<p data-note="talking-points">从首次正式验收的失败讲起，回看两个环境的区别，再解释修复怎样消除两套计算不一致的风险。</p>
+<p data-note="audience-question">核心数变化只是环境差异。论文定位的具体问题是两侧布局不一致。跨任务自动复用的效果还需独立验证。</p>
+<p data-note="transition">返回四个难点。这个例子说明为什么要同时保存失败条件和复验结果。</p>
+</aside>
+</div>
+</div>
+        </div>
+        <div class="detail-notes note-copy" hidden></div>
+      </div>
+      <div class="detail-foot"><a id="detailRead">阅读报告原文</a></div>
+    </dialog>
+    <button id="portraitMode" type="button" aria-pressed="false">竖屏阅读</button>
     <div class="deck-controls" role="group" aria-label="演示操作">
       <div class="deck-tools deck-tools-start">
       <button type="button" id="allSlides" aria-label="总览" title="总览（3）" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg></button>
@@ -824,7 +998,7 @@
           <path class="leave" d="M3 8h5V3m9 5h-5V3M3 12h5v5m9-5h-5v5"/>
         </svg>
       </button>
-      <a id="readChapter" href="#scope">回到报告版</a>
+      <a id="readChapter" href="#engineering">回到报告版</a>
       </div>
       <button id="moreDeck" type="button" aria-label="更多演示操作" aria-expanded="false">···</button>
     </div>
@@ -833,9 +1007,9 @@
 
 <div class="layout" id="report" role="tabpanel" aria-labelledby="reportTab">
 <nav class="toc" aria-label="报告目录"><strong>报告目录</strong>
-<a data-section href="#scope"><span>01</span>业务范围与使用人群</a>
-<a data-section href="#engineering"><span>02</span>为什么需要 CANNBot</a>
-<a data-section href="#system"><span>03</span>六个仓库如何协作</a>
+<a data-section href="#engineering"><span>01</span>为什么需要 CANNBot</a>
+<a data-section href="#scope"><span>02</span>业务范围与使用人群</a>
+<a data-section href="#system"><span>03</span>仓库分工与工作流</a>
 <a data-section href="#workflow"><span>04</span>一次完整的算子开发</a>
 <a data-section href="#modes"><span>05</span>生成与演进两种模式</a>
 <a data-section href="#loops"><span>06</span>两层演进机制</a>
@@ -847,53 +1021,18 @@
 <a data-section href="#sources"><span>12</span>来源与术语</a>
 <a class="up" href="#top">↑　回到顶部</a></nav>
 <article>
-<!-- 01 业务范围与使用人群 -->
-<section id="scope">
-<div class="num">01</div>
-<h2>CANNBot 能做什么，谁会用到它？</h2>
-<p class="lead">一位模型工程师想把推理服务迁到昇腾，一位算子开发者想让其中一段计算跑得更快，另一位工具维护者想知道智能体为什么反复在编译阶段失败。他们都可能用到 CANNBot，但接触的是不同部分。</p>
-<p>语言模型在回答一个问题时，要反复做矩阵乘法、归一化等计算。这些有明确输入、输出和计算规则的操作称为<strong>算子</strong>。让一个算子算得对、跑得快，是优化整个模型的一部分。</p>
-<p>CANN 是昇腾 AI 处理器的软件平台。开发者要把模型部署到昇腾神经网络处理器（NPU）上，通常会接触编程接口、编译工具、运行环境和性能分析工具。<strong>CANNBot 把这些领域知识与操作组织成编码智能体可以执行的任务。</strong> 开发者可以在适配的编码工具中使用相应的场景插件。</p>
-<p>这里的 Agent 指能够理解目标、调用工具并根据结果决定下一步行动的智能体。一个 Skill（技能）描述一项专业工作怎么做。插件则把完成某类任务所需的 Agent、技能、脚本和执行规则组织起来。具体组合随插件而异。</p>
-<p>从业务上看，CANNBot 覆盖算子开发与调优、模型迁移与推理优化，也延伸到图编译、通信和运行时等 CANN 开发场景。图编译会把一组相互依赖的计算放在一起安排，运行时负责让这些工作在实际设备上执行。不同场景需要不同的工具、交付物和验收方式。</p>
-<h3 id="audiences">从仓库看，谁在构建和复用这些能力？</h3>
-<p>仓库保存代码、技能、知识和评测方法。直接查阅或修改它们的，通常是需要接入工作流、开发算子、维护工具或评价效果的人。下表按工作任务归纳典型使用者。同一位工程师可以同时承担几种角色。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="仓库、主要作用、谁会直接用到"><table class="cols3"><thead><tr><th scope="col">仓库</th><th scope="col">主要作用</th><th scope="col">谁会直接用到</th></tr></thead>
-<tbody><tr><th scope="row"><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">cannbot</a></th><td>把 Agent、技能、脚本和检查步骤组织成场景插件，提供安装与调用入口。</td><td>要选择或集成工作流的工程师，以及开发、维护插件的人。</td></tr>
-<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/docs/feature-list.md">cannbot-skills</a></th><td>保存可复用的专业技能、操作说明、脚本和模板。</td><td>需要组合现有能力的 Agent 开发者，以及把专业经验写成技能的领域专家。</td></tr>
-<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-knowledge/blob/c234ad30cf08391830e7f5e6dd09522f89f5cfec/knowledge/index.md">cannbot-knowledge</a></th><td>组织 CANN 编程模型、接口、调优和排障知识，供人查阅、供 Agent 检索。</td><td>查接口和排查问题的开发者，以及维护知识卡、核对版本的专家。</td></tr>
-<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-dsl/blob/4a257de95e7fcff09d4432504a9c89f64dd10c16/docs/zh/guide/overview.md">cannbot-dsl</a></th><td>提供面向算子实现的领域特定语言（DSL），表达分块、数据搬运和计算。</td><td>编写算子、研究实现策略或维护代码生成工具的人。</td></tr>
-<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/README-zh.md">cannbot-sentry</a></th><td>观察 Agent 会话和工具调用，采集运行上下文，审计流程并评估效果。</td><td>排查执行问题的工程师、技能维护者和关注质量与成本的团队。</td></tr>
-<tr><th scope="row"><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/spec/benchmark_spec.md">cann-bench</a></th><td>提供算子题集、测试用例和评分规则，检查编译、精度与性能。</td><td>需要可比较结果的算子开发者、评测人员和研究者。</td></tr></tbody></table></div>
-<p>前五个是以 CANNBot 命名的仓库。第六个 CANN-Bench 为算子提供评测依据。另有昇腾生态的 <a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">agent-skills</a> 负责技能收录与分发，方便寻找已有能力。各仓的版本、文件入口和依赖关系见<a href="#repo-sources">来源与术语</a>。</p>
-<h3 id="products">从产品看，开发者在哪里使用这些能力？</h3>
-<p>日常使用者通常从工作界面进入。有人长时间留在终端，有人需要对照工程文件逐行审改，也有人需要在浏览器里跟进多个任务。下面把项目中的三种产品设计与仓库文档中已有的接入方式放在一起，分别注明依据。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="产品形态或接入方式、适合的使用者、典型工作与依据"><table class="cols3"><thead><tr><th scope="col">产品形态或接入方式</th><th scope="col">适合的使用者</th><th scope="col">典型工作与依据</th></tr></thead>
-<tbody><tr><th scope="row">CLI 终端工作台</th><td>习惯命令行、键盘操作，需要同时跟进多个 Agent 会话的开发者。</td><td>按自定义分组或 Agent 查看会话，预览输出，在输入、运行和等待处理的任务之间切换。依据为终端设计稿和本站 <a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#overview">CLI 设计模式</a>。</td></tr>
-<tr><th scope="row">IDE 插件</th><td>在集成开发环境中写代码、查接口、审改算子文档的工程师和文档维护者。</td><td>结合当前工程对话、确认 Agent 任务、查看 API 推荐、生成或质检文档，并对照差异审查增量修改。依据为 IDE 场景设计稿。</td></tr>
-<tr><th scope="row">Web 工作界面</th><td>需要连接开发环境、跨项目跟进任务，或管理重复工作的开发者和任务负责人。</td><td>查看主 Agent 与子 Agent 的进度、回答和变更，管理技能、插件与定时任务。依据为 Web 设计稿。这里的团队可以指 Agent 编组。</td></tr>
-<tr><th scope="row">已有编码工具中的插件与技能</th><td>希望沿用熟悉的编码工具和现有工程的开发者，以及负责环境配置的集成人员。</td><td>根据任务安装场景插件。统一安装器列出 OpenCode、Codex、Claude Code、TRAE、DSH 和 CodeArts。每个插件支持的工具需单独核对。依据为<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/script/docs/cannbot-workflows.md">工作流安装说明</a>。</td></tr>
-<tr><th scope="row">DeepSeek Harness 中的 CANNBot 工作台</th><td>希望通过图形界面选择工作流、组织会话、连接 Linux 开发环境的用户。</td><td>通过工作区选择流程、服务器和目录。该版本文档区分本机与远端环境，例如 Windows 和 macOS 本机可建空白工作区，文档列出的三种算子工作流需要 Linux 环境。见<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/dsh/docs/workbench.md">DSH 工作台说明</a>。</td></tr></tbody></table></div>
-<aside class="note"><b>怎样理解这些用户分组</b><p>这是根据任务和界面设计归纳的使用场景。产品形态与接入方式可以重叠，例如 DSH 既是插件宿主，也提供专门的工作台。设计稿说明预期交互，仓库文档说明特定版本的用法。是否已发布、能否跨端同步、某个插件能否在某端使用，还要核对对应版本。</p></aside>
-<h3>带着具体任务，怎样找到合适的入口？</h3>
-<div class="scroll" tabindex="0" role="region" aria-label="开发者的起点、希望完成的工作、应用仓中的入口示例"><table class="cols3"><thead><tr><th scope="col">开发者的起点</th><th scope="col">希望完成的工作</th><th scope="col">应用仓中的入口示例</th></tr></thead>
-<tbody><tr><th scope="row">一段公式或参考代码</th><td>实现可调用的昇腾算子。直调方式直接调用核函数，注册方式把算子接入框架。</td><td><code>ops-direct-invoke</code>、<code>ops-direct-invoke-flash</code>、<code>ops-registry-invoke</code></td></tr>
-<tr><th scope="row">已选定编程方式</th><td>按 PyPTO、TileLang、Triton 或 CATLASS 的方式组织实现、测试和调优。</td><td><code>pypto-op-orchestrator</code>、<code>tilelang-op-orchestrator</code>、<code>triton-op-generator</code>、<code>catlass-op-generator</code></td></tr>
-<tr><th scope="row">一个正确但较慢的算子</th><td>建立基线，诊断瓶颈，修改实现，复查不同用例的精度和性能。</td><td><code>ops-perf-optimize</code></td></tr>
-<tr><th scope="row">准备迁移或加速的模型</th><td>迁移到 NPU，检查输出精度，定位推理开销，或处理图编译与自定义算子入图。</td><td><code>model-infer-optimize</code>、<code>torch-compile</code></td></tr>
-<tr><th scope="row">通信计算需求</th><td>围绕昇腾集合通信库 HCCL 开发通信算子。</td><td><code>hccl-op-generator</code></td></tr>
-<tr><th scope="row">想并行探索多个实现</th><td>从需求或已有实现出发，生成算子，评测不同版本，继续优化。</td><td>社区插件 <code>cake</code> 的生成与演进入口</td></tr></tbody></table></div>
-<p>这些入口来自<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/README.md">应用仓的场景插件清单</a>和<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/README.md">CAKE 社区插件说明</a>。同一需求可能有多个入口。实际选择还要核对目标芯片、工程接入方式、运行环境和插件版本。</p>
-<p>接下来用算子开发解释这些能力为什么需要配合。即使最终目标是加速整个模型，开发者也经常要先找出最耗时的计算，再决定是否值得为它单独开发算子。</p>
-</section>
-
-<!-- 02 为什么需要 CANNBot -->
+<!-- 01 为什么需要 CANNBot -->
 <section id="engineering">
-<div class="num">02</div>
-<h2>为什么昇腾开发需要专门的智能体？</h2>
-<p class="lead">从一句需求到一个能够交付的高性能算子，中间有三重困难。通用模型可能缺少昇腾知识，生成的代码要经过一系列工程验证，而性能瓶颈往往只有在真实设备上才能看清。</p>
+<div class="num">01</div>
+<h2>为什么需要 CANNBot？</h2>
+<p class="lead">CANN 是昇腾 AI 处理器的软件平台。开发者要把模型部署到昇腾神经网络处理器（NPU）上，通常会接触编程接口、编译工具、运行环境和性能分析工具。<strong>CANNBot 把这些领域知识与操作组织成编码智能体可以执行的任务。</strong> 开发者可以在适配的编码工具中使用相应的场景插件。</p>
+<p>这里的 Agent 指能够理解目标、调用工具并根据结果决定下一步行动的智能体。一个 Skill（技能）描述一项专业工作怎么做。插件则把完成某类任务所需的 Agent、技能、脚本和执行规则组织起来。具体组合随插件而异。</p>
+<template class="chapter-links"><a href="#why-specialist">开发难点</a><a href="#why-operators">算子与模型</a><a href="#engineering-3">领域知识与工具</a><a href="#engineering-2">十二项工程任务</a><a href="#engineering-1">芯片执行</a><a href="#engineering-5">迭代调优</a><a href="#engineering-6">失败经验</a></template>
+<h3 id="why-specialist">为什么昇腾开发需要专门的智能体？</h3>
+<p>从一句需求到一个能够交付的高性能算子，开发者要解决四类问题。通用模型可能缺少昇腾知识，生成的代码要经过一系列工程验证，性能瓶颈往往只有在真实设备上才能看清。即使这次交付成功，换了芯片或软件版本，过去的经验也需要重新判断。</p>
 <h3 id="why-operators">算子为什么会影响整个模型的速度？</h3>
-<p>大模型训练、推理和其他深度学习任务，最终都需要被拆解为大量具体的计算操作，例如矩阵乘法、卷积、归一化、激活函数和注意力计算等。这些计算操作通常被称为<strong>算子（Operator）</strong>。</p>
+<p>语言模型在回答一个问题时，要反复做矩阵乘法、归一化等计算。这些有明确输入、输出和计算规则的操作称为<strong>算子</strong>。让一个算子算得对、跑得快，是优化整个模型的一部分。</p>
+<p>训练和推理都要执行大量算子。除矩阵乘法和归一化外，卷积、激活函数和注意力计算也会影响模型运行的速度。</p>
 <p>同一个算子，可以有多种不同的代码实现方式。不同的实现虽然可能得到相同的计算结果，但在实际硬件上的运行效率可能存在很大差异。</p>
 <p>例如，两个数学功能完全相同的算子，一个需要 100 微秒完成计算，另一个只需要 50 微秒。如果这个算子在模型中被频繁调用，两种实现就可能给模型的整体性能带来明显差异。</p>
 <p>在这里，算子（Operator）描述一项计算及其对外接口，核函数（Kernel）承担设备上的具体执行。一个自定义算子还需要主机侧逻辑、工程文件和调用接口。</p>
@@ -925,40 +1064,191 @@
 <tr><th scope="row">Device Kernel</th><td>在设备侧执行具体计算、数据搬运和指令调度</td><td>按照任务分配方案完成实际计算</td></tr></tbody></table></div>
 <p>如果 Host Tiling 分配不合理，即使设备侧的计算代码写得很好，也可能出现部分计算核心空闲、数据搬运效率低等问题。</p>
 <p>以一批很长的数据为例。如果一次搬入的数据放不进片上存储，计算就要分块。分得太碎，发起搬运和指令的次数会上升。分得太粗，有些核心可能提前结束，最后一块却要等很久。改变分块方式会同时影响搬运、调度和等待时间。</p>
-<h3>功能正确之后，为什么调优还需要反复尝试？</h3>
+<h3 id="engineering-5">功能正确之后，为什么调优还需要反复尝试？</h3>
 <p>功能验证回答的是给定输入能否得到符合精度要求的结果。性能验证还要问，在同样的设备和输入上，算子花了多少时间，慢在哪里，修改后是否真的有收益。工程师通常要逐项判断。</p>
 <ul><li>计算单元一直在工作，还是经常在等数据？</li><li>相邻步骤能否融合，省掉中间结果的写回和读取？</li><li>重新分块能否让各个核心更均衡，或让搬运与计算同时进行？</li><li>同一套实现能否适应大小不同的输入？针对部分输入提速会不会拖慢其他输入？</li><li>当前耗时距离硬件条件允许的下界还有多远？额外投入一轮测试是否值得？</li></ul>
-<h3>为什么还要保存失败经验？</h3>
+<h3 id="engineering-6">为什么还要保存失败经验？</h3>
 <p>一次开发还会留下很多不会出现在最终源码里的信息。哪种分块让小输入更快？哪次改动在另一台设备上失效？如果只留下最后一个版本，下次遇到同类问题的人就很难判断能否照搬。后面会看到，CAKE 如何保存这些过程。</p>
 <p>工程经验往往分散在个人笔记、历史对话、编译日志和代码改动中。例如，某条修复方法只适用于特定编译器版本。丢失这个条件，下一次开发就可能重复排查，甚至引入新的问题。</p>
 <p>这解释了 CANNBot 的几项工作为什么相互依赖。专业知识帮助 Agent 选择有依据的行动，技能把行动落实到工程，测试把结果反馈给下一步，过程记录让人能够复查和复用。</p>
+<p>这些困难也会出现在模型迁移、推理优化和其他工程任务中。下一章从<a href="#scope">业务范围与使用人群</a>看，哪些人会在什么场景下用到 CANNBot。</p>
 <p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S1">CAKE §1 · 研究背景与工程交付范围</a></p>
+</section>
+
+<!-- 02 业务范围与使用人群 -->
+<section id="scope">
+<div class="num">02</div>
+<h2>CANNBot 能做什么，谁会用到它？</h2>
+<p class="lead">一位模型工程师想把推理服务迁到昇腾，一位算子开发者想让其中一段计算跑得更快，另一位工具维护者想知道智能体为什么反复在编译阶段失败。他们都可能用到 CANNBot，但接触的是不同部分。</p>
+<p>从业务上看，CANNBot 覆盖算子开发与调优、模型迁移与推理优化，也延伸到图编译、通信和运行时等 CANN 开发场景。图编译会把一组相互依赖的计算放在一起安排，运行时负责让这些工作在实际设备上执行。不同场景需要不同的工具、交付物和验收方式。</p>
+<aside class="note"><b>从这次核对中可以确定什么？</b><p>同一套开发方法可以由不同插件执行。直调插件有可追踪的任务依赖和验收脚本，模型插件区分迁移与基线之上的探索，CAKE 把比较对象细化到每轮候选。<a href="#bundle-check">一次组装对照</a>说明技能版本会改变可用内容。<a href="#feedback-evidence">跨任务的知识复用</a>还要补上来源、审核和后续采用记录。文中把论文结果、仓库实现与<a href="#checks">本地验证</a>分别标明。</p></aside>
+<h3 id="audiences">从仓库看，谁在构建和复用这些能力？</h3>
+<p>仓库保存代码、技能、知识和评测方法。直接查阅或修改它们的，通常是需要接入工作流、开发算子、维护工具或评价效果的人。下表按工作任务归纳典型使用者。同一位工程师可以同时承担几种角色。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="仓库、主要作用、谁会直接用到"><table class="cols3"><thead><tr><th scope="col">仓库</th><th scope="col">主要作用</th><th scope="col">谁会直接用到</th></tr></thead>
+<tbody><tr><th scope="row"><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/repository-guide.md">cannbot</a></th><td>把 Agent、技能、脚本和检查步骤组织成场景插件，提供安装与调用入口。</td><td>要选择或集成工作流的工程师，以及开发、维护插件的人。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-skills/blob/f16999bffa33160b623ab9fa7418b3624e5214ba/docs/feature-list.md">cannbot-skills</a></th><td>保存可复用的专业技能、操作说明、脚本和模板。</td><td>需要组合现有能力的 Agent 开发者，以及把专业经验写成技能的领域专家。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-knowledge/blob/ae094d298197928722286205c16649ac502a5686/knowledge/index.md">cannbot-knowledge</a></th><td>组织 CANN 编程模型、接口、调优和排障知识，供人查阅、供 Agent 检索。</td><td>查接口和排查问题的开发者，以及维护知识卡、核对版本的专家。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/docs/zh/guide/overview.md">cannbot-dsl</a></th><td>提供面向算子实现的领域特定语言（DSL），表达分块、数据搬运和计算。</td><td>编写算子、研究实现策略或维护代码生成工具的人。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/README-zh.md">cannbot-sentry</a></th><td>观察 Agent 会话和工具调用，采集运行上下文，审计流程并评估效果。</td><td>排查执行问题的工程师、技能维护者和关注质量与成本的团队。</td></tr>
+<tr><th scope="row"><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/spec/benchmark_spec.md">cann-bench</a></th><td>提供算子题集、测试用例和评分规则，检查编译、精度与性能。</td><td>需要可比较结果的算子开发者、评测人员和研究者。</td></tr></tbody></table></div>
+<p>前五个是以 CANNBot 命名的仓库。第六个 CANN-Bench 为算子提供评测依据。另有昇腾生态的 <a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">agent-skills</a> 负责技能收录与分发，方便寻找已有能力。各仓的版本、文件入口和依赖关系见<a href="#repo-sources">来源与术语</a>。</p>
+<h3 id="products">从产品看，开发者在哪里使用这些能力？</h3>
+<p>日常使用者通常从工作界面进入。有人长时间留在终端，有人需要对照工程文件逐行审改，也有人需要在浏览器里跟进多个任务。下面把项目中的三种产品设计与仓库文档中已有的接入方式放在一起，分别注明依据。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="产品形态或接入方式、适合的使用者、典型工作与依据"><table class="cols3"><thead><tr><th scope="col">产品形态或接入方式</th><th scope="col">适合的使用者</th><th scope="col">典型工作与依据</th></tr></thead>
+<tbody><tr><th scope="row">CLI 终端工作台</th><td>习惯命令行、键盘操作，需要同时跟进多个 Agent 会话的开发者。</td><td>按自定义分组或 Agent 查看会话，预览输出，在输入、运行和等待处理的任务之间切换。依据为终端设计稿和本站 <a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#overview">CLI 设计模式</a>。</td></tr>
+<tr><th scope="row">IDE 插件</th><td>在集成开发环境中写代码、查接口、审改算子文档的工程师和文档维护者。</td><td>结合当前工程对话、确认 Agent 任务、查看 API 推荐、生成或质检文档，并对照差异审查增量修改。依据为 IDE 场景设计稿。</td></tr>
+<tr><th scope="row">Web 工作界面</th><td>需要连接开发环境、跨项目跟进任务，或管理重复工作的开发者和任务负责人。</td><td>查看主 Agent 与子 Agent 的进度、回答和变更，管理技能、插件与定时任务。依据为 Web 设计稿。这里的团队可以指 Agent 编组。</td></tr>
+<tr><th scope="row">已有编码工具中的插件与技能</th><td>希望沿用熟悉的编码工具和现有工程的开发者，以及负责环境配置的集成人员。</td><td>根据任务安装场景插件。统一安装器列出 OpenCode、Codex、Claude Code、TRAE、DSH 和 CodeArts。每个插件支持的工具需单独核对。依据为<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/docs/cannbot-workflows.md">工作流安装说明</a>。</td></tr>
+<tr><th scope="row">DeepSeek Harness 中的 CANNBot 工作台</th><td>希望通过图形界面选择工作流、组织会话、连接 Linux 开发环境的用户。</td><td>通过工作区选择流程、服务器和目录。该版本文档区分本机与远端环境，例如 Windows 和 macOS 本机可建空白工作区，文档列出的三种算子工作流需要 Linux 环境。见<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/dsh/docs/workbench.md">DSH 工作台说明</a>。</td></tr></tbody></table></div>
+<aside class="note"><b>怎样理解这些用户分组</b><p>这是根据任务和界面设计归纳的使用场景。产品形态与接入方式可以重叠，例如 DSH 既是插件宿主，也提供专门的工作台。设计稿说明预期交互，仓库文档说明特定版本的用法。是否已发布、能否跨端同步、某个插件能否在某端使用，还要核对对应版本。</p></aside>
+<h3>带着具体任务，怎样找到合适的入口？</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="开发者的起点、希望完成的工作、应用仓中的入口示例"><table class="cols3"><thead><tr><th scope="col">开发者的起点</th><th scope="col">希望完成的工作</th><th scope="col">应用仓中的入口示例</th></tr></thead>
+<tbody><tr><th scope="row">一段公式或参考代码</th><td>实现可调用的昇腾算子。直调方式直接调用核函数，注册方式把算子接入框架。</td><td><code>ops-direct-invoke</code>、<code>ops-direct-invoke-flash</code>、<code>ops-registry-invoke</code></td></tr>
+<tr><th scope="row">已选定编程方式</th><td>按 PyPTO、TileLang、Triton 或 CATLASS 的方式组织实现、测试和调优。</td><td><code>pypto-op-orchestrator</code>、<code>tilelang-op-orchestrator</code>、<code>triton-op-generator</code>、<code>catlass-op-generator</code></td></tr>
+<tr><th scope="row">一个正确但较慢的算子</th><td>建立基线，诊断瓶颈，修改实现，复查不同用例的精度和性能。</td><td><code>ops-perf-optimize</code></td></tr>
+<tr><th scope="row">准备迁移或加速的模型</th><td>迁移到 NPU，检查输出精度，定位推理开销，或处理图编译与自定义算子入图。</td><td><code>model-infer-optimize</code>、<code>torch-compile</code></td></tr>
+<tr><th scope="row">通信计算需求</th><td>围绕昇腾集合通信库 HCCL 开发通信算子。</td><td><code>hccl-op-generator</code></td></tr>
+<tr><th scope="row">想并行探索多个实现</th><td>从需求或已有实现出发，生成算子，评测不同版本，继续优化。</td><td>社区插件 <code>cake</code> 的生成与演进入口</td></tr></tbody></table></div>
+<p>这些入口来自<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/README.md">应用仓的场景插件清单</a>和<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/README.md">CAKE 社区插件说明</a>。同一需求可能有多个入口。实际选择还要核对目标芯片、工程接入方式、运行环境和插件版本。</p>
+<p>如果手头已有具体任务，可以直接看<a href="#direct-case">直调算子怎样验收</a>、<a href="#model-case">推理模型怎样迁移和提速</a>，或<a href="#relu-input">用 ReLU 理解 PyPTO 的输入要求</a>。想判断一项能力能否在自己的工程中使用，先看<a href="#assembly">插件装进了什么</a>，再查<a href="#checks">本地检查及其限制</a>。</p>
+<p>以加速整个模型为例，开发者通常先找出最耗时的计算，再决定是否值得单独开发算子。这项工作可能涉及不同的插件、技能和评测工具。下一章从<a href="#system">仓库分工</a>看它们怎样配合。</p>
 </section>
 
 <!-- 03 六个仓库如何协作 -->
 <section id="system">
 <div class="num">03</div>
 <h2>CANNBot 的整体架构</h2>
-<p class="lead">把六个仓库放在一起看，可以沿着一项任务分清四件事。应用仓组织工作，技能、知识和编程工具支持实现，设备与评测体系检查产物，观测工具帮助团队理解 Agent 是怎样得出结果的。</p>
+<p class="lead">CANNBot 把开发方法装进场景插件，由编码工具（宿主）中的 Agent 在项目工作区执行。按职责看，五个以 CANNBot 命名的仓库支撑开发与观测，CANN-Bench 提供独立的算子评测。再追问技能从哪里取得，还会遇到第七个仓库 Ascend/agent-skills。</p>
+<p>应用仓组织工作，技能、知识和编程工具支持实现，设备与评测体系检查产物，观测工具帮助团队理解 Agent 是怎样得出结果的。</p>
+<template class="chapter-links"><a href="#repo-map">职责全景</a><a href="#assembly">插件与版本</a><a href="#interfaces">跨仓关系</a><a href="#direct-case">直调算子</a><a href="#model-case">模型推理</a><a href="#system-2">性能与观测</a></template>
+<h3 id="repo-map">从开发者的工作区看六个仓库</h3>
+<p>以“替换一段慢计算”为例。开发者在宿主里选插件，提供工程、参考输出和目标设备。插件组织角色和步骤，宿主提供模型会话、文件和命令执行能力。真正编译、安装、运行和采样还要有匹配的工具链与设备。一次任务可以只用到图中的一部分。</p>
 <figure class="diagram" data-chart="architecture">
 <figcaption><b>CANNBot 的六个仓库如何协作？</b><button type="button" class="expand" aria-label="放大CANNBot 的六个仓库如何协作？">放大查看 ↗</button></figcaption>
 <div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 956" role="img" aria-label="CANNBot 的六个仓库如何协作？根据应用仓的仓群图和各仓职责整理。实线表示任务、能力支持和结果的主要关系，虚线表示可选的观测或基准评测。这些关系不代表所有插件都会调用全部仓库。">
 <defs><marker id="arrow-architecture" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" class="tip"/></marker></defs>
 <rect class="group-frame" x="15" y="142" width="631" height="344" rx="13"/><text x="330.5" y="178" class="group-title">围绕具体场景组织开发</text><rect class="group-frame" x="677" y="142" width="306" height="604" rx="13"/><text x="830.0" y="178" class="group-title">观察 Agent 的工作过程</text><g class="node "><rect x="95" y="12" width="810" height="90" rx="8"/><text x="500.0" y="46" class="repo-title">开发者提出任务，选择适合的工作入口</text><text x="500.0" y="77" class="repo-sub">算子开发与调优、模型迁移、推理优化、图编译、通信等</text></g><g class="node primary"><rect x="49" y="207" width="561" height="91" rx="8"/><text x="329.5" y="241" class="repo-title">cannbot  ·  应用与工作流</text><text x="329.5" y="272" class="repo-sub">按场景组织插件，编排 Agent、技能和验收步骤</text></g><g class="node "><rect x="32" y="365" width="190" height="91" rx="8"/><text x="127.0" y="399" class="repo-title">cannbot-skills</text><text x="127.0" y="430" class="repo-sub">专业步骤与工具</text></g><g class="node "><rect x="234" y="365" width="205" height="91" rx="8"/><text x="336.5" y="399" class="repo-title">cannbot-knowledge</text><text x="336.5" y="430" class="repo-sub">领域知识与案例</text></g><g class="node "><rect x="451" y="365" width="178" height="91" rx="8"/><text x="540.0" y="399" class="repo-title">cannbot-dsl</text><text x="540.0" y="430" class="repo-sub">表达算子实现</text></g><g class="node primary"><rect x="702" y="226" width="256" height="91" rx="8"/><text x="830.0" y="260" class="repo-title">cannbot-sentry</text><text x="830.0" y="291" class="repo-sub">会话观测、采集与审计</text></g><g class="node "><rect x="49" y="541" width="561" height="91" rx="8"/><text x="329.5" y="575" class="repo-title">工程产物与设备实测</text><text x="329.5" y="606" class="repo-sub">代码、安装包、精度结果、性能记录等，随场景变化</text></g><g class="node primary"><rect x="49" y="684" width="561" height="91" rx="8"/><text x="329.5" y="718" class="repo-title">cann-bench  ·  算子评测</text><text x="329.5" y="749" class="repo-sub">按选定题目和规则检查编译、正确性与性能</text></g><g class="node "><rect x="95" y="845" width="810" height="91" rx="8"/><text x="500.0" y="879" class="repo-title">开发者或 Agent 根据证据决定下一步</text><text x="500.0" y="910" class="repo-sub">修复实现、继续优化、验收交付，或复盘并提出流程改进</text></g><path d="M520 102V207" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M610 264H702" class="edge feedback" marker-end="url(#arrow-architecture)"/><path d="M127 365V332H159V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M336 365V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M540 365V332H500V298" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M610 283H637V512H330V541" class="edge normal" marker-end="url(#arrow-architecture)"/><text x="450" y="505" class="edge-label">执行并验证</text><path d="M330 632V684" class="edge feedback" marker-end="url(#arrow-architecture)"/><text x="431" y="665" class="edge-label">按需做基准评测</text><path d="M49 579H21V801H164V845" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M330 775V845" class="edge normal" marker-end="url(#arrow-architecture)"/><path d="M830 317V358H948V623H830V845" class="edge feedback" marker-end="url(#arrow-architecture)"/><text x="829" y="414" class="">调用了哪些工具？</text><text x="829" y="460" class="">哪个阶段耗时较长？</text><text x="829" y="506" class="">实际执行与流程是否一致？</text><text x="829" y="552" class="">技能变更前后有何差异？</text><text x="895" y="785" class="edge-label">复盘过程</text><text x="597" y="127" class="edge-label">组织任务</text><text x="500" y="192" class="edge-label"></text>
 </svg></div><p class="caption">根据应用仓的仓群图和各仓职责整理。实线表示任务、能力支持和结果的主要关系，虚线表示可选的观测或基准评测。这些关系不代表所有插件都会调用全部仓库。</p></figure>
-<p>这张图按职责整理，参考了<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/figures/cannbot-repo-map.png">应用仓的仓群图</a>和 CAKE 的系统分层。一个仓库可以支持多种工作流，一个工作流也可以从多个地方取得能力。是否存在具体调用关系，应沿插件声明和运行记录确认。</p>
-<h3>任务怎样从应用仓进入具体工程？</h3>
+<p>这张图按职责整理，参考了<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/figures/cannbot-repo-map.png">应用仓的仓群图</a>和 CAKE 的系统分层。一个仓库可以支持多种工作流，一个工作流也可以从多个地方取得能力。是否存在具体调用关系，应沿插件声明和运行记录确认。</p>
+<h3 id="system-1">任务怎样从应用仓进入具体工程？</h3>
 <p><strong>第一步，场景插件组织工作。</strong> 开发者在适配的工具中提出目标。应用仓提供的插件规定由谁编排、要准备哪些依赖、怎样检查阶段结果。大语言模型帮助理解需求和选择行动，Agent 则结合当前工程状态调用可用工具。</p>
 <p><strong>第二步，按需取用技能、知识和编程方式。</strong> 以数据分块为例，知识卡可以解释片上存储的限制，Skill 可以指导如何分析输入并生成方案，开发者或 Agent 可以用适合的语言表达这套方案。CANNBot DSL 是一种可选方式。采用其他语言的插件也有各自的实现路径。</p>
 <p><strong>第三步，运行产物并验证。</strong> 编译器、安装工具和真实设备提供构建、精度和性能结果。项目可以用自己的测试，也可以选用 CANN-Bench 的题目和规则做可比较的评测。一个模型迁移任务通常还需要整模型的精度和推理指标。</p>
 <p><strong>第四步，把结果和过程放在一起复查。</strong> 算子测得慢，先看设备上发生了什么。Agent 花了很久才交付，则需要看任务过程，例如是否重复编译、反复修复同一错误。配置了 Sentry 的团队可以进一步追踪会话、工具和技能调用。</p>
-<h3>同一个“慢”，可能需要三种证据</h3>
+<aside class="note"><b>怎样读后面的证据</b><p>“论文报告”指作者给出的机制或实验。“流程声明”指清单、YAML 或 Agent 指令规定的动作。“代码实现”能定位执行逻辑。“本地验证”只覆盖本次实际运行的输入和环境。标为“推演”的例子用于解释决策。目标设备、发行包或跨任务记录缺失时，相关结论保留为待验证。</p></aside>
+<h3 id="assembly">安装时决定了哪些能力可用？</h3>
+<p>先看 <strong>cannbot</strong> 的场景目录。官方插件放在 <code>plugins-official/</code>，实验性的社区插件放在 <code>plugins-community/</code>。清单描述插件身份，<code>agents/</code> 分配角色，工作流规定先后顺序，Hooks 可以在宿主事件发生时执行检查。具体插件可以只采用其中一部分。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/repository-guide.md">目录约定</a>和<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/community-plugins.md">社区清单</a>给出了查找入口。</p>
+<figure class="diagram" data-chart="distribution">
+<figcaption><b>同一份技能，从哪里进入开发工程？</b><button type="button" class="expand" aria-label="放大同一份技能，从哪里进入开发工程？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 604" role="img" aria-label="同一份技能，从哪里进入开发工程？。箭头表示资源去向。左侧两条路径在应用仓汇合，右侧是独立的生态分发入口。两边记录的提交都与独立技能镜像 f16999bf 不同。实际安装还要查工程记录。">
+<defs><marker id="arrow-distribution" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" class="tip"/></marker></defs>
+<g class="node primary"><rect x="180" y="10" width="480" height="80" rx="9"/><text x="420" y="42" class="repo-title">cannbot-skills　共享技能源</text><text x="420" y="70" class="repo-sub">各入口分别选择提交</text></g>
+<rect class="group-frame" x="10" y="147" width="532" height="446" rx="12"/><text x="276" y="180" class="group-title">cannbot　按插件组装</text>
+<rect class="group-frame" x="566" y="147" width="264" height="446" rx="12"/><text x="698" y="180" class="group-title">Ascend 生态收录</text>
+<g class="node"><rect x="34" y="203" width="242" height="80" rx="9"/><text x="155" y="235" class="repo-title">共享技能子模块</text><text x="155" y="263" class="repo-sub">记录 fd4c2b18</text></g>
+<g class="node"><rect x="294" y="203" width="224" height="80" rx="9"/><text x="406" y="235" class="repo-title">插件自带内容</text><text x="406" y="263" class="repo-sub">如 CAKE 的技能和脚本</text></g>
+<g class="node primary"><rect x="34" y="332" width="484" height="80" rx="9"/><text x="276" y="364" class="repo-title">读取插件声明，选择技能、角色与工作流</text><text x="276" y="392" class="repo-sub">按需准备知识库、样例仓等外部依赖</text></g>
+<g class="node"><rect x="34" y="464" width="232" height="80" rx="9"/><text x="150" y="496" class="repo-title">通用源码安装</text><text x="150" y="524" class="repo-sub">可指定版本或本地目录</text></g>
+<g class="node"><rect x="286" y="464" width="232" height="80" rx="9"/><text x="402" y="496" class="repo-title">npm 分发</text><text x="402" y="524" class="repo-sub">使用打包时复制的技能</text></g>
+<text x="276" y="574" class="repo-sub">核对目标工程的安装记录、链接或包内文件</text>
+<g class="node"><rect x="584" y="203" width="228" height="80" rx="9"/><text x="698" y="235" class="repo-title">Ascend/agent-skills</text><text x="698" y="263" class="repo-sub">记录 c24e8b5b</text></g>
+<g class="node"><rect x="584" y="332" width="228" height="80" rx="9"/><text x="698" y="364" class="repo-title">official/CANNBot</text><text x="698" y="392" class="repo-sub">指向指定技能仓提交</text></g>
+<g class="node"><rect x="584" y="464" width="228" height="80" rx="9"/><text x="698" y="496" class="repo-title">查找、选用技能</text><text x="698" y="524" class="repo-sub">另查使用端的配置</text></g>
+<text x="698" y="574" class="repo-sub">收录与实装分别核对</text>
+<path d="M300 90V119H102V203" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M540 90V119H597V203" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M155 283V332" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M406 283V332" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M150 412V464" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M402 412V464" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M698 283V332" class="edge" marker-end="url(#arrow-distribution)"/>
+<path d="M698 412V464" class="edge" marker-end="url(#arrow-distribution)"/>
+</svg></div><p class="caption">箭头表示资源去向。左侧两条路径在应用仓汇合，右侧是独立的生态分发入口。两边记录的提交都与独立技能镜像 f16999bf 不同。实际安装还要查工程记录。</p></figure>
+<p><strong>沿声明找依赖。</strong> 以直调插件为例，<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/plugin-sources.json">plugin-sources.json</a> 同时列出应用仓的编排器、共享仓的分块与调试技能，还有要随包带走的本地材料。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/plugin-install.json">plugin-install.json</a> 另列开发套件、样例、算子库和评测仓。前者回答“装哪些技能”，后者还能说明要准备哪些外部仓及由谁初始化。CAKE 的共享技能列表为空，仍可从<a href="#cake-plugin">插件自身</a>追到评测脚本。</p>
+<p><strong>再核对实际版本。</strong> <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/lib/skills-source.js">通用安装器</a>在需要共享技能时，默认尝试应用仓同名远端分支，分支不存在或处于分离状态时回到 master，也可指定提交或本地目录。软链接指向的内容可能继续变化。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/lib/plugin-bundle.js">打包器</a>则把选中的技能复制进发布包。另一个入口是 <a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/.gitmodules">Ascend 技能目录</a>，用户可以单独选用。新版场景迁移见<a href="https://gitcode.com/cann/cannbot-skills/blob/f16999bffa33160b623ab9fa7418b3624e5214ba/README.md">技能仓公告</a>，旧目录可能已冻结或移除。</p>
+<aside class="note" id="bundle-check"><b>本地验证 · 只换技能版本，直调插件能组装吗？</b><p>固定应用仓 <code>fdb5a9e6</code>，在临时副本中只组装 <code>ops-direct-invoke</code>。使用仓库记录的 <code>fd4c2b18</code> 时，组装器因缺少 <code>ops/cannbot-dsl-spec-gen/SKILL.md</code> 退出。改用 <code>f16999bf</code>，其中已有<a href="https://gitcode.com/cann/cannbot-skills/blob/f16999bffa33160b623ab9fa7418b3624e5214ba/ops/cannbot-dsl-spec-gen/SKILL.md">该技能</a>，组装器返回 <strong>37 项技能</strong>。结果说明这两组源码的装配差异。已发行包、客户端发现和 NPU 执行需分别验证。<a href="#checks">查看检查条件</a>。</p></aside>
+<h3 id="interfaces">仓库之间具体传递什么？</h3>
+<p>按一次任务查关系，最有用的是找到两端共同认识的文件或数据。下表以应用仓为参照，区分安装时取用、运行中读取、旁路观察和独立评测。<a href="#repo-sources">版本表</a>列出七个仓库的提交。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="相关仓库、可以追到的连接、边界与检查方法"><table class="cols3"><thead><tr><th scope="col">相关仓库</th><th scope="col">可以追到的连接</th><th scope="col">边界与检查方法</th></tr></thead>
+<tbody><tr><th scope="row">cannbot-skills</th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/plugin-sources.json">PyPTO 声明</a>同时选用应用仓编排器和共享仓的 Golden、设计、验证、调优等技能。技能目录提供操作说明，也可带脚本和模板。</td><td>安装后核对链接目标或副本，再从日志确认哪一步实际调用。共享技能也可独立使用。</td></tr>
+<tr><th scope="row">cannbot-knowledge</th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-registry-invoke/skills/ops-registry-invoke/workflows/env-setup.yaml">注册算子的准备节点</a>要求查索引、读卡片，在 <code>artifacts/preflight.md</code> 逐项附路径。知识仓另有<a href="https://gitcode.com/cann/cannbot-knowledge/blob/ae094d298197928722286205c16649ac502a5686/mcp-server/server.py">检索服务实现</a>。</td><td>零命中记为 no coverage。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-perf-optimize/skills/ops-perf-optimize-workflow/references/workflow-contract.md">调优插件</a>按配置启用，查不到库可记 <code>kb_unavailable</code> 后继续。检索失败要与未查区分。</td></tr>
+<tr><th scope="row">cannbot-dsl</th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/orchestrations/tasks/ascend/cannbot-dsl/%E5%B7%A5%E4%BD%9C%E5%8C%BA%E4%B8%8E%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.yaml">直调的 DSL 路径</a>先核对 Python、CANN、DSL 和芯片，再复用或获取只读样例仓，记录提交。</td><td>环境不符或样例获取失败时交回问题。样例仓、安装的语言包和生成的算子工程各有版本。</td></tr>
+<tr><th scope="row">cannbot-sentry</th><td>可选的 <a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/packages/cpx/src/server.ts">CPX 代理</a>捕获上下文，<a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/packages/cpx/src/redactor.ts">写入前处理敏感字段</a>。Insight 还原会话和工具时间线，也可<a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/packages/insight/src/lib/sift-runner.ts">启动 Sift</a>做审计。</td><td>要查某次精度回归是否执行，先核对采集范围，再找命令、退出码和报告。缺少会话记录时，执行状态仍未知。</td></tr>
+<tr><th scope="row">cann-bench</th><td>直调安装声明列出评测仓。另有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/ascendc-port-orchestrator/engine/src/scripts/orchestrator/precision/cannbench_grader/PROVENANCE.md">跨代迁移插件的来源说明</a>，记录了从历史提交移入并适配的精度比较逻辑。</td><td>准备题库、复用部分判定代码、按整套规则跑榜，分别需要不同证据。见<a href="#bench-versions">评测版本</a>。</td></tr>
+<tr><th scope="row">Ascend/agent-skills</th><td>生态目录通过 <code>official/CANNBot</code> 指向指定技能提交，提供<a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">分类与使用入口</a>。本地镜像目录名为 <code>ascend-agent-skills</code>。</td><td>收录说明来源。目标工程是否启用、具体装入哪一版，仍查宿主和工程记录。</td></tr>
+</tbody></table></div>
+<p><strong>任务由谁推进？</strong> 应用仓支持几种组织方式。CAKE 把大量步骤写在 Agent 指令里。直调与 PyPTO 的部分流程显式调用 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-orchestrator/README.md">workflow-orchestrator</a>，把 YAML、工作目录、执行工具和用户目标交给编排脚本。仓内另有带运行驱动、事件和转录能力的 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-controller/README.md">Workflow Controller</a>，需按各插件入口判断是否走这条路径。特定宿主也有独立界面实现，例如 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/dsh/plugin/frontend/Workbench.tsx">DSH 工作台</a>和<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/dsh/plugin/backend/initialize-workspace.ts">工作区初始化</a>。这些文件只能说明对应端的范围。</p>
+<h3 id="direct-case">案例一　给一个 Abs 算子补齐交付证据</h3>
+<p><strong>按工作流推演。</strong> 用户要在现有工程中直接调用求绝对值的核函数，输入输出都是半精度。先约定设备、可接受误差以及要覆盖的形状。若还要求通过框架的标准接口调用，就要另查 <code>ops-registry-invoke</code> 的注册与接入条件。这里沿直调插件的 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/orchestrations/workflows/ascend/ascendc/basic.yaml">Ascend C 常规流程</a>往下走，假定安装依赖已备齐。</p>
+<figure class="diagram" data-chart="direct">
+<figcaption><b>一条直调工作流怎样安排开发与验收？</b><button type="button" class="expand" aria-label="放大一条直调工作流怎样安排开发与验收？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 602" role="img" aria-label="一条直调工作流怎样安排开发与验收？。按 Ascend C 的 basic.yaml 重绘。左右两项可并行，后续节点按依赖推进。右侧虚线概括节点退回重试，具体次数、退出条件和验收材料由节点定义。">
+<defs><marker id="arrow-direct" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" class="tip"/></marker></defs>
+<g class="node primary"><rect x="148" y="8" width="544" height="80" rx="9"/><text x="420" y="40" class="repo-title">Abs · 确认芯片、输入范围和精度标准</text><text x="420" y="68" class="repo-sub">示例需求为 float16 输入和输出</text></g>
+<g class="node"><rect x="20" y="141" width="382" height="80" rx="9"/><text x="211" y="173" class="repo-title">0.0　搜集知识</text><text x="211" y="201" class="repo-sub">核对芯片 API、分块与实现路线</text></g>
+<g class="node"><rect x="438" y="141" width="382" height="80" rx="9"/><text x="629" y="173" class="repo-title">0.1　设计黑盒测试</text><text x="629" y="201" class="repo-sub">从输入输出约定构造边界用例</text></g>
+<g class="node"><rect x="54" y="271" width="448" height="54" rx="9"/><text x="278" y="303" class="repo-title">1　开发测试工程</text></g>
+<g class="node"><rect x="54" y="361" width="448" height="54" rx="9"/><text x="278" y="393" class="repo-title">2　实现算子并自测</text></g>
+<g class="node"><rect x="54" y="451" width="448" height="54" rx="9"/><text x="278" y="483" class="repo-title">3 → 4　白盒检查、修复与全量回归</text></g>
+<g class="node primary"><rect x="54" y="541" width="448" height="54" rx="9"/><text x="278" y="573" class="repo-title">5　按项目需要准备文档</text></g>
+<rect class="group-frame" x="546" y="264" width="274" height="316" rx="12"/><text x="683" y="297" class="group-title">每个节点怎样过关？</text>
+<g class="node"><rect x="565" y="321" width="236" height="54" rx="9"/><text x="683" y="353" class="repo-title">执行者提交产物</text></g>
+<g class="node"><rect x="565" y="424" width="236" height="54" rx="9"/><text x="683" y="456" class="repo-title">验收者检查证据</text></g>
+<text x="683" y="522" class="repo-sub">通过才放行后续任务</text>
+<text x="683" y="551" class="repo-sub">重试用尽按节点配置处理</text>
+<path d="M420 88V112H211V141" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M420 112H629V141" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M211 221V271" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M629 221V242H354V271" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M278 325V361" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M278 415V451" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M278 505V541" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M622 375V424" class="edge" marker-end="url(#arrow-direct)"/>
+<path d="M749 424V375" class="edge feedback" marker-end="url(#arrow-direct)"/><text x="778" y="405" class="edge-label">退回</text>
+</svg></div><p class="caption">按 Ascend C 的 basic.yaml 重绘。左右两项可并行，后续节点按依赖推进。右侧虚线概括节点退回重试，具体次数、退出条件和验收材料由节点定义。</p></figure>
+<p><strong>假设长度为 32 的输入正确，长度为 33 时末项出错。</strong> 黑盒用例先保留这两组输入和期望输出。实现者核对加载的二进制与构建版本，再检查最后一块的有效长度和写回范围。末项出错只提示排查方向。输出不符时流程指定精度排查技能，崩溃、超时或访存异常则走另一项排障技能。修复后要回看黑盒和白盒全量结果，防止只修好一组输入。</p>
+<p><strong>谁判断这一项完成了？</strong> <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/orchestrations/tasks/ascend/ascendc/%E7%AE%97%E5%AD%90%E5%BC%80%E5%8F%91.yaml">算子开发节点</a>把实现、实测材料和验收要求列开。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-orchestrator/scripts/orchestrator.py">调度脚本</a>根据依赖、并发上限和验收结果推进，保留工作目录里的状态与日志。此流程最多同时运行两个节点，配置最多重试三次。原工作目录可用于续跑，未完成项可能重做。<a href="#checks">本地模拟</a>还发现，恢复相关测试受系统复制命令影响。</p>
+<h4>换成 CANNBot DSL，边界用例怎样落到代码？</h4>
+<p>换一个可直接查阅的 Add 样例。直调的 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-direct-invoke/orchestrations/workflows/ascend/cannbot-dsl/op-dev.yaml">DSL 开发流程</a>单独组织规格、性能用例、设计、Golden 与实现检查。<a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/samples/vector/add/add.py">样例代码</a>用 <code>AddTiling</code> 规划分块，把读入第 k 块、计算上一块和写回更早一块交错安排。尾块只处理有效部分。这里可以具体理解论文所说的“把设计落实为搬运和计算”。</p>
+<p><a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/test/vector/add/test_add.py">样例测试</a>覆盖 31 个元素的小尾块、带偏移的 1,027 个元素，以及 <code>128 × 1024 + 7</code> 个元素的多块输入。两种类型分别与 CPU 结果逐值比较，还检查输入是否被改写。设备不可用时测试可跳过。本次核对了用例定义，尚未在设备上执行。</p>
+<h3 id="model-case">案例二　模型已迁到昇腾，为什么整次推理仍然慢？</h3>
+<p><strong>按插件指令推演。</strong> 假设团队要缩短固定批量、固定输入长度下的解码耗时。先确认推理命令可重复执行、输出能与参考结果对齐。只有一份能启动的脚本，尚不足以解释后续的速度变化。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/model-infer-optimize/AGENTS.md">模型插件入口</a>按基线和用户目标选择流程，另在<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/model-infer-optimize/plugin-install.json">依赖声明</a>中引入推理样例仓。</p>
+<figure class="diagram" data-chart="inference">
+<figcaption><b>从模型迁移到推理优化，什么时候可以开始探索？</b><button type="button" class="expand" aria-label="放大从模型迁移到推理优化，什么时候可以开始探索？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 634" role="img" aria-label="从模型迁移到推理优化，什么时候可以开始探索？。根据 model-infer-optimize 两份工作流整理。已有基线也可按指定阶段优化。进入探索流程后，保留同一输入和测量范围，才能判断一个改动是否值得留下。">
+<defs><marker id="arrow-inference" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" class="tip"/></marker></defs>
+<g class="node primary"><rect x="128" y="6" width="584" height="80" rx="9"/><text x="420" y="38" class="repo-title">固定推理场景、目标设备和精度判据</text><text x="420" y="66" class="repo-sub">能否用相同输入复现一份可运行的基线？</text></g>
+<g class="node"><rect x="12" y="146" width="386" height="80" rx="9"/><text x="205" y="178" class="repo-title">基础流程 · 先跑通，再按需优化</text><text x="205" y="206" class="repo-sub">迁移、对齐输出，逐项检查优化阶段</text></g>
+<g class="node"><rect x="442" y="146" width="386" height="80" rx="9"/><text x="635" y="178" class="repo-title">探索流程 · 建立第 0 轮参照</text><text x="635" y="206" class="repo-sub">记录场景，采集并拆解推理耗时</text></g>
+<g class="node"><rect x="442" y="285" width="386" height="80" rx="9"/><text x="635" y="317" class="repo-title">围绕热点提出候选</text><text x="635" y="345" class="repo-sub">识别互斥项，为每项方案约定验收条件</text></g>
+<g class="node"><rect x="442" y="422" width="386" height="80" rx="9"/><text x="635" y="454" class="repo-title">实施后由另一角色复核</text><text x="635" y="482" class="repo-sub">同场景复测精度、性能和组合效果</text></g>
+<g class="node"><rect x="12" y="422" width="322" height="80" rx="9"/><text x="173" y="454" class="repo-title">未通过的方案</text><text x="173" y="482" class="repo-sub">关闭或回退，保留原因</text></g>
+<g class="node primary"><rect x="128" y="546" width="584" height="80" rx="9"/><text x="420" y="578" class="repo-title">汇总保留的改动，回到整网验收</text><text x="420" y="606" class="repo-sub">对照原始基线，说明生效条件与未解决问题</text></g>
+<path d="M420 86V112H205V146" class="edge" marker-end="url(#arrow-inference)"/><text x="208" y="120" class="edge-label">没有基线</text>
+<path d="M420 112H635V146" class="edge" marker-end="url(#arrow-inference)"/><text x="635" y="120" class="edge-label">已有基线，想探索</text>
+<path d="M205 226V254H422V186H442" class="edge feedback" marker-end="url(#arrow-inference)"/><text x="262" y="260" class="edge-label">跑通后可转入探索</text>
+<path d="M635 226V285" class="edge" marker-end="url(#arrow-inference)"/>
+<path d="M635 365V422" class="edge" marker-end="url(#arrow-inference)"/>
+<path d="M442 462H334" class="edge" marker-end="url(#arrow-inference)"/>
+<path d="M173 422V325H442" class="edge feedback" marker-end="url(#arrow-inference)"/><text x="293" y="315" class="edge-label">有新假设，继续试</text>
+<path d="M635 502V546" class="edge" marker-end="url(#arrow-inference)"/><text x="683" y="529" class="edge-label">收敛</text>
+<path d="M12 186H4V594H128" class="edge" marker-end="url(#arrow-inference)"/><text x="70" y="565" class="edge-label">基础流程交付</text>
+</svg></div><p class="caption">根据 model-infer-optimize 两份工作流整理。已有基线也可按指定阶段优化。进入探索流程后，保留同一输入和测量范围，才能判断一个改动是否值得留下。</p></figure>
+<ol><li><strong>还没有可靠基线。</strong> 按<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/model-infer-optimize/workflows/optimize-workflow.md">基础流程</a>先做迁移和精度对齐，再按需处理并行策略、KV Cache 与注意力、算子融合、量化和图模式。分析、实施和复核由不同角色承担。若输出漂移，先保留输入与差异，定位迁移或精度问题。</li>
+<li><strong>已有基线，想找下一项改动。</strong> 按<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/model-infer-optimize/workflows/sota-approach-workflow.md">探索流程</a>保存 <code>scenario.md</code> 和第 0 轮性能分布。若时间主要花在等待，先验证是否有可重叠的工作。若热点集中在一段重复计算，再考虑融合或单算子优化。两者都要回到原推理场景复测。</li>
+<li><strong>接手另一位工程师的任务。</strong> 从看板查哪些方案已采纳，从 <code>progress.md</code> 查过程，从 <code>plans/plan-&lt;id&gt;.md</code> 查单项依据。两个方案单独有效，合用时仍可能争用资源。最终验收还要确认组合收益和淘汰项已关闭或回退。</li></ol>
+<p>这与 CAKE 都用实测结果决定下一轮，但优化对象和验收范围不同。即使某个核函数提速，模型还可能受通信、调度或其他算子限制。现有材料也不足以确认两种流程共用同一个搜索算法。</p>
+<h3 id="system-2">同一个“慢”，可能需要三种证据</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="问题、应该查看什么、可以据此做什么决定"><table class="cols3"><thead><tr><th scope="col">问题</th><th scope="col">应该查看什么</th><th scope="col">可以据此做什么决定</th></tr></thead>
 <tbody><tr><th scope="row">这个算子算得对、跑得快吗？</th><td>项目测试或 CANN-Bench 的编译记录、逐用例精度、耗时和比较基线。</td><td>判断版本能否交付，选择需要继续检查的输入。</td></tr>
 <tr><th scope="row">芯片上的时间花在哪里？</th><td>设备性能分析（Profiling）中的计算、搬运、等待、同步和各核心执行时间。</td><td>选择下一次要验证的优化方向。</td></tr>
 <tr><th scope="row">Agent 为什么花了这么久？</th><td>会话、工具、技能和阶段记录。Sentry 可支持过程观察、采集与审计。</td><td>识别重复尝试，检查是否按流程执行，比较技能版本。</td></tr></tbody></table></div>
 <aside class="note"><b>一个容易混淆的关系</b><p>Sentry 观察 Agent 的工作过程，设备 Profiling 观察计算如何执行，CANN-Bench 按题目规则给算子评分。要解释一次修改的收益，应把三类记录关联到同一任务、代码版本、输入和环境。</p></aside>
-<p>要看清上述职责如何在一个具体场景中连起来，下面跟随 CAKE 走一遍从提出需求到交付、再到复盘的过程。</p>
+<h4>如果 Agent 说“已经回归”，维护者怎样复查？</h4>
+<p>先在 <a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/packages/insight/src/lib/swimlane-model.ts">Insight 时间线</a>定位修改之后的工具调用，查测试命令、输入和结束状态。若启用了 CPX，还可以在获准的采集范围内核对当时传入的上下文。再用 <a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/packages/sift/README.md">Sift 审计</a>对照技能或 Agent 的要求，检查有没有漏掉步骤。最后打开同一构建的逐例报告，核对实际加载版本和输出。即使会话中确有测试命令，也可能只跑了一个用例。</p>
+<p>若维护者接着修改了技能，可用相同任务比较两个版本的执行过程与结果。这样能检验新指令是否减少漏测。要进一步判断算子本身有没有变快，还得对齐设备计时范围。</p>
+<p><strong>知识卡里的反例。</strong> 一份 <a href="https://gitcode.com/cann/cannbot-knowledge/blob/ae094d298197928722286205c16649ac502a5686/knowledge/ops/cannbotdsl/runbooks/validations/attention_main_timing_boundary.md">Attention 计时复盘草稿</a>记录，950PR、CANN 9.3、DSL 0.8.2 下，原来的 1.134864× 比较包含元数据准备和主核。复查时两版主核源码和设备代码段相同。若问题改成“主核快了多少”，应从每次主核调用直接取时，再汇总。用总耗时的中位数减去准备耗时的中位数，通常得不到主核耗时的中位数。这是卡片作者的历史观察。</p>
+<p>下面跟随 CAKE 走一遍从提出需求到交付、再到复盘的过程。</p>
 </section>
 
 <!-- 04 一次完整的算子开发 -->
@@ -1055,8 +1345,9 @@
 <tr><th scope="row">开发过程与版本来源</th><td>路线选择、技能版本、执行环境、修复过程及候选版本记录。</td><td>追查结果来自哪次修改，在已有成果上继续。</td></tr></tbody></table></div>
 <p>这份清单描述 CAKE 希望留下的完整工程成果。一次中途停止的任务可能只有部分材料。交付时应把最终包、对应源码、实际测试环境和验证结果放在一起。</p>
 <h3 id="cake-plugin">以 CAKE 为例，从研究机制找到实现入口</h3>
-<p>早期 CAKE 资料链接到 <code>cannbot-skills</code>。在本次核对的版本中，<a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/README.md">技能仓说明</a>记录了场景迁移。应用仓的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/README.md">社区插件目录</a>使用 CAKE2 名称，市场登记名为 <code>cake</code>。插件说明给出的 Claude Code 入口包括 <code>cake:cake</code> 和 <code>cake:cake-evo</code>。这是版本化的文档证据，不能代表所有客户端的实际入口。</p>
-<p>另一个容易忽略的细节是技能的来源。应用仓通常可以通过 <code>plugin-sources.json</code> 声明共享依赖。这个 CAKE 社区插件的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/plugin-sources.json">声明文件</a>中 <code>skills</code> 是空列表，插件目录本身也随附技能。只查共享技能仓会漏掉这部分实现。</p>
+<p>早期 CAKE 资料链接到 <code>cannbot-skills</code>。在本次核对的版本中，<a href="https://gitcode.com/cann/cannbot-skills/blob/f16999bffa33160b623ab9fa7418b3624e5214ba/README.md">技能仓说明</a>记录了场景迁移。应用仓的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/README.md">社区插件目录</a>使用 CAKE2 名称，市场登记名为 <code>cake</code>。插件说明给出的 Claude Code 入口包括 <code>cake:cake</code> 和 <code>cake:cake-evo</code>。这是版本化的文档证据，不能代表所有客户端的实际入口。</p>
+<p>另一个容易忽略的细节是技能的来源。应用仓通常可以通过 <code>plugin-sources.json</code> 声明共享依赖。这个 CAKE 社区插件的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/plugin-sources.json">声明文件</a>中 <code>skills</code> 是空列表，插件目录本身也随附技能。只查共享技能仓会漏掉这部分实现。</p>
+<p><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/.claude-plugin/plugin.json">插件清单</a>标为 <code>cake 0.2.0</code>，列出标准生成、演进和两个部分流程 Agent。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">标准生成指令</a>先检查本地或远端环境。只有代码生成条件时，应把构建、安装、精度和计时分别标成未验证。指令还要求用 <code>PROGRESS.md</code>、技能轨迹和阶段提交记录进展。复查真实任务时，可以从最后一份有验收依据的产物继续。</p>
 <p>下文会继续区分研究机制与仓库入口。需要直接核对实现时，可以查看<a href="#mapping">机制与插件对照表</a>。</p>
 </section>
 
@@ -1156,6 +1447,30 @@
 <tr><th scope="row">主要机制</th><td>CAKE-evo、Advisor、多方案并行探索</td><td>CAKE Book、Self-Evolving Agent、人工审核</td></tr>
 <tr><th scope="row">主要产物</th><td>性能更好的算子版本</td><td>更完善的知识库、Skills、模板和决策规则</td></tr>
 <tr><th scope="row">最终目的</th><td>提升本次交付质量</td><td>提升未来的开发能力</td></tr></tbody></table></div>
+<h4 id="feedback-evidence">从一次修改追到下一次使用</h4>
+<figure class="diagram" data-chart="feedback-evidence">
+<figcaption><b>一条调优建议怎样影响下一轮和下一次任务？</b><button type="button" class="expand" aria-label="放大一条调优建议怎样影响下一轮和下一次任务？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 634" role="img" aria-label="一条调优建议怎样影响下一轮和下一次任务？。左列按社区插件的演进指令整理，实线表示规定的步骤。右列按论文第 5 节整理，虚线表示仍需跨系统记录核实的传递。两列可以从同一次运行取证。">
+<defs><marker id="arrow-feedback-evidence" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" class="tip"/></marker></defs>
+<g class="node primary"><rect x="128" y="9" width="584" height="80" rx="9"/><text x="420" y="41" class="repo-title">选定一个候选，保存修改前后的证据</text><text x="420" y="69" class="repo-sub">代码版本、输入、设备、精度、耗时和失败记录</text></g>
+<rect class="group-frame" x="9" y="130" width="398" height="490" rx="12"/><text x="208" y="163" class="group-title">同一任务 · 插件有流程声明</text>
+<rect class="group-frame" x="433" y="130" width="398" height="490" rx="12"/><text x="632" y="163" class="group-title">后续任务 · 论文描述的机制</text>
+<g class="node"><rect x="30" y="192" width="356" height="80" rx="9"/><text x="208" y="224" class="repo-title">比较本轮通过精度检查的候选</text><text x="208" y="252" class="repo-sub">按轮次和变体查评测结果</text></g>
+<g class="node"><rect x="30" y="332" width="356" height="80" rx="9"/><text x="208" y="364" class="repo-title">Advisor 诊断本轮最优实现</text><text x="208" y="392" class="repo-sub">查 advisor_state.json 中的咨询状态</text></g>
+<g class="node"><rect x="30" y="476" width="356" height="80" rx="9"/><text x="208" y="508" class="repo-title">把可用建议带入下一轮</text><text x="208" y="536" class="repo-sub">对照提示、代码差异和重新测量的结果</text></g>
+<g class="node"><rect x="454" y="192" width="356" height="80" rx="9"/><text x="632" y="224" class="repo-title">CAKE CI 汇集多次运行</text><text x="632" y="252" class="repo-sub">保留来源、适用环境和反例</text></g>
+<g class="node"><rect x="454" y="332" width="356" height="80" rx="9"/><text x="632" y="364" class="repo-title">CAKE Book 保存经验与审核状态</text><text x="632" y="392" class="repo-sub">稳定规则可另提变更，交维护者审核</text></g>
+<g class="node"><rect x="454" y="476" width="356" height="80" rx="9"/><text x="632" y="508" class="repo-title">追到另一项任务</text><text x="632" y="536" class="repo-sub">查检索命中或规则版本、采用与复测</text></g>
+<path d="M420 89V110H44V192" class="edge" marker-end="url(#arrow-feedback-evidence)"/>
+<path d="M420 110H796V192" class="edge feedback" marker-end="url(#arrow-feedback-evidence)"/>
+<path d="M208 272V332" class="edge" marker-end="url(#arrow-feedback-evidence)"/><text x="271" y="308" class="edge-label">取最优者</text>
+<path d="M208 412V476" class="edge" marker-end="url(#arrow-feedback-evidence)"/><text x="286" y="449" class="edge-label">还有下一轮时</text>
+<path d="M632 272V332" class="edge feedback" marker-end="url(#arrow-feedback-evidence)"/><text x="705" y="308" class="edge-label">整理与审核</text>
+<path d="M632 412V476" class="edge feedback" marker-end="url(#arrow-feedback-evidence)"/><text x="723" y="449" class="edge-label">检索或应用规则</text>
+<text x="208" y="592" class="repo-sub">诊断失败时也可继续搜索</text>
+<text x="632" y="592" class="repo-sub">仍需独立对照才能估计复用收益</text>
+</svg></div><p class="caption">左列按社区插件的演进指令整理，实线表示规定的步骤。右列按论文第 5 节整理，虚线表示仍需跨系统记录核实的传递。两列可以从同一次运行取证。</p></figure>
+<p>假设一次调优减少了向量指令调用。要确认建议影响了下一轮，可以按<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent 的记录约定</a>，核对建议内容、下一轮实际改动和计时。若要确认另一位开发者也用到了这条经验，还得找到共享条目或合并后的规则，以及第二次任务采用它的证据。单独看到复盘文件，只能确认留下了记录。<a href="#mapping">第 7 章逐项对照论文与实现</a>。</p>
 <aside class="note"><b>两种反馈发生的时间不同</b><p>一次评测可以立即影响下一轮候选方案。跨任务经验可能要经过多次运行、反例检查和人工审核才适合推广。系统级改进也可以来自普通生成任务中的失败记录。</p></aside>
 </section>
 
@@ -1164,7 +1479,7 @@
 <div class="num">07</div>
 <h2>支撑算子开发的四个核心设计</h2>
 <p class="lead">以 CAKE 为例，下面依次解释四个决定。用什么路线实现？怎样确认每一步都做对了？性能不够时先改什么？哪些经验值得下次继续用？</p>
-<nav class="local-nav" aria-label="本章选读"><a href="#routing">7.1　路线选择</a><a href="#skills">7.2　分阶段验证</a><a href="#tuning">7.3　性能调优</a><a href="#knowledge">7.4　知识复用</a></nav>
+<template class="chapter-links"><a href="#routing">7.1　路线选择</a><a href="#skills">7.2　分阶段验证</a><a href="#tuning">7.3　性能调优</a><a href="#knowledge">7.4　知识复用</a><a href="#mapping">论文与实现</a><a href="#fastgelu">读一份评测结果</a></template>
 <h3 id="routing">7.1　为当前算子选择合适的开发路线</h3>
 <p>同一台芯片上，逐元素计算、按索引取数和矩阵卷积对代码生成能力的要求不同。CAKE-Router 先判断哪些路线可用，再结合算子结构和历史评测，估计哪条路线更值得先试。</p>
 <p>这里的 DSL 是 Domain-Specific Language，即领域特定语言。它用于表达某一专业领域的计算逻辑，之后可以进一步转换为适合目标硬件执行的代码。</p>
@@ -1239,7 +1554,7 @@
 <h4>为什么要保留中间产物？</h4>
 <p>即使任务最终没有交付，接手的人也能分清哪些步骤已经通过、哪一份产物失败、尝试过哪些修复，以及哪些判断还没有被验证。分阶段保留证据有助于检查、追踪、恢复和复现，也让不同 Agent 能围绕同一份工程继续工作。</p>
 <aside class="note"><b>接手一个算子时，可以检查这些材料</b><p>算子规格、参考实现、Host Tiling 和 Kernel 源码、构建配置、可安装的 CANN 包、Python 调用接口，以及与同一版本对应的精度结果、性能记录和来源。只看到代码或一次编译成功，还不能判断交付是否完整。</p></aside>
-<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">社区插件的生成 Agent 定义</a>列出了规格生成、参考实现、函数化、代码转换、评测、调试和执行追踪等技能，也明确了标准生成路径的适用范围。其他场景的阶段划分可以不同，见<a href="#mapping">仓库与能力对照</a>。</p>
+<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">社区插件的生成 Agent 定义</a>列出了规格生成、参考实现、函数化、代码转换、评测、调试和执行追踪等技能，也明确了标准生成路径的适用范围。其他场景的阶段划分可以不同，见<a href="#mapping">仓库与能力对照</a>。</p>
 <p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S2">CAKE §2 · 阶段产物、检查与失败恢复</a></p>
 <h3 id="tuning">7.3　根据真实设备的 Profiling 数据自动调优</h3>
 <p>演进模式（CAKE-evo）从一个可用实现出发。性能分析助手 Advisor 先找耗时原因，不同 Agent 再独立修改候选版本。每个版本都要重新检查正确性，才能比较速度。</p>
@@ -1316,7 +1631,7 @@
 <h4 id="tuning-6">什么时候停止？</h4>
 <p>停止探索后，系统保留满足正确性要求、性能最好的版本。最后还要在目标环境里验收交付包。</p>
 <p>CAKE-evo 在接近估算的耗时下界或用完预算时结束。优化结束后，系统从验证有效的修改中提取候选规则。这个步骤称为 Post-Evolution Mining（PMR），它把当前算子的优化工作与跨任务知识复用联系起来。</p>
-<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent 定义</a>描述了变体、评测、Advisor 和复盘。另一个入口 <a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/ops-perf-optimize/quickstart.md">AscendC 性能调优插件</a>围绕基线评估、前处理、诊断、实施验证和后处理组织工作。实际使用时需要区分这两套流程。</p>
+<p><strong>仓库对照</strong>　<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent 定义</a>描述了变体、评测、Advisor 和复盘。另一个入口 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-perf-optimize/quickstart.md">AscendC 性能调优插件</a>围绕基线评估、前处理、诊断、实施验证和后处理组织工作。实际使用时需要区分这两套流程。</p>
 <p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S4">CAKE §4 · 性能估计、并行搜索和策略库</a></p>
 <h3 id="knowledge">7.4　把每次开发经验转成可复用的知识</h3>
 <p>当前算子优化结束后，最终源码只保留了被采用的实现。被否决的方案、曾经错误的瓶颈判断和跨设备失败，往往更能说明一条经验在什么条件下才有效。</p>
@@ -1360,11 +1675,45 @@
 <h3 id="mapping">这四个设计在仓库里能找到哪些对应？</h3>
 <p>“支持调优”可以指论文描述了一套算法、插件定义了一条流程，也可以指开发者在某个产品版本中确实能执行它。核对时要分别找到机制、实现入口和实际运行证据。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="关心的机制、在仓库里能对应到什么、仍需区分或核实什么"><table class="cols3"><thead><tr><th scope="col">关心的机制</th><th scope="col">在仓库里能对应到什么</th><th scope="col">仍需区分或核实什么</th></tr></thead>
-<tbody><tr><th scope="row"><a href="#skills">分阶段生成</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">生成 Agent</a>声明规格、参考、转换、评估、调试和追踪技能。</td><td>该文件将标准路径限定为 Vector 算子。其他路径要另查 Agent、设备和具体版本。</td></tr>
-<tr><th scope="row"><a href="#tuning">并行演进</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent</a>描述并行变体、评测、Advisor 和复盘。还有<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial.md">部分流程子 Agent</a>。</td><td>定义能说明预期执行方式。实际并行度、费用、暂停和恢复体验需要运行记录。</td></tr>
-<tr><th scope="row"><a href="#routing">实现路线</a></th><td>有独立的 <a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial-simt.md">SIMT 子流程</a>，应用仓也有不同语言的场景插件。</td><td>无法仅据这些目录确认四路线统计模型已完整集成，也无法还原匿名 DSL 名称。</td></tr>
+<tbody><tr><th scope="row"><a href="#skills">分阶段生成</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake.md">生成 Agent</a>声明规格、参考、转换、评估、调试和追踪技能。</td><td>该文件将标准路径限定为 Vector 算子。其他路径要另查 Agent、设备和具体版本。</td></tr>
+<tr><th scope="row"><a href="#tuning">并行演进</a></th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进 Agent</a>描述并行变体、评测、Advisor 和复盘。还有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial.md">部分流程子 Agent</a>。</td><td>定义能说明预期执行方式。实际并行度、费用、暂停和恢复体验需要运行记录。</td></tr>
+<tr><th scope="row"><a href="#routing">实现路线</a></th><td>有独立的 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-partial-simt.md">SIMT 子流程</a>，应用仓也有不同语言的场景插件。</td><td>无法仅据这些目录确认四路线统计模型已完整集成，也无法还原匿名 DSL 名称。</td></tr>
 <tr><th scope="row"><a href="#knowledge">知识复用</a></th><td>知识仓提供知识卡，CAKE 插件也声明了文档检索等技能。</td><td>文档检索不能单独证实跨用户写回、审核、过期处理和规则更新整套机制。</td></tr>
 <tr><th scope="row"><a href="#evaluation">评测与追踪</a></th><td>算子评测、Agent 过程追踪和设备 Profiling 分别能回答正确性、执行过程和耗时问题。</td><td>需要通过同一次运行、同一版本和同一环境关联，才可解释一次修改的收益。</td></tr></tbody></table></div>
+<p>沿着论文图 1 往下查，有四处差异会改变对产品能力的判断。</p>
+<h4>路线选择与调优建议各自做什么决定？</h4>
+<p>论文 §3、表 2 的 Router 先排除设备和算子不支持的路线，再用八维特征与历史评测估计候选表现。插件里的 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/scripts/analysis_engine/workflow.py">Advisor 路由函数</a>也会选择路径，但它根据规则得分和覆盖情况决定怎样给出性能建议。两者面对的问题不同。要确认论文路由已经接入，需看到同一次生成中的可行路线、特征、版本、预测值和最终选择，还要能复算排序。仅有 SIMT 子流程或设备分支，证据仍不够。</p>
+<h4>阶段说明、可执行脚本和强制检查有什么区别？</h4>
+<p>论文 §2 用 <code>op_desc.json</code> 串起规格、参考实现、转换和评测。仓中既有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/op-desc-generation/SKILL.md">规格生成指令</a>，也有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-evaluation/scripts/build_and_install.py">构建安装脚本</a>与<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-evaluation/scripts/evaluate.py">逐用例评测代码</a>。至于未通过时能否结束，还取决于宿主是否挂载检查，以及检查读到了什么。下面的例子能把三者区分开。</p>
+<figure class="diagram" data-chart="evaluation-check">
+<figcaption><b>从一条用例到一轮候选，在哪一步判断通过？</b><button type="button" class="expand" aria-label="放大从一条用例到一轮候选，在哪一步判断通过？">放大查看 ↗</button></figcaption>
+<div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 573" role="img" aria-label="从一条用例到一轮候选，在哪一步判断通过？。上半图依据 evaluate.py 的逐例处理，下半图依据演进 Agent 的选择要求。虚线是需要用实际轮次记录核对的字段转换。">
+<defs><marker id="arrow-evaluation-check" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9Z" class="tip"/></marker></defs>
+<g class="node primary"><rect x="208" y="6" width="424" height="80" rx="9"/><text x="420" y="38" class="repo-title">运行一个用例，对照参考输出</text><text x="420" y="66" class="repo-sub">先检查执行和精度</text></g>
+<g class="node"><rect x="10" y="143" width="380" height="80" rx="9"/><text x="200" y="175" class="repo-title">记录错误或精度失败</text><text x="200" y="203" class="repo-sub">保留用例与诊断，回查规格、分块或实现</text></g>
+<g class="node"><rect x="450" y="143" width="380" height="80" rx="9"/><text x="640" y="175" class="repo-title">按配置测量性能</text><text x="640" y="203" class="repo-sub">有可用计时才计入加速比汇总</text></g>
+<g class="node primary"><rect x="132" y="273" width="576" height="80" rx="9"/><text x="420" y="305" class="repo-title">汇总整份候选的评测结果</text><text x="420" y="333" class="repo-sub">同时读通过数、总数、逐例状态和几何平均加速比</text></g>
+<g class="node"><rect x="132" y="396" width="576" height="54" rx="9"/><text x="420" y="428" class="repo-title">演进 Agent 按要求筛选精度通过的实现</text></g>
+<g class="node"><rect x="10" y="486" width="380" height="80" rx="9"/><text x="200" y="518" class="repo-title">有可用候选</text><text x="200" y="546" class="repo-sub">排序、分层取样，用诊断指导下一轮</text></g>
+<g class="node"><rect x="450" y="486" width="380" height="80" rx="9"/><text x="640" y="518" class="repo-title">没有成功候选</text><text x="640" y="546" class="repo-sub">检查失败记录与停止条件</text></g>
+<path d="M420 86V111H200V143" class="edge" marker-end="url(#arrow-evaluation-check)"/><text x="200" y="120" class="edge-label">出错或未通过</text>
+<path d="M420 111H640V143" class="edge" marker-end="url(#arrow-evaluation-check)"/><text x="640" y="120" class="edge-label">精度通过</text>
+<path d="M200 223V273" class="edge" marker-end="url(#arrow-evaluation-check)"/>
+<path d="M640 223V273" class="edge" marker-end="url(#arrow-evaluation-check)"/>
+<path d="M420 353V396" class="edge feedback" marker-end="url(#arrow-evaluation-check)"/><text x="514" y="381" class="edge-label">核对整包判定</text>
+<path d="M200 450V486" class="edge" marker-end="url(#arrow-evaluation-check)"/>
+<path d="M640 450V486" class="edge" marker-end="url(#arrow-evaluation-check)"/>
+</svg></div><p class="caption">上半图依据 evaluate.py 的逐例处理，下半图依据演进 Agent 的选择要求。虚线是需要用实际轮次记录核对的字段转换。</p></figure>
+<h4 id="fastgelu">案例三　FastGelu 显示 1.01×，为什么还要回查第 10 例？</h4>
+<p><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/ascendc-evaluation/SKILL.md">评测技能的 JSON 示例</a>给出 <code>passed_cases = 9</code>、<code>total_cases = 10</code> 和 <code>geometric_mean_speedup = 1.01</code>。第 10 例 <code>non_aligned</code> 报分块错误。这是文档为解释格式给出的样例。正确的接手动作是保留失败输入、核查分块并回归，不能据平均加速比验收整包。</p>
+<p><strong>代码实现。</strong> <code>_run_one_case</code> 先检查结果，精度失败会提前返回。汇总时只收集可用的加速比，另算是否全部通过。演进指令要求只给精度通过的实现排序，并描述了 <code>precision_passed</code> 和 <code>speedup</code> 等字段。评测脚本可写出的顶层字段则包括通过数、总数、几何平均值和逐例列表。两处格式有差别，需用含失败项的真实轮次核对转换和筛选，尚不能据此判定误选。</p>
+<aside class="note"><b>本地验证 · 允许结束能证明精度通过吗？</b><p>直接调用 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/hooks/check_eval_done.sh">停止检查脚本</a>并提供模拟结果。设置输出目录后，缺文件、0/10、9/10 均返回 <code>block</code>，10/10 返回 <code>approve</code>。未设置 <code>CAKE_OUTPUT_DIR</code>，或文件只有空对象时，也返回 <code>approve</code>。因此验收仍要读取有效用例数与逐例报告。本次未验证宿主是否在每次运行中触发该脚本。</p></aside>
+<h4>论文做了 20 轮，安装插件也会跑 20 轮吗？</h4>
+<p>论文 §4、图 5 用性能下界和预算解释停止时机。<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md">演进指令</a>支持从描述开始共享前置产物，也支持从已有内核建立基线。它把不同候选分目录评测，从不同表现层次取样，并用最优候选的 Advisor 诊断指导下一轮。诊断失败仍可利用已有候选。默认参数是目标 2×、最多 2 轮、每轮并行数 3。达到目标、没有成功候选或轮数用尽都可结束。论文图 6 的 20 轮是<a href="#case">特定实验</a>。</p>
+<p>核实一次演进，可以把各轮评测、<code>advisor_state.json</code> 与 <code>skill_trace_aggregate.json</code> 对齐，检查建议有没有进入下一轮，哪次尝试被放弃，交付版本是否确实来自通过验收的候选。配置的并行数也要与实际重叠执行时间分开记录。</p>
+<h4>从“查到一条经验”到“下一次任务受益”，中间缺什么？</h4>
+<p>论文 §5、§6.2 描述了运行归档、CAKE Book 检索与更新、持续观察 CI 的自演进 Agent，以及人工审核后把稳定经验写入规则的过程。社区插件有<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/cake-docs-search/SKILL.md">本地文档检索与在线补查</a>、<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/skill-trace/SKILL.md">技能追踪</a>和<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/cake-review/SKILL.md">任务复盘</a>。演进指令还规定，最佳结果超过基线、轮间诊断至少成功一次且规则尚未更新等条件满足后，才尝试在结束时提炼规则。复盘失败也可能继续交付。</p>
+<p>要确认跨任务复用，应沿一条具体修复找到来源运行、适用环境、审核状态、入库或合并记录，再找下一次检索、采用和复测结果。若还要声称复用改善了成功率，需要同任务、同预算的对照。七个镜像尚不足以把公开知识仓等同于 CAKE Book，或把 Sentry 等同于论文的 CI 平台。</p>
 <p>这些对应关系说明从哪里开始查证。要判断某个安装版本中的实际行为，还需要把插件声明、依赖版本与同一次运行留下的文件对起来。<a href="#repo-sources">来源部分</a>列出了各仓版本和安装差异。</p>
 </section>
 
@@ -1372,8 +1721,8 @@
 <section id="examples">
 <div class="num">08</div>
 <h2>用 CANNBot 开发和调优算子，效果怎么样？</h2>
-<p class="lead">先看 CAKE 在 53 个算子上能覆盖多少输入，再跟进一个算子的 20 轮调优。前者帮助判断覆盖范围，后者展示性能怎样改善、付出了什么成本，以及为什么最后还需要修复。以下均为研究团队报告的结果。</p>
-<nav class="local-nav" aria-label="本章选读"><a href="#evaluation">8.1　整体开发能力</a><a href="#case">8.2　单算子调优</a><a href="#metrics">如何理解加速比</a></nav>
+<p class="lead">先看 CAKE 在 53 个算子上能覆盖多少输入，再跟进一个算子的 20 轮调优。前者帮助判断覆盖范围，后者展示性能怎样改善、付出了什么成本，以及为什么最后还需要修复。两组实验数字来自研究团队。穿插的题目与源码对照单独标明。</p>
+<template class="chapter-links"><a href="#evaluation">8.1　整体开发能力</a><a href="#bench-versions">题集与评分</a><a href="#case">8.2　单算子调优</a><a href="#engram-files">对读题目与实现</a><a href="#metrics">如何理解加速比</a></template>
 <h3 id="evaluation">8.1　面对不同难度的算子，能完成多少？</h3>
 <h4>在哪台设备上，测了哪些任务？</h4>
 <div class="scroll" tabindex="0" role="region" aria-label="项目、实验设置"><table class="cols2"><thead><tr><th scope="col">项目</th><th scope="col">实验设置</th></tr></thead>
@@ -1410,6 +1759,10 @@
 <tr><th scope="row">Level 4</th><td>8</td><td>100%</td><td>94.84%</td><td>74.11</td><td>63.34</td></tr></tbody></table></div>
 <p>最难的 Level 4 有 8 个算子，隐藏用例通过率为 94.84%，综合得分为 63.34。两列不能相减来估计性能损失。若要追查某个算子的得分，还要查看它的逐项计分、失败输入与耗时基线。摘要中的平均加速比 1.334× 也没有在正文详细展开聚合方法。</p>
 <p class="ref">依据　<a href="https://arxiv.org/html/2610.31034v1#S6">CAKE §6 · 图 7、榜单快照和观测证据</a></p>
+<h4 id="bench-versions">今天打开评测仓，能直接重算论文分数吗？</h4>
+<p>先区分题集、引擎和榜单快照。论文 §6 的 53 题来自 v1.1。仓内<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/archives/season1/tasks/metadata/VERSION">第一季归档的题集版本文件</a>写的是 <code>1.0.0</code>。题数相同只提供了追查起点。要重建论文结果，还需找回对应修订、隐藏输入、当时的评测引擎、设备基线和逐题择优记录。</p>
+<p><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/tasks/metadata/VERSION">当前默认题集</a>为 <code>2.1.0</code>。按<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/guide/season2_migration.md">迁移说明</a>与<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/tasks/suite_manifest.json">平台清单</a>，公开用例为每题 20 个，950PR 和 950DT 各计 60 题，910B2 和 910C 要排除两道不支持的题，各计 58 题。部分性能基线含估算值，仍待设备复验。</p>
+<p><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/src/kernel_eval/base/score_weights.py">权重代码</a>给了两档。按编译运行、精度、全通过奖励、性能的顺序，第一档是 20 / 30 / 0 / 50，第二档是 5 / 20 / 5 / 70。默认可由题集主版本决定，也允许覆盖。复核时还要保存<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/src/kernel_eval/report/scoring.py">性能公式与汇总方式</a>。即使两个分数都以 100 分为满分，分母、权重和基线也可能不同。</p>
 <h3 id="case">8.2　对一个已经能运行的算子，继续优化能快多少？</h3>
 <h4>为什么选择 EngramGateFusion？</h4>
 <p><code>EngramGateFusion</code> 是 CANN-Bench 中的一个 Level 3 算子，涉及门控递推计算和扩张深度卷积等计算过程。</p>
@@ -1417,6 +1770,11 @@
 <p>因此，作者采用三个不同的参照对象。</p>
 <ol><li>CAKE 自己生成的第一个可运行版本。</li><li>原始、未融合的 PyTorch 组合实现。</li><li>根据硬件能力估算的理论执行时间下界。</li></ol>
 <p>三个参照分别回答不同问题。第一轮实现用来衡量迭代收益。未融合的 PyTorch 组合实现原本要发起大约一百次小算子调用，可以用来观察融合效果。理论下界则提示在理想条件下还有多大的差距。</p>
+<h4 id="engram-files">把同一个算子放回题目、插件和论文中看</h4>
+<p><strong>从题目看规格。</strong> CANN-Bench 的 <a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/tasks/level3/engram_gate_fusion/desc.md">EngramGateFusion 题面</a>要求融合门控、卷积、激活和残差等计算。<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/tasks/level3/engram_gate_fusion/golden.py">参考实现</a>返回特征 <code>output</code> 和供后续解码使用的 <code>conv_state_out</code>。如果只核对当前特征，就可能遗漏下一次调用所需的状态。论文 §2 强调在规格里保留可选输入和输出形状，在这里有直接的工程意义。</p>
+<p><strong>从用例看边界。</strong> <a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/tasks/level3/engram_gate_fusion/cases.yaml">公开用例</a>第 2 例只有一个 token，带历史卷积状态。第 13 例没有该输入，序列长 127，隐藏维为 769。复查时既要走两条状态路径，也要检查非整齐形状的分块与写回。这里举的是仓中用例，不能据编号推断论文失败的是哪几例。</p>
+<p><strong>从实现看是否可比。</strong> DSL 仓的 <a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/samples/vector/engram_gate/README.md">engram_gate</a> 也做门控与残差更新，并有<a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/test/vector/engram_gate/test_engram_gate.py">精度用例</a>，但接口只返回一个张量。直接把它的计时与这道双输出融合题比较，会混入计算范围差异。</p>
+<p><strong>从故障看该回到哪一步。</strong> CAKE 插件的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-community/collaborative-agent-kernel-evolution/skills/code-performance-advisor/notes/compilation_issues_and_fixes.md">同名算子排障笔记</a>记载，构建进度到了 100%，仍缺少二进制和描述文件，排查发现构建脚本为空。此时应先核对构建产物。论文第 20 轮处理的是跨设备的内存布局问题，见下文。两份材料没有共同的运行标识可证明它们属于同一次故障。</p>
 <h4>20 轮优化取得了什么结果？</h4>
 <figure class="bars"><figcaption>同一台 Ascend 910B2 上，20 组输入的设备总耗时</figcaption><div><span>第 1 轮</span><i></i><b>1,451.7 μs</b></div><div><span>第 19 轮</span><i style="width:53.43%"></i><b>775.7 μs</b></div><p><strong>耗时减少 46.6%</strong>　共节省 676.0 微秒。以第 1 轮实现为基线。</p></figure>
 <div class="scroll" tabindex="0" role="region" aria-label="指标、结果"><table class="cols2"><thead><tr><th scope="col">指标</th><th scope="col">结果</th></tr></thead>
@@ -1547,7 +1905,7 @@
 <p>因此，知识库相关体验还需要考虑来源追溯、适用范围、审核状态和反馈机制。</p>
 <h3 id="surfaces">同一个决策，在不同产品里怎样呈现？</h3>
 <p>Design Lab 已有一份<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#overview">CANNBot CLI 设计模式</a>，可以对照其中的会话分组、状态提示和键盘操作，理解多任务的展示方式。这是设计资料。某个版本的 CLI、IDE 或 Web 是否能从任务直接定位性能记录、重试阶段或接管候选版本，需要以对应构建和操作记录为准。</p>
-<p>在具体任务中，可以把“工作流允许做什么”和“工作台如何呈现”分开对照。例如，<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/ops-perf-optimize/quickstart.md">性能调优插件的使用说明</a>给出自动化和交互式两种方式。开发者可以让 Agent 按已确认目标连续推进，也可以在分析或试改后暂停，审阅证据、调整约束再继续。这个事实有助于理解为什么界面需要呈现等待原因。</p>
+<p>在具体任务中，可以把“工作流允许做什么”和“工作台如何呈现”分开对照。例如，<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/ops-perf-optimize/quickstart.md">性能调优插件的使用说明</a>给出自动化和交互式两种方式。开发者可以让 Agent 按已确认目标连续推进，也可以在分析或试改后暂停，审阅证据、调整约束再继续。这个事实有助于理解为什么界面需要呈现等待原因。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="工程任务中的时刻、已有的 CLI 设计参照、仍需在产品中核对"><table class="cols3"><thead><tr><th scope="col">工程任务中的时刻</th><th scope="col">已有的 CLI 设计参照</th><th scope="col">仍需在产品中核对</th></tr></thead>
 <tbody><tr><th scope="row">提交需求，进入具体工作</th><td><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p01">常驻指令台</a>与<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p02">发送即下钻</a>描述从选择 Agent 到进入原生会话的过程。</td><td>是否能看到本次选用的插件、设备和工作目录？</td></tr>
 <tr><th scope="row">多个任务同时运行</th><td><a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html#p03">会话舱与分组列表</a>提供分组和单会话两种预览。</td><td>一次演进内部的候选版本是否能对应到独立会话？两者不一定一一对应。</td></tr>
@@ -1582,9 +1940,12 @@
 <h2>CANNBot 对 PyPTO 开发和性能分析有什么影响？</h2>
 <p class="lead">对 PyPTO 开发者，已经可以从应用仓查到专门组织开发和调优的插件。进一步把 Agent 的判断、代码改动与性能泳道关联起来，是可以验证的工具设计方向。两类证据需要分开看。</p>
 <h3 id="pypto-workflow">PyPTO 插件已经怎样组织开发和调优？</h3>
-<p>应用仓的<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/plugins-official/pypto-op-orchestrator/README.md">PyPTO 算子插件</a>明确区分完整开发和单独调优。完整流程有七个阶段。Golden 指用于核对输出的正确性参照。</p>
+<p>应用仓的<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/README.md">PyPTO 算子插件</a>明确区分完整开发和单独调优。完整流程有七个阶段。Golden 指用于核对输出的正确性参照。</p>
 <figure class="flow" aria-label="PyPTO 插件文档中的七个阶段"><figcaption>PyPTO 插件文档中的七个阶段</figcaption><ol><li>需求规划</li><li>Golden 生成</li><li>算子设计</li><li>验证准备</li><li>算子实现</li><li>精度验证</li><li>性能调优</li></ol></figure>
 <p>如果仅做调优，需要保留前面的开发产物和阶段记录，供 Agent 检查前置条件。未指定性能目标时，工作流仍要求检查精度回归和产物。指定目标后要核对实测耗时，若以达到硬件极限为理由结束，也要提交可核实的论证。</p>
+<h4 id="relu-input">拿仓里的 ReLU 样例走一遍</h4>
+<p><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/example/README.md">样例目录</a>提供的是输入。要求对形状 <code>[16, 16384]</code> 的 float32 张量逐元素取 <code>max(x, 0)</code>。开发者可以给出 <code>REQUIRE.md</code>，也可以预置参考实现、输入构造和说明。示例提示里的 <strong>2.85 μs 是设定目标</strong>，取自示例基线。要判断是否达标，仍需对应设备的测量记录。</p>
+<p><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/plugins-official/pypto-op-orchestrator/workflows/pypto-op-develop.yaml">完整流程配置</a>在七个阶段之前先查环境、整理用例。规划后应有 <code>SPEC.md</code> 和 <code>API_REPORT.md</code>，随后才有方案和实现。执行者与验收者分工，状态通过指定工具写入 <code>.orchestrator_state.json</code>。该流程并发上限为 1。若只收到输入样例，先查阶段产物和精度记录，就能判断是否具备直接调优的条件。</p>
 <p>这个例子说明，两个工作流都可能要求先验证正确性、再调优。要判断它们是否使用同一套路由、并行搜索或知识回写，仍需更具体的代码与运行证据。</p>
 <aside class="note"><b>PyPTO 与 CAKE 的关系</b><p>可以确认 CANNBot 提供专门的 PyPTO 工作流。CAKE 使用 DSL-A、DSL-B 和 DSL-C 等匿名名称，尚不能确认 PyPTO 对应哪条路线，也不能从共同的开发步骤推断 PyPTO 已经采用全部 CAKE 机制。</p></aside>
 <h3>哪些机制值得带到 PyPTO 工具中？</h3>
@@ -1646,24 +2007,35 @@
 <div class="num">12</div>
 <h2>来源、版本与常用术语</h2>
 <p class="lead">要判断一项能力适用于什么场景，可以分别查仓库中的实现入口、对应产品的设计或使用说明，以及带有硬件条件的运行记录。以下列出本报告采用的材料与证据边界。</p>
+<template class="chapter-links"><a href="#repo-sources">七仓版本</a><a href="#checks">本地检查</a><a href="#product-sources">产品依据</a><a href="#sources-2">论文索引</a><a href="#glossary">术语</a></template>
 <h3 id="repo-sources">仓库版本与实现入口</h3>
-<p>仓库核对日期为 2026 年 12 月 5 日。应用范围主要依据<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/README.md">应用仓说明</a>，插件组织与安装关系依据<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">仓库架构说明</a>。各仓的提交和主要文件列在下表。CLI 示例来自本站<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html">设计模式</a>。本报告未安装验证各端，也未复跑论文实验。</p>
+<p>2026 年 12 月 7 日逐仓核对本地 master 的提交和工作树，未同步远端。下列链接按镜像提交定位，不代表线上最新版。应用范围主要依据<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/README.md">应用仓说明</a>，插件组织与安装关系依据<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/repository-guide.md">仓库架构说明</a>。各仓的提交和主要文件列在下表。CLI 示例来自本站<a href="../../design/cannbot-cli-patterns/cannbot-cli-patterns.html">设计模式</a>。本报告未安装验证各端，也未复跑论文实验。</p>
 <p>下表前六项构成第 3 章的系统视图。最后一项提供生态收录和分发信息。仓名链接定位到对应提交的说明文件或索引。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="要查的能力、仓库与提交、可以从这里了解什么"><table class="cols3"><thead><tr><th scope="col">要查的能力</th><th scope="col">仓库与提交</th><th scope="col">可以从这里了解什么</th></tr></thead>
-<tbody><tr><th scope="row">任务组织与交付</th><td><a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/docs/repository-guide.md">cannbot</a> <code>6e3bfdd7</code></td><td>维护插件、流程、Agent、Hooks 和安装器。先从具体场景找到入口，再核对插件的技能依赖和适配客户端。</td></tr>
-<tr><th scope="row">领域技能</th><td><a href="https://gitcode.com/cann/cannbot-skills/blob/0e6b9c689b406252eedbdcdaa8fbbe1c914775c8/docs/feature-list.md">cannbot-skills</a> <code>0e6b9c68</code></td><td>用各领域的 <code>SKILL.md</code>、脚本、模板和参考资料描述如何执行专业步骤。部分场景编排已迁往应用仓。</td></tr>
-<tr><th scope="row">描述算子实现</th><td><a href="https://gitcode.com/cann/cannbot-dsl/blob/4a257de95e7fcff09d4432504a9c89f64dd10c16/docs/zh/guide/overview.md">cannbot-dsl</a> <code>4a257de9</code></td><td>用 Python 表达分块、片上存储、搬运和计算。样例有助于理解开发语言与设备代码之间的关系。</td></tr>
-<tr><th scope="row">检索知识</th><td><a href="https://gitcode.com/cann/cannbot-knowledge/blob/c234ad30cf08391830e7f5e6dd09522f89f5cfec/knowledge/index.md">cannbot-knowledge</a> <code>c234ad30</code></td><td>提供编程、API、调优、排障等知识卡及检索服务。可以顺着索引核对原始资料和适用条件。</td></tr>
+<tbody><tr><th scope="row">任务组织与交付</th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/docs/repository-guide.md">cannbot</a> <code>fdb5a9e6</code></td><td>维护插件、流程、Agent、Hooks 和安装器。先从具体场景找到入口，再核对插件的技能依赖和适配客户端。</td></tr>
+<tr><th scope="row">领域技能</th><td><a href="https://gitcode.com/cann/cannbot-skills/blob/f16999bffa33160b623ab9fa7418b3624e5214ba/docs/feature-list.md">cannbot-skills</a> <code>f16999bf</code></td><td>用各领域的 <code>SKILL.md</code>、脚本、模板和参考资料描述如何执行专业步骤。部分场景编排已迁往应用仓。</td></tr>
+<tr><th scope="row">描述算子实现</th><td><a href="https://gitcode.com/cann/cannbot-dsl/blob/95b1a955462e340f1e7674c1f8ff47bf7fe14034/docs/zh/guide/overview.md">cannbot-dsl</a> <code>95b1a955</code></td><td>用 Python 表达分块、片上存储、搬运和计算。样例有助于理解开发语言与设备代码之间的关系。</td></tr>
+<tr><th scope="row">检索知识</th><td><a href="https://gitcode.com/cann/cannbot-knowledge/blob/ae094d298197928722286205c16649ac502a5686/knowledge/index.md">cannbot-knowledge</a> <code>ae094d29</code></td><td>提供编程、API、调优、排障等知识卡及检索服务。可以顺着索引核对原始资料和适用条件。</td></tr>
 <tr><th scope="row">观察 Agent 运行</th><td><a href="https://gitcode.com/cann/cannbot-sentry/blob/67ac13c38885fa13810f5034aeb356c12631e45b/README-zh.md">cannbot-sentry</a> <code>67ac13c3</code></td><td>Insight 展示会话和工具时间线，CPX 采集上下文，Sift 用于审计与评估。Agent 花了多久和设备运行一个算子花了多久，来自不同层面的观测。</td></tr>
 <tr><th scope="row">评价算子</th><td><a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/docs/spec/benchmark_spec.md">cann-bench</a> <code>2111d82d</code></td><td>定义题集、用例、精度和性能评分。当前快照默认 Season 2 共 60 题。查历史实验要回到<a href="https://gitcode.com/cann/cann-bench/blob/2111d82d9251d36d0600a2426297a82ade5ef4c6/archives/season1/README.md">第一季归档</a>核对修订。</td></tr>
 <tr><th scope="row">生态收录与分发</th><td><a href="https://gitcode.com/Ascend/agent-skills/blob/25ff511dc01e4db903e5ffdfd178425671881086/README.md">agent-skills</a> <code>25ff511d</code></td><td>昇腾生态的技能索引与分发入口。<code>official/CANNBot</code> 引用指定版本的技能仓，收录关系本身不能证明某个客户端已经安装。</td></tr></tbody></table></div>
-<aside class="note"><b>为什么仓库中的版本和安装版本可能不同？</b><p>应用仓记录的共享技能子模块提交为 <code>fd4c2b18</code>，生态技能索引指向 <code>c24e8b5b</code>，独立技能仓快照为 <code>0e6b9c68</code>。按<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/script/docs/cannbot-workflows.md">统一安装说明</a>，依赖公共技能的通用源码安装默认获取相应分支的最新提交，也可指定版本。npm 安装使用包内资源。复查实装时，应结合插件声明、安装包和 <code>cannbot-plugin.json</code> 中的记录。</p></aside>
+<aside class="note"><b>为什么仓库中的版本和安装版本可能不同？</b><p>应用仓记录的共享技能子模块提交为 <code>fd4c2b18</code>，生态技能索引指向 <code>c24e8b5b</code>，独立技能仓快照为 <code>f16999bf</code>。按<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/docs/cannbot-workflows.md">统一安装说明</a>，依赖公共技能的通用源码安装默认获取相应分支的最新提交，也可指定版本。npm 安装使用包内资源。复查实装时，应结合插件声明、安装包和 <code>cannbot-plugin.json</code> 中的记录。源码安装重点看 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/bin/cannbot.js">source.revisions</a>，包安装另存包版本与实际内容。</p></aside>
+<h3 id="checks">本地做过哪些检查？</h3>
+<p>2026 年 12 月 7 日，在 macOS 临时副本中检查应用仓 <code>fdb5a9e6</code>。以下检查使用本地文件、模拟输入或模拟 Agent，覆盖组装、调度和检查脚本。未连接昇腾设备，未验证真实模型调用、官方发布包、线上服务或各客户端完整交付。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="检查对象、实际观察、能说明什么"><table class="cols3"><thead><tr><th scope="col">检查对象</th><th scope="col">实际观察</th><th scope="col">能说明什么</th></tr></thead>
+<tbody><tr><th scope="row">单插件组装</th><td>调用 <a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/lib/plugin-bundle.js">assemblePlugins</a>，仅选择直调插件。锁定技能提交缺一个入口，切换独立镜像后返回 37 项。</td><td>见<a href="#bundle-check">版本对照</a>。只验证资源复制和清单生成。</td></tr>
+<tr><th scope="row">通用源码安装</th><td>Node 24.22.3 运行<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/script/test/skills-source.test.js">技能来源测试</a>。系统默认临时路径下 12/13 通过，本地路径覆盖用例无法解析目标链接。将临时目录明确设在 <code>/private/tmp</code> 下后 13/13 通过。</td><td>临时仓测试覆盖分支选择、版本指定和安装记录。失败样本混用了目录别名与实际路径。改用同一临时目录的规范路径单测，该项也通过。</td></tr>
+<tr><th scope="row">节点验收</th><td><a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-orchestrator/tests/test_verdict.py">验收脚本测试</a> 14/14 通过，包括失败原因、任务状态和判定文件。</td><td>验证判定记录的读写约束。产物内容仍须另查。</td></tr>
+<tr><th scope="row">工作流调度</th><td>Python 3.12 运行<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/harness/workflow-orchestrator/tests/test_orchestrator.py">编排器测试</a>。原环境 47/67 通过，12 项断言失败、8 项报错。系统复制命令不接受 <code>--reflink=auto</code>。仅在测试进程中去掉该选项再转交系统复制命令，67/67 通过。</td><td>说明检查点与回滚对工具环境有依赖。保留原环境失败结果，目标环境还需复核。</td></tr>
+<tr><th scope="row">CAKE 停止检查</th><td>用合成 JSON 单独调用脚本，六种输入的结果见<a href="#fastgelu">FastGelu 示例后的验证</a>。</td><td>只验证脚本返回值。仍需真实宿主调用、完整逐例报告和最终候选记录。</td></tr>
+</tbody></table></div>
+<p>若继续实测，优先保留三组可交叉核对的材料。第一组是宿主构建、插件来源、依赖提交和设备环境。第二组是同一任务的规格、阶段日志、实际加载产物与逐例结果。第三组是后续任务检索到的经验、采用理由和复测结果。它们分别用于回答“装了什么”“这次是否通过”“下次是否受益”。</p>
 <h3 id="product-sources">产品形态与用户群的依据</h3>
 <p>终端部分参考多会话分组、输入和键盘交互设计。IDE 部分参考 Agent 任务确认、API 推荐、文档生成、差异审阅和质检场景。Web 部分参考环境连接、对话过程、Agent 编组、技能、插件和定时任务设计。这里按任务推断使用人群，未进行用户规模统计。</p>
-<p>编码工具接入以应用仓安装说明为依据。DeepSeek Harness 工作台另见<a href="https://gitcode.com/cann/cannbot/blob/6e3bfdd7675db49d9e122f162b42b19136998d28/dsh/docs/workbench.md">工作区与会话说明</a>。报告没有将这些文档与其他端的设计稿视为同一版界面，也没有验证所有插件在各端的可用性。</p>
+<p>编码工具接入以应用仓安装说明为依据。DeepSeek Harness 工作台另见<a href="https://gitcode.com/cann/cannbot/blob/fdb5a9e63b2eeffc8fb5d72a79ae2ef71c2c07ac/dsh/docs/workbench.md">工作区与会话说明</a>。报告没有将这些文档与其他端的设计稿视为同一版界面，也没有验证所有插件在各端的可用性。</p>
 <h3 id="sources-2">CAKE 机制与实验数据</h3>
 <p>Deng Pan、Xue-Jian Gao 等，华为。<strong>CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU</strong>，arXiv:2610.31034v1，2026 年 10 月 22 日，23 页。<a href="https://arxiv.org/abs/2610.31034v1">摘要与版本</a> · <a href="https://arxiv.org/html/2610.31034v1">HTML 全文</a> · <a href="https://arxiv.org/pdf/2610.31034v1">PDF</a>。</p>
-<p>标注“CAKE 图”的六幅英文图截自 v1 图 1、2、4、5、6、7，中文图注为本报告解读。六仓架构图根据应用仓分工整理。中文流程图解释工作机制，耗时对比使用原文数据，候选方案示例和泳道图用于说明交互思路。</p>
+<p>标注“CAKE 图”的六幅英文图截自 v1 图 1、2、4、5、6、7，中文图注为本报告解读。六仓架构图根据应用仓分工整理，技能分发图另含生态入口。直调、模型和用例评测图按对应版本的工作流与脚本重绘。中文流程图解释工作机制，耗时对比使用原文数据，候选方案示例和泳道图用于说明交互思路。</p>
 <details><summary>按问题查阅研究章节与图表</summary><div class="scroll" tabindex="0" role="region" aria-label="章节、PDF 页码、主要内容"><table class="cols3"><thead><tr><th scope="col">章节</th><th scope="col">PDF 页码</th><th scope="col">主要内容</th></tr></thead>
 <tbody><tr><th scope="row"><a href="https://arxiv.org/html/2610.31034#S1">Section 1</a></th><td>第 1–4 页</td><td>研究背景、系统定位、相关工作</td></tr>
 <tr><th scope="row">Figure 1</th><td>第 3 页</td><td>CAKE 整体架构及组件关系</td></tr>
