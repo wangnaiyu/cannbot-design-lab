@@ -58,7 +58,7 @@
       "title": "认识 CANNBot",
       "intent": "research",
       "sub": "domain",
-      "summary": "了解 CANNBot 的产品入口与六个仓库如何分工。以 CAKE 为例，看懂算子开发、并行调优、经验复用及其对产品体验的影响。",
+      "summary": "从开发任务看场景插件、Agent 和技能怎样配合，再追到各仓库的实现。结合通信算子、模型迁移和 CAKE 调优案例，区分论文结果、流程声明与本地验证。",
       "cover": "cover.svg?v=d719f5af5479",
       "topics": [
         "operator-development",

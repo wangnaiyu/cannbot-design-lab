@@ -192,9 +192,8 @@ dialog::backdrop{background:#080614b8}body:has(dialog[open]){overflow:hidden}
 }
 /* 报告内的流程原图随站点主题切换。窄屏保留节点相对位置。 */
 h4{font-size:19px;line-height:1.6;margin:30px 0 10px}
-.local-nav{display:flex;flex-wrap:wrap;gap:9px 20px;padding:15px 0;border-block:1px solid var(--line);font-size:15px}
 :is(#designs,#examples)>h3{margin-top:52px;padding-top:24px;border-top:1px solid var(--accent-line);font-size:clamp(22px,2vw,28px)}
-.local-nav+h3{border-top:none!important;margin-top:24px!important;padding-top:6px!important}
+.chapter-links+h3{border-top:none!important;margin-top:24px!important;padding-top:6px!important}
 .diagram{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .diagram figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px}
 .expand{background:transparent;border:1px solid var(--accent-line);color:var(--accent);padding:5px 10px;border-radius:7px;white-space:nowrap;font-size:13px}
@@ -229,7 +228,7 @@ h4{font-size:19px;line-height:1.6;margin:30px 0 10px}
   .bar,.toc,.jump,.enlarge span,dialog,footer,.anchor,.scroll:before{display:none!important}.wrap{width:auto}.layout{display:block}.hero{display:block}.hero img{display:none}
   body{font-size:11pt;line-height:1.65;print-color-adjust:exact}section{padding:1em 0}h2,h3,summary{break-after:avoid}tr,figure,.note{break-inside:avoid}
   .scroll{overflow:visible}table[class]{min-width:0;font-size:9pt}th,td,thead th{padding:5px;font-size:9pt}details::details-content{display:block}
-  .expand,.local-nav{display:none}.plot svg{max-height:70vh}
+  .expand{display:none}.plot svg{max-height:70vh}
 }
 
 /* 两种阅读方式共用正文锚点和主题。 */

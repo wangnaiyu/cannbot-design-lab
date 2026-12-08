@@ -28,10 +28,10 @@ const links = [...document.querySelectorAll('.toc a[data-section]')];
 const select = document.querySelector('#jump');
 select.prepend(new Option('报告首页', 'top'));
 const meter = document.querySelector('#meter');
-// 案例与核心设计篇幅较长。两端的二级目录直接复用章内链接。
+// 两端的二级目录共用不可见的章节链接模板。
 const submenus = new Map();
 sections.forEach((section, index) => {
-  const local = section.querySelector('.local-nav');
+  const local = section.querySelector('template.chapter-links')?.content;
   if (!local) return;
   const menu = document.createElement('div');
   menu.className = 'subnav';
@@ -39,7 +39,7 @@ sections.forEach((section, index) => {
   let previous = select.querySelector('option[value="' + section.id + '"]');
   for (const link of local.querySelectorAll('a')) {
     menu.append(link.cloneNode(true));
-    const option = new Option('　' + link.textContent, link.hash.slice(1));
+    const option = new Option('　' + link.textContent, link.getAttribute('href').slice(1));
     previous.after(option);
     previous = option;
   }
@@ -103,7 +103,7 @@ sections.forEach(section => {
 });
 progress();
 
-const dialog = document.querySelector('dialog');
+const dialog = document.querySelector('dialog[aria-labelledby="imageTitle"]');
 const canvas = dialog.querySelector('.canvas');
 const image = canvas.querySelector('img');
 const zoom = dialog.querySelector('#zoom');

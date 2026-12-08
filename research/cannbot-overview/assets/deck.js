@@ -14,6 +14,7 @@
   const skip = document.querySelector('.skip');
   const root = document.documentElement;
   let current = 0, view = 'show', touchTimer;
+  const controls = deck.querySelector('.deck-controls');
   const frame = stage.querySelector('.screen');
   const film = stage.querySelector('.film');
   const side = deck.querySelector('.deck-side');
@@ -24,7 +25,7 @@
   const allSlides = deck.querySelector('#allSlides');
   const navSlides = deck.querySelector('#navSlides');
   const narrow = matchMedia('(max-width:740px)');
-  const viewer = document.querySelector('dialog');
+  const viewer = document.querySelector('dialog[aria-labelledby="imageTitle"]');
   const pad = n => String(n).padStart(2,'0');
   const heading = s => s.querySelector('h2').textContent;
   const address = s => '#deck-' + s.dataset.key;
@@ -101,19 +102,111 @@
     original.click();
   });
 
-  // 主画面始终取窗口内最大的 16:9 矩形。页眉、出处和署名可以使用两侧或上下的余量。
+  const platform=slideFor('#deck-platform');
+  const story=slides[platform];
+  const stepNames=['是什么','怎么用','如何工作'];
+  const portrait=matchMedia('(max-width:740px) and (orientation:portrait)');
+  const portraitMode=deck.querySelector('#portraitMode');
+  let reading=false, step=1;
+  const stepHash=n=>address(story)+(n>1?'-'+n:'');
+  function setStep(n,animate=false,write=false) {
+    step=Math.max(1,Math.min(stepNames.length,n));
+    story.classList.toggle('story-moving',animate);
+    story.dataset.build=step;
+    story.querySelectorAll('[data-reveal]').forEach(el=>{el.inert=+el.dataset.reveal>step});
+    if (current!==platform) return;
+    skip.href=stepHash(step);
+    if (write) history.replaceState(history.state,'',skip.hash);
+    story.setAttribute('aria-label','第 2 页，第 '+step+' 步，共 3 步，'+stepNames[step-1]);
+    if (stage.classList.contains('reading') && animate) {
+      const target=step===3?story.querySelector('.story-examples'):story;
+      stage.scrollTop=target===story?0:target.getBoundingClientRect().top-stage.getBoundingClientRect().top+stage.scrollTop-20;
+    }
+  }
+  function advance(delta) {
+    if (current===platform && view!=='all' && step+delta>=1 && step+delta<=stepNames.length) {
+      setStep(step+delta,true,true);
+    } else show(current+delta,true,delta<0?stepNames.length:1);
+  }
+  stage.addEventListener('click',e=>{
+    if (current!==platform || detail.open || viewer.open || e.defaultPrevented ||
+        e.target.closest('button,a,select,input,textarea') ||
+        e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !window.getSelection().isCollapsed) return;
+    advance(1);
+  });
+  portraitMode.onclick=()=>{
+    reading=!reading;
+    portraitMode.setAttribute('aria-pressed',String(reading));
+    portraitMode.textContent=reading?'返回放映':'竖屏阅读';
+    stage.scrollTop=0;
+    fit();
+  };
+  portrait.addEventListener('change',()=>{stage.scrollTop=0;fit()});
+
+  // 1920 × 1080 是设计基准。1120 × 630 是等比例排版单位。
+  // 放映区跟随真实窗口和侧栏，缩放只决定字号与图形比例，不限定画面边界。
   function fit() {
     if (deck.hidden || stage.hidden) return;
+    stage.classList.toggle('reading',portrait.matches && reading);
     const w=stage.clientWidth, h=stage.clientHeight;
     const scale=Math.min(w/1120,h/630);
-    if (!scale) return;
-    const spareX=(w/scale-1120)/2, spareY=(h/scale-630)/2;
-    frame.style.width = 1120*scale+'px';
-    frame.style.height = 630*scale+'px';
+    if (!scale || stage.classList.contains('reading')) return;
+    const width=w/scale, height=h/scale;
     film.style.setProperty('--scale',scale);
-    film.style.setProperty('--extra-x',spareX+'px');
-    film.style.setProperty('--extra-y',spareY+'px');
+    film.style.setProperty('--show-width',width+'px');
+    film.style.setProperty('--show-height',height+'px');
+    const slide=slides[current], body=slide.querySelector('.slide-body');
+    if (!body) return;
+    // 页脚优先留在翻页器左侧。窄窗口或侧栏挤占空间时移到控件上方。
+    const credit=slide.querySelector('.credit');
+    const bounds=frame.getBoundingClientRect();
+    const toolbar=controls.getBoundingClientRect();
+    const toolsWidth=parseFloat(getComputedStyle(controls).getPropertyValue('--tools-width'));
+    const halfPager=(prev.offsetWidth+picker.parentElement.offsetWidth+next.offsetWidth)/2;
+    const leftRoom=(innerWidth/2-bounds.left-halfPager-toolsWidth-20)/scale-18;
+    const above=leftRoom<240 || portrait.matches;
+    const reserve=Math.max(0,bounds.bottom-toolbar.top)+8;
+    const bottom=above ? (portrait.matches?Math.max(110,reserve):reserve)/scale : 14;
+    film.style.setProperty('--credit-bottom',bottom+'px');
+    film.style.setProperty('--credit-width',(above?width-36:Math.min(width-36,leftRoom))+'px');
+    const foot=Math.max(39,reserve/scale,bottom+9+(credit?.offsetHeight||0));
+    film.style.setProperty('--foot',foot+'px');
+    // 多出的高度用于拉开图表行距和段落间距。上下限防止竖屏把相关内容拆得太远。
+    const extra=Math.max(0,Math.min(15,(height-630)/18));
+    film.style.setProperty('--extra',extra+'px');
+    const max=Math.min(1,Math.max(0,(h-440)/620)+extra/14);
+    const blocks=[...body.children];
+    function fits(room) {
+      film.style.setProperty('--room',room);
+      const box=body.getBoundingClientRect();
+      return blocks.every(el=>{
+        const r=el.getBoundingClientRect();
+        return !r.height || (r.top>=box.top-0.6 && r.bottom<=box.bottom+0.6);
+      });
+    }
+    film.style.setProperty('--body-scale',1);
+    film.style.removeProperty('--pack');
+    if (fits(max)) return;
+    if (fits(0)) {
+      let low=0,high=max;
+      for(let i=0;i<5;i++){
+        const mid=(low+high)/2;
+        if(fits(mid)) low=mid; else high=mid;
+      }
+      film.style.setProperty('--room',low);
+      return;
+    }
+    // 短横屏留出操作条。只在最低间距仍放不下时等比缩小本页正文。
+    const visible=blocks.map(el=>el.getBoundingClientRect()).filter(r=>r.height);
+    const content=Math.max(...visible.map(r=>r.bottom))-Math.min(...visible.map(r=>r.top));
+    if (content>0) {
+      // space-evenly 在溢出时会顶端对齐。先让内容与缩放中心重合，避免下沿压住翻页器。
+      film.style.setProperty('--pack','unsafe center');
+      film.style.setProperty('--body-scale',Math.min(1,(body.clientHeight-3)*scale/content));
+    }
   }
+  document.fonts.ready.then(fit);
+  film.addEventListener('load',fit,true);
   const resize = new ResizeObserver(fit);
   resize.observe(stage);
   const thumbResize = new ResizeObserver(entries => {
@@ -133,6 +226,9 @@
     mini.className='mini-film';
     const copy=slide.cloneNode(true);
     copy.hidden=false;
+    copy.removeAttribute('data-build');
+    copy.classList.remove('story-moving');
+    copy.querySelectorAll('[inert]').forEach(el=>el.inert=false);
     copy.classList.add('mini-slide');
     copy.querySelector('.speaker-notes')?.remove();
     const answer=copy.querySelector('.choice-response');
@@ -195,14 +291,17 @@
       if (y<top || y+item.offsetHeight>list.clientHeight-68) list.scrollTop+=y-Math.max(top,list.clientHeight/3);
     }
   }
-  function renderNotes() {
-    const target=notes.querySelector('.note-copy');
+  function copyNotes(slide,target) {
     target.replaceChildren();
-    slides[current].querySelectorAll('.speaker-notes p').forEach((p,i)=>{
+    slide.querySelectorAll('.speaker-notes p').forEach((p,i)=>{
       const h=document.createElement('h3');
       h.textContent=actions[i];
       target.append(h,p.cloneNode(true));
     });
+  }
+  function renderNotes() {
+    const target=notes.querySelector('.note-copy');
+    copyNotes(slides[current],target);
     const help=document.createElement('small');
     help.textContent='备注在当前窗口显示，投屏时观众也能看到。按 N 收起。1 放映 · 2 导航 · 3 总览。';
     target.append(help);
@@ -240,7 +339,7 @@
     if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
     e.preventDefault();e.stopPropagation();sizeSide(side.offsetWidth+(e.key==='ArrowLeft'?-24:24));
   };
-  function show(index, updateURL=true) {
+  function show(index, updateURL=true, build=1) {
     current=Math.max(0,Math.min(slides.length-1,index));
     const slide=slides[current];
     slides.forEach((s,i)=>{s.hidden=i!==current});
@@ -251,6 +350,7 @@
     const target=document.getElementById(slide.dataset.target);
     read.title='回到报告版 · '+(target.querySelector('h2,h3') || target).textContent.trim().replace(/#$/,'');
     skip.href=address(slide);
+    if(current===platform) setStep(build);
     if(updateURL) history.replaceState(history.state,'',skip.hash);
     stage.scrollTop=0;
     if (!notes.hidden) renderNotes();
@@ -269,7 +369,6 @@
   function revealBar(visible) {
     bar.classList.toggle('near-top', visible);
   }
-  const controls=deck.querySelector('.deck-controls');
   const more=controls.querySelector('#moreDeck');
   function expandTools(open) {
     controls.classList.toggle('expanded',open);
@@ -323,9 +422,109 @@
   document.addEventListener('fullscreenchange',updateFullscreen);
   updateFullscreen();
 
+  // 详讲共用原来的页锚点。它们只在汇总页上方打开，不参与主放映计数。
+  const summary = slideFor('#deck-why-cannbot');
+  const detail = deck.querySelector('#detailDialog');
+  const viewport = detail.querySelector('.detail-viewport');
+  const pages = detail.querySelector('.detail-pages');
+  const steps = detail.querySelector('.detail-steps');
+  const detailNotes = detail.querySelector('#detailNotes');
+  const detailCopy = detail.querySelector('.detail-notes');
+  const detailClose = detail.querySelector('#detailClose');
+  const byHash = new Map();
+  let currentDetail, returnLink;
+  for (const group of pages.children) {
+    const items = [...group.querySelectorAll('.slide')];
+    const link = slides[summary].querySelector('.reason-open[href="' + address(items[0]) + '"]');
+    items.forEach((page,i) => byHash.set(address(page), {group,items,link,page,i}));
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      history.pushState({fromSummary:true},'',link.hash);
+      openDetail(byHash.get(link.hash));
+    });
+  }
+  function fitDetail() {
+    if (detail.open && viewport.clientWidth) pages.style.setProperty('--scale',viewport.clientWidth/1120);
+  }
+  new ResizeObserver(fitDetail).observe(viewport);
+  function toggleDetailNotes(visible) {
+    detailNotes.setAttribute('aria-pressed',String(visible));
+    detailNotes.textContent=visible?'看图':'备注';
+    detailNotes.title=visible?'返回图示（N）':'讲解备注（N，投屏时观众也可见）';
+    detailCopy.hidden=!visible;
+    pages.hidden=visible;
+    viewport.scrollTop=detailCopy.scrollTop=0;
+  }
+  function selectDetail(index) {
+    const page=currentDetail.items[index];
+    if (!page || page===currentDetail.page) return;
+    history.replaceState(history.state,'',address(page));
+    openDetail(byHash.get(address(page)));
+  }
+  function openDetail(item) {
+    const {group,items,link,page,i}=item;
+    const changedGroup=currentDetail?.group!==group;
+    currentDetail=item;
+    returnLink=link;
+    if (changedGroup) {
+      for (const g of pages.children) g.hidden=g!==group;
+      detail.querySelector('#detailTitle').textContent=link.closest('.reason-row').querySelector('h3').textContent;
+      steps.replaceChildren();
+      steps.hidden=items.length===1;
+      if (!steps.hidden) items.forEach((s,j)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=s.dataset.step;
+        button.title=heading(s);
+        button.onclick=()=>selectDetail(j);
+        steps.append(button);
+      });
+      toggleDetailNotes(false);
+    }
+    items.forEach(s=>{s.hidden=s!==page});
+    [...steps.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    detail.querySelector('#detailRead').href='#'+page.dataset.target;
+    copyNotes(page,detailCopy);
+    if (!detail.open) detail.showModal();
+    fitDetail();
+    viewport.scrollTop=detailCopy.scrollTop=0;
+    if (!changedGroup && steps.contains(document.activeElement)) steps.children[i]?.focus({preventScroll:true});
+  }
+  function dismissDetail() {
+    if (history.state?.fromSummary) history.back();
+    else {
+      history.replaceState(null,'',address(slides[summary]));
+      syncView();
+    }
+  }
+  detailClose.onclick=dismissDetail;
+  detail.addEventListener('cancel',e=>{e.preventDefault();dismissDetail()});
+  detail.addEventListener('click',e=>{
+    if (e.target!==detail) return;
+    const r=detail.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dismissDetail();
+  });
+  detailNotes.onclick=()=>toggleDetailNotes(detailCopy.hidden);
+  detail.addEventListener('keydown',e=>{
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase()==='n') {e.preventDefault();detailNotes.click();return}
+    const {i,items}=currentDetail;
+    const keys={ArrowLeft:i-1,ArrowRight:i+1,PageUp:i-1,PageDown:i+1,Home:0,End:items.length-1};
+    if (items.length>1 && Object.hasOwn(keys,e.key)) {e.preventDefault();selectDetail(keys[e.key])}
+  });
+
   function syncView() {
     const hash = location.hash.slice(1);
-    const index = slideFor(location.hash);
+    const item = byHash.get(location.hash);
+    const build=stepNames.findIndex((_,i)=>stepHash(i+1)===location.hash)+1;
+    const index = item ? summary : build ? platform : slideFor(location.hash);
+    const returning = detail.open && !item && index===summary;
+    if (detail.open && !item) {
+      detail.close();
+      currentDetail=null;
+      if (returning) returnLink.focus({preventScroll:true});
+    }
     const active = hash === 'deck' || index >= 0;
     const changed = deck.hidden === active;
     document.body.classList.toggle('presenting', active);
@@ -337,16 +536,19 @@
       tab.tabIndex = chosen ? 0 : -1;
     }
     if (active) {
-      show(Math.max(0,index), false);
+      if (item && view==='all') setView('show');
+      // 打开或关闭详讲时保留汇总页的滚动位置，手机上可继续读同一行。
+      if (changed || current!==index || index!==summary) show(Math.max(0,index), false, build||1);
       if (changed) {
         revealBar(false);
         fit();
         stage.focus({preventScroll:true});
         window.scrollTo(0,0);
       }
+      if (item) openDetail(item);
     } else if (changed) {
       setView('show');
-      skip.href = '#scope';
+      skip.href = '#' + report.querySelector('article section').id;
       clearTimeout(touchTimer);
       revealBar(false);
       const openMenu = bar.querySelector('[aria-expanded="true"]');
@@ -373,7 +575,7 @@
     const tab = e.target.closest('button');
     if (!tab || tab.id !== 'deckTab') return;
     // 在用户激活入口的同一次事件中申请全屏。直接打开链接时先使用窗口放映。
-    history.pushState(null, '', address(slides[current]));
+    history.pushState(null, '', current===platform?stepHash(step):address(slides[current]));
     syncView();
     setFullscreen(true);
   });
@@ -384,15 +586,15 @@
     tab.focus();
     tab.click();
   });
-  prev.onclick = () => show(current - 1);
-  next.onclick = () => show(current + 1);
+  prev.onclick = () => advance(-1);
+  next.onclick = () => advance(1);
   picker.onchange = () => {
     show(picker.selectedIndex);
     if (view==='all') setView('show');
     stage.focus({preventScroll:true});
   };
   document.addEventListener('keydown', e => {
-    if (viewer.open || deck.hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
+    if (viewer.open || detail.open || deck.hidden || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
         e.target.closest('select,input,textarea,.pdl-shell') || (e.key === ' ' && e.target.closest('button,a'))) return;
     const mode={'1':'show','2':'nav','3':'all','n':view==='notes'?'show':'notes','N':view==='notes'?'show':'notes','Escape':'show'}[e.key];
     if (mode) {
@@ -403,13 +605,14 @@
     }
     if (e.key==='ArrowUp'||e.key==='ArrowDown') {
       if (stage.scrollHeight>stage.clientHeight || view!=='show') return;
-      e.preventDefault();show(current+(e.key==='ArrowUp'?-1:1));return;
+      e.preventDefault();advance(e.key==='ArrowUp'?-1:1);return;
     }
     const keys = {ArrowLeft:current-1, ArrowRight:current+1, PageUp:current-1, PageDown:current+1,
       Home:0, End:slides.length-1, ' ':current+(e.shiftKey ? -1 : 1)};
     if (!Object.hasOwn(keys,e.key)) return;
     e.preventDefault();
-    show(keys[e.key]);
+    if(e.key==='Home'||e.key==='End') show(keys[e.key]);
+    else advance(keys[e.key]-current);
   });
   let touchStart;
   stage.addEventListener('touchstart',e=>{
@@ -420,7 +623,7 @@
     const dx=e.changedTouches[0].clientX-touchStart.clientX;
     const dy=e.changedTouches[0].clientY-touchStart.clientY;
     touchStart=null;
-    if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.8) show(current+(dx<0?1:-1));
+    if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.8) advance(dx<0?1:-1);
   },{passive:true});
   window.addEventListener('hashchange', syncView);
   window.addEventListener('popstate', syncView);

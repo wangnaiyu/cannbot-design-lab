@@ -1,8 +1,19 @@
 # CANNBot Design Lab
 
-CANNBot Design Lab 展示多 Agent 终端工作台的交互设计。你可以通过界面示例，了解开发者如何在同一个终端里使用 Claude Code、Codex 和 Gemini CLI，同时跟进多个任务。
+CANNBot Design Lab 收录昇腾智能开发的业务研究与体验设计。可以从一项工程任务了解 CANNBot 怎样组织工作，也可以通过交互示例研究开发者怎样跟进多个 Agent。
 
 **[浏览 CANNBot Design Lab](https://wangnaiyu.github.io/cannbot-design-lab/)**
+
+## 业务研究
+
+### [认识 CANNBot](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/)
+
+开发者选择场景插件，维护者按仓库管理实现。两种分工怎样对应？报告追踪了直调算子和 PyPTO 插件共用的编排技能，用通信算子案例解释角色交接，再对照 CAKE 论文讨论调优、评测与经验复用。
+
+- [从插件追到仓库](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#capability-map)
+- [同样是 PASS，为什么只有审查者能推进流程？](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#hccl-case)
+- [论文机制与插件实现对照](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#mapping)
+- [本地验证范围](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#checks)
 
 ## 设计方案
 
