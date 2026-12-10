@@ -103,33 +103,47 @@
   });
 
   const platform=slideFor('#deck-platform');
-  const story=slides[platform];
-  const stepNames=['是什么','怎么用','如何工作'];
+  const summary=slideFor('#deck-why-cannbot');
+  const builds=new Map([
+    [platform,['是什么','怎么用','如何工作']],
+    [summary,['开发痛点与核心问题','用户诉求与 CANNBot 需要具备的能力']]
+  ]);
   const portrait=matchMedia('(max-width:740px) and (orientation:portrait)');
   const portraitMode=deck.querySelector('#portraitMode');
   let reading=false, step=1;
-  const stepHash=n=>address(story)+(n>1?'-'+n:'');
+  const stepHash=(index,n)=>address(slides[index])+(n>1?'-'+n:'');
+  const destinations=new Map();
+  slides.forEach((_,index)=>{
+    const count=builds.get(index)?.length || 1;
+    for (let n=1;n<=count;n++) destinations.set(stepHash(index,n),{index,step:n});
+  });
   function setStep(n,animate=false,write=false) {
-    step=Math.max(1,Math.min(stepNames.length,n));
+    const story=slides[current], names=builds.get(current);
+    step=Math.max(1,Math.min(names?.length || 1,n));
+    skip.href=stepHash(current,step);
+    if (write) history.replaceState(history.state,'',skip.hash);
+    if (!names) return;
     story.classList.toggle('story-moving',animate);
     story.dataset.build=step;
     story.querySelectorAll('[data-reveal]').forEach(el=>{el.inert=+el.dataset.reveal>step});
-    if (current!==platform) return;
-    skip.href=stepHash(step);
-    if (write) history.replaceState(history.state,'',skip.hash);
-    story.setAttribute('aria-label','第 2 页，第 '+step+' 步，共 3 步，'+stepNames[step-1]);
+    story.setAttribute('aria-label','第 '+(current+1)+' 页，第 '+step+' 步，共 '+names.length+' 步，'+names[step-1]);
     if (stage.classList.contains('reading') && animate) {
-      const target=step===3?story.querySelector('.story-examples'):story;
+      const target=current===summary && step===2 ? story.querySelector('.develop .reason-result')
+        : step===3 ? story.querySelector('.story-examples') : story;
       stage.scrollTop=target===story?0:target.getBoundingClientRect().top-stage.getBoundingClientRect().top+stage.scrollTop-20;
     }
   }
   function advance(delta) {
-    if (current===platform && view!=='all' && step+delta>=1 && step+delta<=stepNames.length) {
+    const count=builds.get(current)?.length || 1;
+    if (view!=='all' && step+delta>=1 && step+delta<=count) {
       setStep(step+delta,true,true);
-    } else show(current+delta,true,delta<0?stepNames.length:1);
+    } else {
+      const target=current+delta;
+      show(target,true,delta<0 ? builds.get(target)?.length || 1 : 1);
+    }
   }
   stage.addEventListener('click',e=>{
-    if (current!==platform || detail.open || viewer.open || e.defaultPrevented ||
+    if (!builds.has(current) || detail.open || viewer.open || e.defaultPrevented ||
         e.target.closest('button,a,select,input,textarea') ||
         e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !window.getSelection().isCollapsed) return;
     advance(1);
@@ -349,8 +363,7 @@
     read.href='#'+slide.dataset.target;
     const target=document.getElementById(slide.dataset.target);
     read.title='回到报告版 · '+(target.querySelector('h2,h3') || target).textContent.trim().replace(/#$/,'');
-    skip.href=address(slide);
-    if(current===platform) setStep(build);
+    setStep(build);
     if(updateURL) history.replaceState(history.state,'',skip.hash);
     stage.scrollTop=0;
     if (!notes.hidden) renderNotes();
@@ -423,7 +436,6 @@
   updateFullscreen();
 
   // 详讲共用原来的页锚点。它们只在汇总页上方打开，不参与主放映计数。
-  const summary = slideFor('#deck-why-cannbot');
   const detail = deck.querySelector('#detailDialog');
   const viewport = detail.querySelector('.detail-viewport');
   const pages = detail.querySelector('.detail-pages');
@@ -440,7 +452,7 @@
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      history.pushState({fromSummary:true},'',link.hash);
+      history.pushState({fromSummary:true,summaryStep:step},'',link.hash);
       openDetail(byHash.get(link.hash));
     });
   }
@@ -517,8 +529,9 @@
   function syncView() {
     const hash = location.hash.slice(1);
     const item = byHash.get(location.hash);
-    const build=stepNames.findIndex((_,i)=>stepHash(i+1)===location.hash)+1;
-    const index = item ? summary : build ? platform : slideFor(location.hash);
+    const destination=destinations.get(location.hash);
+    const index=item ? summary : destination?.index ?? -1;
+    const build=item ? history.state?.summaryStep || 1 : destination?.step || 1;
     const returning = detail.open && !item && index===summary;
     if (detail.open && !item) {
       detail.close();
@@ -538,7 +551,7 @@
     if (active) {
       if (item && view==='all') setView('show');
       // 打开或关闭详讲时保留汇总页的滚动位置，手机上可继续读同一行。
-      if (changed || current!==index || index!==summary) show(Math.max(0,index), false, build||1);
+      if (changed || current!==index || step!==build) show(Math.max(0,index), false, build);
       if (changed) {
         revealBar(false);
         fit();
@@ -575,7 +588,7 @@
     const tab = e.target.closest('button');
     if (!tab || tab.id !== 'deckTab') return;
     // 在用户激活入口的同一次事件中申请全屏。直接打开链接时先使用窗口放映。
-    history.pushState(null, '', current===platform?stepHash(step):address(slides[current]));
+    history.pushState(null, '', stepHash(current,step));
     syncView();
     setFullscreen(true);
   });
