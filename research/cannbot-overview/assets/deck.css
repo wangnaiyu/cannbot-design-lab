@@ -401,11 +401,16 @@
 .story-npu:before{content:"↓ ↑";position:absolute;left:50%;top:0;transform:translate(-50%,-66%);color:var(--accent);font-size:13px}
 .story-actors,.platform-story .story-path,.story-examples{position:absolute;inset-block:0;margin:0;padding:0}
 .story-actors{left:var(--actors);width:98px;text-align:center}
-.story-actors>div{position:absolute;left:0;width:100%;display:grid;justify-items:center;gap:4px;font-size:14.5px}
-.story-actors>div:first-child{top:2px;display:flex;justify-content:center;align-items:center;gap:7px}
-.story-actors>div+div{top:calc(128px + 4.5 * var(--rise))}
+.story-actors>div{
+  position:absolute;left:0;width:100%;display:flex;flex-wrap:wrap;
+  justify-content:center;align-items:center;gap:4px 7px;font-size:14.5px
+}
+.story-actors>div:first-child{top:2px}
+/* 两个角色共用图标列。编码工具首行对齐第二个流程节点的中心。 */
+.story-actors>div+div{top:calc(162px + 4.5 * var(--rise) - .5lh)}
+.story-actors b{min-width:4em;text-align:left}
 .story-actors .story-icon,.story-cann .story-icon{color:var(--ink)}
-.story-actors span{font-size:12px;color:var(--muted);text-wrap:balance}
+.story-actors span{flex-basis:100%;font-size:12px;color:var(--muted);text-wrap:balance}
 /* 首尾节点较窄。箭杆和箭尖共用一条轮廓，随两节点之间的实际距离伸缩。 */
 .platform-story .story-path{
   left:var(--path);top:-4px;width:var(--path-width);list-style:none;display:grid;
@@ -742,7 +747,7 @@
   .reading .film [data-build="1"] [data-reveal],.reading .film [data-build="2"] [data-reveal="3"]{display:none}
   .reading .film .background-page .credit{bottom:116px}
   .reading .film .background-page{padding-bottom:175px}
-  .reading .story-plugin h3,.reading .story-actors>div:first-child{display:grid;grid-template-columns:auto}
+  .reading .story-plugin h3{display:grid;grid-template-columns:auto}
   .reading .story-plugin h3>span{grid-column:auto}
   .reading .story-actors{display:flex;justify-content:space-around}
   .reading .story-actors>div{flex:1;align-content:start}
