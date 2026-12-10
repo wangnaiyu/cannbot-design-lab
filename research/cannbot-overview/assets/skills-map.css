@@ -1,0 +1,219 @@
+/* 仅用于技能仓能力地图。两侧独立滚动，表头、层与领域固定。 */
+[data-key=inside] .repo-map{
+  --blue:#2364da;--orange:#bc6300;--purple:#7841df;
+  --layer:78px;--domain:112px;--stage:130px;
+  flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;
+  font:400 13px/1.5 var(--font);color:var(--ink)
+}
+[data-theme=dark] [data-key=inside] .repo-map{--blue:#76aaff;--orange:#ffb356;--purple:#b896ff}
+[data-key=inside] :where(.repo-map button,.direct-open,#directExample form button,.band-jump,.tree-filter){
+  font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:5px 10px
+}
+[data-key=inside] .direct-open{
+  position:absolute;right:18px;bottom:clamp(5px,calc(var(--foot,46px) - 35px),9px);
+  font:400 13px/1.5 var(--font);color:var(--ink)
+}
+[data-key=inside] .direct-open:hover{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
+@media screen{
+  .deck-stage:not(.reading) .film [data-key=inside] .slide-body{padding-bottom:0}
+}
+.slide[data-key=inside]>.credit{white-space:nowrap;text-wrap:nowrap}
+.reading .film .slide[data-key=inside]>.credit{white-space:nowrap;overflow-x:auto}
+[data-key=inside] :is(button,select,input):focus-visible,.repo-map [tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+[data-key=inside] :is(.repo-map button:not(.map-overview),#directExample form button):hover:not(:disabled){background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
+.repo-map .map-overview:hover{background:var(--surface-2)}
+.repo-map .band-picker{position:relative;display:inline-flex}
+.repo-map .band-jump{appearance:none;padding-right:2.35em}
+.repo-map .band-picker::after{
+  content:"";position:absolute;right:.95em;top:50%;width:.43em;height:.43em;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-72%) rotate(45deg);pointer-events:none
+}
+@media (forced-colors:active){
+  .repo-map .band-jump{appearance:auto;padding-right:10px}
+  .repo-map .band-picker::after{display:none}
+}
+.repo-tools,.repo-legend,.repo-legend>span,.repo-status,.match-nav{display:flex;align-items:center;gap:9px}
+.repo-tools,.repo-status{flex:none}
+.repo-legend{gap:19px;margin-right:auto;color:var(--muted)}
+.repo-legend>span{gap:6px}
+.repo-map .repo-legend b{color:var(--ink)}
+.repo-map .team{--dot:var(--blue)}
+.repo-map .agent{--dot:var(--orange)}
+.repo-map .skill{--dot:var(--purple)}
+.repo-map .dot{display:inline-grid;place-items:center;vertical-align:middle}
+.repo-map .dot::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.repo-panes{flex:1;min-height:0;display:grid;grid-template-columns:minmax(210px,22%) minmax(0,1fr);gap:14px}
+.tree-pane,.matrix-scroll{min-width:0;min-height:0;border-radius:9px;border:1px solid var(--line-strong)}
+.tree-pane{display:flex;flex-direction:column;background:color-mix(in srgb,var(--surface-2) 42%,var(--surface));padding:9px 0 4px}
+.repo-map .tree-filter{margin:0 9px 6px;min-width:0;line-height:1.55}
+.repo-tree,.matrix-scroll{overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--line-strong) transparent}
+.repo-tree{padding:0 6px 10px;flex:1}
+.tree-children{padding-left:12px}
+.repo-map .repo-tree>.tree-item>.tree-children{padding-left:0}
+.tree-line{display:flex;align-items:flex-start;border-radius:5px}
+.repo-map .tree-line button,.repo-map .skills-detail button,.repo-map .skills-summary button{
+  padding:0;border:0;background:transparent;text-align:left;border-radius:4px
+}
+/* 图标和统计信息保留宽度，只有名称随目录层级收窄。 */
+.repo-map .tree-line :is(.twist,.file-icon){display:grid;place-items:center;flex:none;height:1.95em}
+.repo-map .tree-line .twist{width:1.55em;color:var(--muted)}
+.repo-map .tree-line svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.repo-map .twist[aria-expanded=true] svg{transform:rotate(90deg)}
+.repo-map .tree-name{display:flex;flex:1;align-items:flex-start;gap:.45em;min-width:0}
+.repo-map .basename{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45;padding-block:.25em}
+.repo-map .file-icon{width:1.15em;color:var(--muted)}
+.repo-map .file-icon svg{stroke-width:1.2}
+.repo-map .file-icon.folder{color:var(--blue)}
+.repo-map .file-icon.folder svg{fill:color-mix(in srgb,currentColor 9%,transparent)}
+.repo-map .tree-name small{flex:none;margin-left:auto;padding-right:5px;white-space:nowrap;font:.78em/2.5 var(--mono)}
+.repo-name-tip[popover]{
+  position:fixed;inset:auto;margin:0;max-width:min(440px,calc(100vw - 24px));box-sizing:border-box;
+  padding:6px 9px;border:1px solid var(--line-strong);border-radius:6px;box-shadow:var(--shadow);
+  background:var(--surface);color:var(--ink);font:13px/1.45 var(--font);overflow-wrap:anywhere;pointer-events:none
+}
+.tree-empty{padding:12px}
+.repo-map:is(.tree-hidden,.is-summary) .tree-pane{display:none}
+.repo-map:is(.tree-hidden,.is-summary) .repo-panes{grid-template-columns:minmax(0,1fr)}
+.matrix-scroll{
+  container-type:inline-size;scroll-padding:72px 8px 8px calc(var(--layer) + var(--domain) + 4px)
+}
+.repo-map .matrix-scroll table.skills-detail{
+  --stage-size:11px;
+  --visible:5;--stage:max(122px,(100cqw - var(--layer) - var(--domain)) / var(--visible))
+}
+@container (min-width:950px){.repo-map .matrix-scroll table.skills-detail{--visible:6}}
+@container (min-width:1150px){.repo-map .matrix-scroll table.skills-detail{--visible:7}}
+.repo-map .matrix-scroll table{
+  table-layout:fixed;border-collapse:separate;border-spacing:0;line-height:1.45;font-size:12px;
+  width:calc(var(--layer) + var(--domain) + 10 * var(--stage));min-width:100%;margin:0
+}
+.repo-map .layer-col{width:var(--layer)}
+.repo-map .domain-col{width:var(--domain)}
+.repo-map .matrix-scroll table :is(th,td){
+  min-width:0;white-space:normal;text-wrap:wrap;overflow-wrap:anywhere;
+  padding:4px 6px;line-height:1.35;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--surface);color:var(--ink);vertical-align:top;font-weight:400;text-align:left
+}
+.repo-map .matrix-scroll table tr>*:last-child{border-right:0}
+.repo-map .matrix-scroll table thead{position:sticky;top:0;z-index:4}
+.repo-map .matrix-scroll table thead th{
+  text-align:center;vertical-align:middle;background:var(--bg);font-weight:600;padding:5px 4px
+}
+.repo-map .matrix-scroll table .band{color:var(--accent);background:var(--accent-soft)}
+.repo-map .matrix-scroll table .stage-name{font-size:var(--stage-size,12px);font-weight:500;text-wrap:balance}
+.repo-map .matrix-scroll table .layer,.repo-map .matrix-scroll table .domain{
+  position:sticky;left:0;z-index:2;background:var(--bg);font-weight:600;vertical-align:middle;text-align:center
+}
+.repo-map .matrix-scroll table .domain{left:var(--layer);background:var(--surface);box-shadow:2px 0 0 var(--line)}
+.repo-map .matrix-scroll table.skills-detail tbody .layer{vertical-align:top;padding-top:10px}
+.repo-map .layer-label{position:sticky;top:60px}
+.repo-map .matrix-scroll table tbody .domain{padding:0}
+.repo-map .matrix-scroll .domain-name{display:block;text-align:center;width:100%;padding:6px;font-weight:650;min-height:68px}
+.repo-map .matrix-scroll small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px;line-height:1.4}
+.repo-map .domain small{font-family:var(--mono)}
+.repo-map .matrix-scroll table .empty{vertical-align:middle;text-align:center;color:var(--faint)}
+.repo-map .markers{display:flex;align-items:center;gap:1px;min-height:22px}
+.repo-map .skills-detail .markers{min-height:20px;margin:-2px 0 1px -4px}
+.repo-map .markers button.dot{width:22px;height:20px}
+.repo-map .skills-detail .dot::before{width:9px;height:9px}
+.repo-map .markers button.dot:hover::before,.repo-map .markers button.dot.mapped::before{box-shadow:0 0 0 3px color-mix(in srgb,var(--dot) 24%,transparent)}
+.repo-map .action{min-height:2.7em;color:var(--ink);font-size:11px;text-wrap:balance}
+.repo-map .matrix-scroll .resource{
+  display:block;width:100%;margin-top:3px;padding:2px 4px;overflow-wrap:anywhere;
+  color:var(--blue);background:var(--bg);border:1px solid var(--line);font:10.5px/1.35 var(--mono)
+}
+.repo-map .matrix-scroll table :is(td,th).mapped,.repo-map .tree-line.mapped{background:var(--accent-soft)}
+.repo-map .matrix-scroll table .current,.repo-map .tree-line.current{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+.repo-map .tree-line.mapped .tree-name,.repo-map .skills-detail .resource.mapped{color:var(--accent);font-weight:600}
+.repo-status{min-height:27px;line-height:1.4;font-size:12px;color:var(--muted)}
+.repo-status:has(.path-status:empty){display:none}
+.path-status{flex:1;min-width:0;overflow-wrap:anywhere;max-height:3em;overflow:auto}
+.repo-status:has(.clear-path:not([hidden])) .path-status{font-family:var(--mono);color:var(--accent)}
+.repo-map .repo-status button{padding:2px 9px}
+.match-nav span{font-variant-numeric:tabular-nums}
+.repo-map .skills-summary{display:none}
+.repo-map.is-summary :is(.skills-detail,.repo-status,.band-picker,.tree-toggle){display:none}
+.repo-map .matrix-scroll table .band.chosen{box-shadow:inset 0 -3px var(--accent)}
+.repo-map.is-summary .skills-summary{display:table}
+.repo-map .matrix-scroll table.skills-summary{width:100%;height:100%;font-size:12px;--layer:84px;--domain:125px}
+.repo-map .matrix-scroll table.skills-summary :is(th,td){vertical-align:middle;padding:3px 4px;line-height:1.45}
+.repo-map .skills-summary .markers{width:100%;justify-content:center;gap:5px}
+.repo-map .skills-summary .dot::before{width:8px;height:8px}
+.repo-map .plain-resource{justify-content:center;color:var(--muted);font-size:11px}
+#directExample{box-sizing:border-box;padding:24px 30px;width:min(1100px,95vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;font:15px/1.6 var(--font)}
+#directExample form{float:right}
+#directExample dt a{color:var(--accent);text-underline-offset:.2em}
+#directExample dt small{display:block;color:var(--muted);font:400 var(--type-caption)/1.6 var(--mono)}
+#directExample h2{font-size:24px;margin:0 0 10px}
+#directExample .premise{font-size:16px}
+#directExample .direct-body{margin:18px 0;--type-body:14px;--type-section:18px}
+#directExample .callout{margin-top:16px}
+#directExample .direct-source{font-size:13px;color:var(--muted)}
+@media screen and (max-height:480px) and (orientation:landscape){
+  .film .repo-map .matrix-scroll table.skills-summary :is(th,td){padding-block:1px}
+}
+@media(max-width:740px){
+  #directExample{padding:16px}
+  #directExample .duo{grid-template-columns:1fr}
+  #directExample form{float:none;margin-bottom:12px}
+}
+@media screen and (max-width:740px) and (orientation:portrait){
+  /* 与固定的竖屏阅读按钮并排，避开底部翻页器。 */
+  .film [data-key=inside] .direct-open{
+    right:calc(100px / var(--scale));bottom:calc(65px / var(--scale));height:calc(40px / var(--scale));
+    font-size:calc(13px / var(--scale));padding:.5em .75em;border-radius:.5em
+  }
+  .reading .film .slide[data-key=inside]{--scale:1;padding-bottom:190px}
+  .reading .film .slide[data-key=inside]>.credit{bottom:164px}
+  .reading .film [data-key=inside] .direct-open{right:17px;bottom:114px}
+  .film [data-key=inside] .repo-map{font-size:26px;--layer:112px;--domain:185px;--stage:256px}
+  .film .repo-tools,.film .repo-legend{flex-wrap:wrap}
+  .film .repo-legend{order:-1;flex-basis:100%;gap:6px 18px}
+  .film .repo-map .layer-label{top:6em}
+  .film .repo-map .repo-panes{grid-template-columns:1fr;grid-template-rows:36% minmax(0,1fr)}
+  .film .repo-map:is(.tree-hidden,.is-summary) .repo-panes{grid-template-rows:1fr}
+  .film .repo-map .matrix-scroll table.skills-detail{--stage:256px}
+  .reading .film .repo-map .matrix-scroll table.skills-detail{--stage:146px}
+  .film .repo-map .matrix-scroll table{overflow:visible;font-size:inherit}
+  .film .repo-map:not(.is-summary) .matrix-scroll .skills-detail,
+  .film .repo-map.is-summary .matrix-scroll .skills-summary{display:table}
+  .film .repo-map:not(.is-summary) .matrix-scroll .skills-summary,
+  .film .repo-map.is-summary .matrix-scroll .skills-detail{display:none}
+  .film .repo-map .matrix-scroll :is(.action,.resource,small,.stage-name),.film .repo-map .tree-name small,.film .repo-status{font-size:.88em}
+  .film .repo-map .markers button.dot{width:2.3em;height:2.1em}
+  .film .repo-map .dot::before{width:.75em;height:.75em}
+  .film .repo-map .tree-line .twist{width:1.8em}
+  .film .repo-map .tree-line{min-height:2.15em}
+  .film .repo-map .tree-children{padding-left:1em}
+  .film .repo-map .file-icon{width:1.2em}
+  .film .repo-map .tree-name small{line-height:2.22}
+  /* 整页放映时竖排阶段名，保留全部十列。单列阅读时沿用横排和横向滚动。 */
+  .deck-stage:not(.reading) .film .repo-map .matrix-scroll table.skills-summary{
+    width:100%;--layer:117px;--domain:170px;font-size:25px
+  }
+  .deck-stage:not(.reading) .film .skills-summary .stage-name{
+    writing-mode:vertical-rl;white-space:nowrap;height:9em;font-size:23px
+  }
+  .deck-stage:not(.reading) .film .skills-summary .dot::before{width:15px;height:15px}
+  .deck-stage:not(.reading) .film .skills-summary .markers{min-height:2.4em}
+  .deck-stage:not(.reading) .film .skills-summary .plain-resource{font-size:20px}
+  .reading .film .repo-map .matrix-scroll table.skills-summary{width:72em;--layer:5em;--domain:8em}
+  .reading .film [data-key=inside] .repo-map{flex:none;height:max(630px,87dvh);font-size:14px;--layer:54px;--domain:92px;--stage:146px}
+  .reading .film .repo-map .matrix-scroll table :is(th,td){min-width:0;padding:6px 4px}
+  .reading .film .repo-tools{gap:6px}
+  .reading .film .repo-map .domain-name{padding:5px}
+  .reading .film .repo-status{flex-wrap:wrap}
+  .reading .film .path-status{flex-basis:100%}
+}
+/* 缩略图与打印共用完整分布图，不截取当前滚动位置。 */
+.mini-slide[data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,.direct-open,dialog){display:none!important}
+.mini-slide[data-key=inside] .repo-panes{grid-template-columns:1fr}
+.mini-slide[data-key=inside] .skills-summary{display:table}
+.mini-slide[data-key=inside] .matrix-scroll{overflow:hidden}
+@media print{
+  [data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,.direct-open,dialog){display:none!important}
+  [data-key=inside] .repo-panes{grid-template-columns:1fr}
+  [data-key=inside] .skills-summary{display:table}
+  [data-key=inside] .matrix-scroll{overflow:hidden}
+}
