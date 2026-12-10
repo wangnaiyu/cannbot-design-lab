@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
 <script src="../../_shared/theme.js?v=d9894fa4c500"></script>
 <link rel="stylesheet" href="assets/report.css?v=591c79b43130">
-<link rel="stylesheet" href="assets/deck.css?v=b64378e8c403">
+<link rel="stylesheet" href="assets/deck.css?v=6fbb605e283b">
 <script defer src="assets/report.js?v=ae800c3f92d9"></script>
-<script defer src="assets/deck.js?v=d6fda3bdd1f0"></script>
+<script defer src="assets/deck.js?v=1984faad2c23"></script>
 </head>
 <body id="top">
 <a class="skip" href="#engineering">跳到正文</a>
@@ -74,7 +74,7 @@
 <aside class="speaker-notes" hidden>
 <p data-note="task">认识 CANNBot</p>
 <p data-note="opening-question">如果拿到一段能运行的模型代码，谁来把它做成可交付的昇腾算子？</p>
-<p data-note="talking-points">先讲平台和助手的分工，再讲四个开发难点。有人追问时，点击相应的一行查看案例。直接翻页进入业务全景。短讲可按 3 打开总览，选讲第 2、3、4、5、10、11、14、20、24、26、28、32、35、36 页。</p>
+<p data-note="talking-points">先讲平台和助手的分工，再讲四个开发难点。点击痛点可查看案例。再展开三项诉求和对应能力，接着进入业务全景。短讲可按 3 打开总览，选讲第 2、3、4、5、10、11、14、20、24、26、28、32、35、36 页。</p>
 <p data-note="audience-question">算子只是 CANNBot 的一个业务切面。案例的数字来自 CAKE 研究。</p>
 <p data-note="transition">先把模型放到昇腾上运行，看看开发者会接触哪些工具，CANNBot 在哪里帮忙。</p></aside>
 </div>
@@ -134,19 +134,63 @@
 </div>
 <div class="slide background-page" data-key="why-cannbot" data-chapter="engineering" data-target="why-specialist" data-act="业务背景" data-content-ref="why-specialist" data-content-name="为什么需要 CANNBot" hidden>
 <h2>为什么昇腾开发需要专门的智能体？</h2>
-<p class="premise">模型中的矩阵乘法等计算称为算子。要让一个算子在昇腾上算得准、跑得快，开发者需要解决四个问题。</p>
-<div class="slide-body"><div class="reason-map"><div class="reason-head"><span>开发者面对的困难</span><span>专门的智能体怎样帮忙</span></div><div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 31c-4-4-9-5-15-4V5c6-1 11 0 15 4 4-4 9-5 15-4v22c-6-1-11 0-15 4V9"/></svg><div><h3>实现受芯片和软件版本约束</h3><p>哪些接口能用？数据块能放进芯片的存储空间吗？</p></div><b aria-hidden="true">→</b><p>核对芯片和接口版本，给出可行方案及限制。</p><a class="reason-open" href="#deck-device-fit" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="实现受芯片和软件版本约束，查看分块示例">分块示例<span aria-hidden="true"> ›</span></a></div>
-<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 3 3 5-6m4 4h13M5 18l3 3 5-6m4 4h13M5 27l3 3 5-6m4 4h13"/></svg><div><h3>交付跨越多个工程环节</h3><p>从写好代码到安装、调用和验收，出错该查哪一步？</p></div><b aria-hidden="true">→</b><p>分步执行并保存结果，定位出错的环节。</p><a class="reason-open" href="#deck-engineering" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="交付跨越多个工程环节，查看十二项任务">十二项任务<span aria-hidden="true"> ›</span></a></div>
-<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a13 13 0 0 1 22-7l3 4m0-9v9h-9M31 20a13 13 0 0 1-22 7l-3-4m0 9v-9h9"/></svg><div><h3>性能取舍需要设备反馈</h3><p>一个算子耗时减半，整个模型能快多少？</p></div><b aria-hidden="true">→</b><p>在设备上定位瓶颈，复测精度和整体耗时。</p><a class="reason-open" href="#deck-operator-cost" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="性能取舍需要设备反馈，查看耗时对比">耗时对比<span aria-hidden="true"> ›</span></a></div>
-<div class="reason-row"><svg aria-hidden="true" class="bg-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a13 13 0 1 1 2 11M5 6v9h9M18 10v9l6 3"/></svg><div><h3>经验有适用条件</h3><p>换了芯片、输入形状或编译器，原方案还管用吗？</p></div><b aria-hidden="true">→</b><p>记录成败条件，方便下次查找和复验。</p><a class="reason-open" href="#deck-failure-memory" aria-haspopup="dialog" aria-controls="detailDialog" aria-label="经验有适用条件，查看跨设备案例">跨设备案例<span aria-hidden="true"> ›</span></a></div>
-</div><div class="callout"><strong>CANNBot 用场景插件组织这些工作。</strong> 开发者可以据此检查哪一版能用、为什么更快、哪些条件下还需要重测。</div></div>
-<div class="credit">业务背景　·　插件能力和设备支持需按版本核对</div>
+<p class="premise">开发者已在用 Agent 编写算子。要进一步支持验证、调优和交付，Agent 还需熟悉昇腾的芯片特性、接口约束和开发流程。</p>
+<div class="slide-body">
+  <div class="reason-map" role="group" aria-label="从算子开发痛点看智能体需要具备的能力">
+    <div class="reason-head">
+      <div class="reason-track"><span>用户痛点</span><span>核心问题</span><span>专门的智能体怎样帮忙</span></div>
+      <div class="reason-result" data-reveal="2"><span>用户诉求</span><span>CANNBot 需要具备的能力</span></div>
+    </div>
+    <div class="reason-group develop">
+      <div class="reason-row reason-track">
+        <a class="reason-open" href="#deck-engineering" aria-haspopup="dialog" aria-controls="detailDialog" title="查看案例">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="6" rx="1.5"/><rect x="15" y="15" width="7" height="6" rx="1.5"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>算子开发链路很长</a>
+        <div class="reason-issue"><h3>算子交付跨越多个工程环节</h3><p>AI 能否独立完成一个算子的开发与交付？</p></div>
+        <p class="reason-help">按开发流程分步执行，<br>保存结果并定位出错环节</p>
+      </div>
+      <div class="reason-row reason-track">
+        <a class="reason-open" href="#deck-device-fit" aria-haspopup="dialog" aria-controls="detailDialog" title="查看案例">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>AI 缺乏专业知识</a>
+        <div class="reason-issue"><h3>算子实现受芯片和软件版本约束</h3><p>哪些接口能用？<br>数据块能放进芯片的存储空间吗？</p></div>
+        <p class="reason-help">核对芯片和接口版本，<br>给出可行方案及限制</p>
+      </div>
+      <div class="reason-result" data-reveal="2">
+        <svg class="reason-flow" aria-hidden="true" viewBox="0 0 100 200" preserveAspectRatio="none"><path pathLength="1" d="M0 50C45 50 55 100 100 100"/><path pathLength="1" d="M0 150C45 150 55 100 100 100"/></svg>
+        <b>自动开发</b><p>算子开发、验证与修复</p>
+      </div>
+    </div>
+    <div class="reason-group tune">
+      <div class="reason-row reason-track">
+        <a class="reason-open" href="#deck-operator-cost" aria-haspopup="dialog" aria-controls="detailDialog" title="查看案例">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0zM12 5v2M5 12H3m18 0h-2M12 14l5-6"/><circle cx="12" cy="14" r="1.6"/></svg>性能优化缺乏专家经验</a>
+        <div class="reason-issue"><h3>优化方向多，性能取舍需要设备反馈</h3><p>AI 能根据实测结果持续提升算子性能吗？<br>离硬件性能上限还有多远？</p></div>
+        <p class="reason-help">在设备上定位瓶颈，<br>复测精度和整体耗时</p>
+      </div>
+      <div class="reason-result" data-reveal="2">
+        <svg class="reason-flow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 50C45 50 55 25 100 25"/></svg>
+        <b>自动调优</b><p>性能分析、<br>多方案探索与迭代优化</p>
+      </div>
+    </div>
+    <div class="reason-group evolve">
+      <div class="reason-row reason-track">
+        <a class="reason-open" href="#deck-failure-memory" aria-haspopup="dialog" aria-controls="detailDialog" title="查看案例">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg>过往经验难复用</a>
+        <div class="reason-issue"><h3>经验有适用条件</h3><p>AI 能否从以往任务中积累经验，<br>改进下一次开发？</p></div>
+        <p class="reason-help">记录成功和失败的条件，<br>方便下次查找和复验</p>
+      </div>
+      <div class="reason-result" data-reveal="2">
+        <svg class="reason-flow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" d="M0 50H100"/></svg>
+        <b>持续演进</b><p>知识沉淀、经验复用<br>与工作流改进</p>
+      </div>
+    </div>
+  </div>
+</div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">为什么昇腾开发需要专门的智能体？</p>
-<p data-note="opening-question">如果开发者已经有通用编码工具，还需要补上什么？</p>
-<p data-note="talking-points">从左到右讲每一行。有人追问时，点击对应行展开案例。工程旅程可以按阶段选讲。按 Esc 返回本页，向右翻页进入业务范围。</p>
-<p data-note="audience-question">这是对领域需求和支持方式的归纳。各插件的实现深度与可用范围不同。</p>
-<p data-note="transition">接下来看业务范围与使用人群。先在全景图里找到开发者熟悉的入口，再看这些任务由哪些仓库支持。</p>
+<p data-note="task">从四个开发难点归纳用户诉求，说明 CANNBot 需要具备哪些能力。</p>
+<p data-note="opening-question">Agent 已经可以帮忙写算子。要把这个算子交付到昇腾设备上，开发者还得亲自处理哪些问题？</p>
+<p data-note="talking-points">先横向看每一行。开发者要跑通多个环节，核对芯片和接口，还得靠实测选方案。换了设备，过去的经验也要重新验证。点击任一痛点可展开案例，按 Esc 返回。再点画面空白处或按右方向键，看右侧连线。前两项共同指向自动开发，既要走完流程，也要遵守硬件和软件约束。根据实测反复改进当前算子，是自动调优。把成败条件留给下一次任务，并据此改进流程，就是持续演进。</p>
+<p data-note="audience-question">图中的问题是示意提问。右侧归纳的是用户期待的能力，各插件能自动完成哪些步骤，还要结合版本、工具和设备确认。</p>
+<p data-note="transition">接下来看全景图。开发者从哪里提出这些任务，CANNBot 又通过哪些插件和工具支持它们？</p>
 </aside>
 </div>
 <div class="slide" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
