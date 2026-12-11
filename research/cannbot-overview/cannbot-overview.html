@@ -8,10 +8,11 @@
 <link rel="stylesheet" href="../../_shared/theme.css?v=d0d5a0de81b4">
 <script src="../../_shared/theme.js?v=d9894fa4c500"></script>
 <link rel="stylesheet" href="assets/report.css?v=591c79b43130">
-<link rel="stylesheet" href="assets/deck.css?v=84f74a6e4def">
+<link rel="stylesheet" href="assets/deck.css?v=a8b66e73134d">
+<link rel="stylesheet" href="assets/panorama.css?v=37d8ac6aaa01">
 <link rel="stylesheet" href="assets/skills-map.css?v=d7530ba87098">
 <script defer src="assets/report.js?v=ae800c3f92d9"></script>
-<script defer src="assets/deck.js?v=1984faad2c23"></script>
+<script defer src="assets/deck.js?v=23d443f4d711"></script>
 <script defer src="assets/skills-map.js?v=97cc7c92050c"></script>
 </head>
 <body id="top">
@@ -195,94 +196,138 @@
 <p data-note="transition">接下来看全景图。开发者从哪里提出这些任务，CANNBot 又通过哪些插件和工具支持它们？</p>
 </aside>
 </div>
-<div class="slide" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
-<h2>CANNBot 全景图</h2>
-<p class="premise">开发者从熟悉的工作界面提出任务。场景插件组织智能体调用技能、查阅知识和运行工具，开发者可以据此检查代码、执行记录和验证结果。</p>
+<div class="slide business-page" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
+<h2>CANNBot 业务全景图</h2>
+<p class="premise bm-caption">
+  <span>核心：强化智能体完成昇腾 CANN 开发任务的能力。</span>
+  <span>从<b>自动开发</b>、<b>自动调优</b>到<b>持续演进</b>，昇腾开发对智能体的三项诉求都有对应的能力。</span>
+  <span>产品能力与主要职责归属仓库映射。</span>
+  <span>开发者可以从不同的编码工具发起任务，背后由同一套工程架构提供支持。</span>
+  <span>网关管理模型访问与权限，工程仓库提供开发能力。运营人员通过看板了解使用情况和成本。</span>
+</p>
 <div class="slide-body">
-<div class="diagram-scroll"><div class="map panorama" role="group" aria-label="CANNBot 用户入口与六仓分工。终端、IDE、Web 和其他适配工具接入场景工作流。应用仓组织任务，技能、知识和算子编程工具支持实现，Sentry 与 CANN-Bench 分别按需观测过程、评测产物。">
-  <svg viewBox="0 0 1080 232" aria-label="用户接入方式">
-  <defs><marker id="pan-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-  <g class="entry" transform="translate(3 0)">
-    <text x="0" y="21">CLI 终端工作台</text>
-    <text class="hint" x="0" y="46">用键盘切换会话，跟进执行输出</text>
-    <a class="workbench-preview" href="assets/cli-workbench.svg" aria-label="放大CLI 终端工作台示意图" data-caption="CLI 终端工作台" data-description="上方是三个会话的状态，下方是常驻指令台和快捷键栏。" transform="translate(0 62)">
-      <title>放大查看CLI 终端工作台示意图</title>
-      <image href="assets/cli-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
-      <rect width="247" height="149" rx="7"/>
-    </a>
-  </g>
-  <g class="entry" transform="translate(277 0)">
-    <text y="21">IDE 插件</text><text class="hint" y="46">结合当前工程提问，对照代码审改</text>
-    <a class="workbench-preview" href="assets/ide-workbench.svg" aria-label="放大IDE 插件示意图" data-caption="IDE 插件" data-description="左侧展开工程目录，中间对比代码变更并查看终端输出，右侧插件列出变更文件和差异，底部可以继续提问。" transform="translate(0 62)">
-      <title>放大查看IDE 插件示意图</title>
-      <image href="assets/ide-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
-      <rect width="247" height="149" rx="7"/>
-    </a>
-  </g>
-  <g class="entry" transform="translate(551 0)">
-    <text y="21">Web 工作界面</text><text class="hint" y="46">跨项目查找会话，选择智能体或团队</text>
-    <a class="workbench-preview" href="assets/web-workbench.svg" aria-label="放大Web 工作台首页示意图" data-caption="Web 工作台首页" data-description="左侧按项目查找会话并查看环境状态。中间选择智能体、输入任务，下方可以选择团队。" transform="translate(0 62)">
-      <title>放大查看Web 工作台首页示意图</title>
-      <image href="assets/web-workbench.svg" width="247" height="149" preserveAspectRatio="xMidYMid meet"/>
-      <rect width="247" height="149" rx="7"/>
-    </a>
-  </g>
-  <g class="entry" transform="translate(825 0)">
-    <text y="21">其他接入方式</text><text class="hint" y="46">在适配的宿主中安装插件或技能</text>
-    <rect class="host-frame" y="62" width="247" height="149" rx="7"/>
-    <g transform="translate(13 74)">
-      <g transform="translate(0 0)"><image width="28" height="28" href="assets/brands/deepseek.svg"/><text class="host" x="35" y="11">DeepSeek<tspan x="35" dy="16">Harness</tspan></text></g>
-      <g transform="translate(121 0)"><image x="-4" y="-4" width="36" height="36" href="assets/brands/codex.png"/><text class="host" x="35" y="19">Codex</text></g>
-      <g transform="translate(0 48)"><image width="28" height="28" href="assets/brands/claude.svg"/><text class="host" x="35" y="19">Claude Code</text></g>
-      <g transform="translate(121 48)"><image class="day-mark" width="28" height="28" href="assets/brands/opencode.svg"/><image class="night-mark" width="28" height="28" href="assets/brands/opencode-dark.svg"/><text class="host" x="35" y="19">OpenCode</text></g>
-      <g transform="translate(0 97)"><rect class="trae-bg" width="28" height="28" rx="7"/><image x="4" y="4" width="20" height="20" href="assets/brands/trae.svg"/><text class="host" x="35" y="19">TRAE</text></g>
-      <g transform="translate(121 97)"><image width="28" height="28" href="assets/brands/codearts.svg"/><text class="host" x="35" y="19">CodeArts</text></g>
-    </g>
-  </g>
-  <path class="wire" d="M126 211V231H949V211M400 211V231M674 211V231"/>
-  </svg>
-  <div class="pan-link" aria-hidden="true"></div>
-  <svg viewBox="0 196 1080 89" aria-label="场景插件与应用仓">
-  <path class="wire" d="M540 196V218" marker-end="url(#pan-arrow)"/>
-  <g class="primary">
-    <rect x="3" y="219" width="1074" height="66" rx="8"/>
-    <text x="142" y="247" class="repo">cannbot</text><text x="142" y="268" class="sub">应用仓 · 组织场景插件</text>
-    <path d="M275 232V272" stroke="currentColor" opacity=".45"/>
-    <text x="395" y="258">选择开发工作流</text><text x="507" y="258">→</text>
-    <text x="649" y="258">智能体调用工具并验证</text><text x="789" y="258">→</text>
-    <text x="925" y="258">返回产物与运行记录</text>
-  </g>
-  </svg>
-  <div class="pan-support" aria-hidden="true"><i></i><i></i><i></i></div>
-  <svg viewBox="0 285 1080 133" aria-label="开发支持、过程观测与算子评测">
-  <path class="wire" d="M104 349V330H322M540 349V330H322M322 349V330"/>
-  <path class="wire" d="M322 330V285"/>
-  <text class="tag" x="407" y="313">按任务提供支持</text>
-  <path class="wire dash" d="M758 285V349" marker-end="url(#pan-arrow)"/>
-  <path class="wire dash" d="M976 285V349" marker-end="url(#pan-arrow)"/>
-  <text class="tag" x="804" y="315">观测过程</text><text class="tag" x="1023" y="315">评测产物</text>
-  <g class="repos">
-    <rect x="3" y="349" width="202" height="67" rx="7"/>
-    <text x="104" y="375" class="repo">cannbot-skills</text><text x="104" y="398" class="sub">技能、脚本与操作模板</text>
-    <rect x="221" y="349" width="202" height="67" rx="7"/>
-    <text x="322" y="375" class="repo">cannbot-knowledge</text><text x="322" y="398" class="sub">接口、优化与排障知识</text>
-    <rect x="439" y="349" width="202" height="67" rx="7"/>
-    <text x="540" y="375" class="repo">cannbot-dsl</text><text x="540" y="398" class="sub">算子编程语言与工具</text>
-    <rect class="optional" x="657" y="349" width="202" height="67" rx="7"/>
-    <text x="758" y="375" class="repo">cannbot-sentry</text><text x="758" y="398" class="sub">追踪会话与工具调用</text>
-    <rect class="optional" x="875" y="349" width="202" height="67" rx="7"/>
-    <text x="976" y="375" class="repo">cann-bench</text><text x="976" y="398" class="sub">用题集检验正确性与性能</text>
-  </g>
-</svg>
-</div></div>
+  <div class="business-map" role="group" aria-label="CANNBot 业务全景图">
+    <section class="bm-caps">
+      <h3 data-reveal="2">CANNBot 能力架构</h3>
+      <div class="bm-family bm-task" data-reveal="2"><span>智能体<b>完成<br>开发任务</b>的能力</span></div>
+      <div class="bm-family bm-improve" data-reveal="2"><span>帮助整个<b>系统<br>持续改进</b>的能力</span></div>
+      <div class="bm-stack">
+        <div class="bm-item bm-plugin" style="--i:0"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10L3 7m9 5 9-5m-9 5v10M8 5l9 5v4"/></svg><span class="plugin-prefix">CANNBot </span>场景插件<small lang="en">Plugins</small></b><span>把一类开发任务所需的能力打包在一起</span></div>
+        <div class="bm-item bm-flow" style="--i:1"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v6a3 3 0 0 0 3 3H14M10 6h5a3 3 0 0 1 3 3v3m-3-3 3 3 3-3"/></svg>工作流<small lang="en">Workflows</small></b><span>规定交接条件和失败后的回退步骤</span></div>
+        <div class="bm-item bm-agent" style="--i:2"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="4"/><path d="M12 3v3M8 12v1m8-1v1m-6 4h4"/></svg>专业智能体<small lang="en">Agents</small></b><span>理解任务目标，选择技能与工具，安排下一步</span></div>
+        <div class="bm-item bm-skill" style="--i:3"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>专业技能<small lang="en">Skills</small></b><span>提供环境检查、算子调试和性能优化的方法</span></div>
+        <div class="bm-item bm-book" style="--i:4"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg>领域知识<small lang="en">Knowledge</small></b><span>查阅开发经验、适用的接口与芯片限制</span></div>
+        <div class="bm-item bm-terminal" style="--i:5"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>脚本与工具</b><span>运行测试，验证计算结果</span></div>
+        <div class="bm-item bm-bench" style="--i:6" data-reveal="2"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--surface)"/><path d="m8.5 13.5 2.5 2.6 4.7-5.2"/></svg>能力评测与验证</b><span>评价开发结果</span></div>
+        <div class="bm-item bm-sentry" style="--i:7" data-reveal="2"><b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>运行观测与审计</b><span>观测 Agent、Skill 和工具的执行过程</span></div>
+      </div>
+    </section>
+    <div class="bm-bridge" data-reveal="3" aria-label="能力与主要职责归属仓库的映射">
+      <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M2 10H57m-9-8 9 8-9 8M58 30H3m9-8-9 8 9 8"/></svg>
+    </div>
+    <section class="bm-entry" data-reveal="4">
+      <h3>CANNBot 用户触点</h3>
+      <svg class="bm-arc" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M5 40Q500 -11 995 40"/>
+        <path class="bm-platform-arc" d="M5 200Q500 151 995 200"/>
+        <path class="bm-model-arc" data-reveal="5" pathLength="1" d="M52 205Q355 177 657 186"/>
+      </svg>
+      <div class="bm-terminal-set">
+        <div class="bm-client">
+          <b>IDE 插件</b><small>结合当前工程提问，对照代码审改</small>
+          <div class="bm-window"><a class="workbench-preview" href="assets/ide-workbench.svg" aria-label="放大IDE 插件示意图" data-caption="IDE 插件" data-description="左侧展开工程目录，中间对比代码变更并查看终端输出，右侧插件列出变更文件和差异，底部可以继续提问。"><img src="assets/ide-workbench.svg" alt="IDE 代码对照与插件面板示意"></a></div>
+        </div>
+        <div class="bm-client">
+          <b>CLI 终端工作台</b><small>用键盘切换会话，跟进执行输出</small>
+          <div class="bm-window"><a class="workbench-preview" href="assets/cli-workbench.svg" aria-label="放大CLI 终端工作台示意图" data-caption="CLI 终端工作台" data-description="上方是三个会话的状态，下方是常驻指令台和快捷键栏。"><img src="assets/cli-workbench.svg" alt="终端会话与指令台示意"></a></div>
+        </div>
+        <div class="bm-client">
+          <b>Web 线上工作台</b><small>跨项目查找会话，选择智能体或团队</small>
+          <div class="bm-window"><a class="workbench-preview" href="assets/web-workbench.svg" aria-label="放大Web 工作台首页示意图" data-caption="Web 工作台首页" data-description="左侧按项目查找会话并查看环境状态。中间选择智能体、输入任务，下方可以选择团队。"><img src="assets/web-workbench.svg" alt="线上项目、会话与团队示意"></a></div>
+        </div>
+        <div class="bm-client">
+          <b>其他编码工具</b><small>在惯用的宿主中安装插件或技能</small>
+          <div class="bm-window"><div class="bm-marks">
+            <img src="assets/brands/deepseek.svg" alt="DeepSeek">
+            <img src="assets/brands/codex.png" alt="Codex">
+            <img src="assets/brands/claude.svg" alt="Claude Code">
+            <img src="assets/brands/opencode.svg" alt="OpenCode">
+            <img src="assets/brands/trae.svg" alt="TRAE">
+            <img src="assets/brands/codearts.svg" alt="CodeArts">
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="bm-gateway" data-reveal="5">
+      <div class="bm-feed">提供模型访问</div>
+      <h3>大模型 API 网关控制台</h3>
+      <div class="bm-gate-tools">
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="8"/><path d="m17 17 11 11m-7-7 3-3m1 7 3-3M8 10l1 1"/></svg>
+          <b>各厂商大模型<br>身份令牌管理</b>
+          <small>GLM / DeepSeek /<br>kimi / Qwen / Pangu…</small>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M2 26v-2c0-4 4-7 10-7l3 .3M20 5a5 5 0 0 1 0 10m4 1 6 2v4q0 4-6 7-6-3-6-7v-4Z"/><path d="m21.5 22 2 2 3.2-3.5"/></svg>
+          <b>成员分组与<br>权限管理</b>
+        </div>
+      </div>
+    </section>
+    <section class="bm-engine" data-reveal="3">
+      <div class="bm-feed" data-reveal="4">提供能力底座</div>
+      <h3>CANNBot 工程架构</h3>
+      <div class="bm-repos">
+        <div class="bm-dev">
+          <h4>围绕具体场景组织开发</h4>
+          <div class="bm-box bm-app"><b>cannbot · 应用仓</b><small>组织场景插件，编排 Agent、技能和验收步骤</small></div>
+          <div class="bm-box bm-dsl"><b>cannbot-dsl · 算子编程仓</b><small>可选的算子实现表达方式</small></div>
+          <a class="bm-box bm-skills" href="#deck-inside" title="前往第 5 页查看技能仓能力地图"><b>cannbot-skills · 技能仓</b><small>专业操作步骤、脚本与工具</small></a>
+          <div class="bm-box bm-knowledge"><b>cannbot-knowledge · 知识仓</b><small>领域知识与案例，涵盖接口、优化、排障等</small></div>
+        </div>
+        <div class="bm-box bm-bench"><b>cann-bench · 算子评测仓</b><small>用题集和规则检查编译、正确性与性能</small></div>
+        <div class="bm-observe">
+          <h4>观察 Agent 的工作过程</h4>
+          <div class="bm-box bm-sentry">
+            <b>cannbot-sentry<span>Agent 观测与审计仓</span></b><small>采集、追踪、审计 Agent 会话与工具调用</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bm-analysis" data-reveal="5">
+      <span>数据分析</span>
+    </div>
+    <section class="bm-dashboard" data-reveal="5">
+      <h3>CANN AI 基础设施看板</h3>
+      <div class="bm-metrics">
+        <div>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="11" r="6"/><path d="M3 30v-2c0-5 5-9 12-9l4 .4M23 30v-6m5 6V18m5 12V12"/></svg>
+          <b>用户使用数据</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="5" width="16" height="26" rx="3"/><path d="M2 13h17l-4-4m4 4-4 4m19 6H17l4-4m-4 4 4 4"/></svg>
+          <b>网关访问数据</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 14 8v15l-14 8-14-8V11Zm0 16 14-8m-14 8L4 11m14 8v15M11 7l14 8v7"/></svg>
+          <b>模型服务数据</b>
+        </div>
+        <div>
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><path d="m12 10 6 8 6-8m-12 8h12m-12 5h12m-6-5v9"/></svg>
+          <b>成本运营</b>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </div>
-<div class="credit">界面为设计示意。虚线表示按需接入，支持范围随版本变化。</div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">从用户接触的界面，一路看到支撑任务的六个仓库。</p>
-<p data-note="opening-question">在终端请智能体优化一个算子，和在 IDE 里审查它改过的代码，背后各需要哪些能力？</p>
-<p data-note="talking-points">从上往下读。点击任一界面可放大。终端把会话状态、指令台和快捷键放在一起。IDE 中间显示代码差异和终端输出，开发者可以对照右侧插件列出的变更逐项检查。Web 首页左侧按项目组织会话，中间可以选择智能体、输入任务或进入团队。已有编码工具也可以接入。DeepSeek Harness（DSH）还提供专门的 CANNBot 工作台。中间的应用仓组织工作流。下方左侧三个仓库提供可以复用的方法、知识与编程工具。右侧分别帮助查清智能体做了什么，以及交付的算子表现如何。</p>
-<p data-note="audience-question">这是职责关系图。产品线框依据设计材料概括，不能据此判断各端都已上线、可以互通或支持所有插件。具体任务也未必依赖全部仓库。另有 Ascend/agent-skills 收录和分发技能。</p>
-<p data-note="transition">接下来展开技能仓，看看模型、算子和系统开发的不同阶段，各有哪些插件、角色和技能可用。</p></aside>
+<p data-note="task">把昇腾开发需要的能力、工程仓库和开发者的使用入口放在同一张图里，最后看运营侧能观察什么。</p>
+<p data-note="opening-question">回想前面那个算子任务。智能体怎样知道该做哪一步？怎样判断这次修改是否有效？</p>
+<p data-note="talking-points">第一步，回到场景插件。工作流规定交接和回退，智能体依据领域知识选择技能与工具。第二步，对照上一页的三个诉求。自动开发需要把实现和验证串起来，自动调优需要反复实测，持续演进还要能复查每次调用、评测结果并改进工作流。三项诉求在这张图里都有对应的能力。第三步，看主要职责落在哪个仓库。例如应用仓编排验收，技能仓提供操作步骤，算子评测仓给出题集和规则，观测与审计仓记录过程。第四步，从 IDE、终端、Web 或其他编码工具进入，开发者接触的是不同界面。第五步，看触点下方的两条弧线。长弧覆盖四类触点，它们共用工程能力。短弧只覆盖 IDE、CLI 和 Web，网关为这三个入口提供专门的模型访问服务。右侧看板展示用户使用、网关访问、模型服务和成本。</p>
+<p data-note="audience-question">能力与仓库是多对多关系。颜色帮助辨认主要职责，一次任务只需其中一部分。图示说明业务范围，各客户端的插件支持、网关接入和看板数据以实际版本与配置为准。</p>
+<p data-note="transition">以算子开发为例。进入技能仓，怎样找到任务在不同开发阶段要用的插件、角色和技能？</p>
+</aside>
+
 </div>
 <div class="slide" data-key="inside" data-chapter="system" data-target="capability-map" data-act="业务范围与使用人群" hidden>
 <h2>CANNBot Skills 仓库能力地图：从模型层到系统执行层，覆盖昇腾开发全链路</h2>

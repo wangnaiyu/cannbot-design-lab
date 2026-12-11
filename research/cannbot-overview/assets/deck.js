@@ -105,6 +105,7 @@
   const platform=slideFor('#deck-platform');
   const summary=slideFor('#deck-why-cannbot');
   const builds=new Map([
+    [slideFor('#deck-panorama'),['场景插件','能力架构','产品能力与工程仓库','工程架构与用户触点','完整业务全景图']],
     [platform,['是什么','怎么用','如何工作']],
     [summary,['开发痛点与核心问题','用户诉求与 CANNBot 需要具备的能力']]
   ]);
@@ -124,12 +125,13 @@
     if (write) history.replaceState(history.state,'',skip.hash);
     if (!names) return;
     story.classList.toggle('story-moving',animate);
+    if (story.dataset.key==='panorama') story.dataset.previousBuild=animate ? story.dataset.build : '';
     story.dataset.build=step;
     story.querySelectorAll('[data-reveal]').forEach(el=>{el.inert=+el.dataset.reveal>step});
     story.setAttribute('aria-label','第 '+(current+1)+' 页，第 '+step+' 步，共 '+names.length+' 步，'+names[step-1]);
     if (stage.classList.contains('reading') && animate) {
       const target=current===summary && step===2 ? story.querySelector('.develop .reason-result')
-        : step===3 ? story.querySelector('.story-examples') : story;
+        : current===platform && step===3 ? story.querySelector('.story-examples') : story;
       stage.scrollTop=target===story?0:target.getBoundingClientRect().top-stage.getBoundingClientRect().top+stage.scrollTop-20;
     }
   }
