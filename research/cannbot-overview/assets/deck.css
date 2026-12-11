@@ -153,34 +153,6 @@
 .map .primary rect{fill:var(--accent);stroke:var(--accent)}
 .map .primary text{fill:var(--on-accent)}
 .map .tag{font-size:var(--type-caption);fill:var(--accent);paint-order:stroke;stroke:var(--surface);stroke-width:5px}
-.slide .map.panorama{max-height:none;margin-inline:auto}
-.mini-film .map.panorama{width:95%}
-.panorama>svg{display:block;width:100%;overflow:visible}
-.pan-link,.pan-support{height:var(--air,0px);position:relative}
-.pan-link::after,.pan-support i{position:absolute;top:-1px;bottom:-1px;width:1.7px;background:var(--accent);transform:translateX(-50%)}
-.pan-link::after{content:"";left:50%}
-.pan-support i:first-child{left:29.815%}
-.pan-support i:first-child::after{content:"";position:absolute;left:50%;top:1px;transform:translateX(-50%);border-inline:4px solid transparent;border-bottom:8px solid var(--accent)}
-.pan-support i:nth-child(2){left:70.185%}
-.pan-support i:last-child{left:90.37%}
-.pan-support i+i{background:repeating-linear-gradient(to bottom,var(--accent) 0 6px,transparent 6px 11px)}
-.panorama .night-mark{display:none}
-.panorama .trae-bg{fill:#0a0b0d;stroke:none}
-@media screen{
-  :root[data-theme=dark] .panorama .night-mark{display:block}
-  :root[data-theme=dark] .panorama .day-mark{display:none}
-}
-.panorama .entry text{text-anchor:start;font-size:var(--type-section)}
-.panorama .entry .hint{font:400 var(--type-body) var(--font);fill:var(--muted)}
-.panorama .entry .host{font:400 var(--type-body) var(--font)}
-.panorama .host-frame{fill:var(--surface);stroke:var(--line-strong)}
-.panorama .workbench-preview{cursor:zoom-in}
-.panorama .workbench-preview rect{fill:none;stroke:var(--line-strong);pointer-events:none}
-.panorama .workbench-preview:is(:hover,:focus-visible) rect{stroke:var(--accent);stroke-width:2.5}
-.panorama .primary{color:var(--on-accent)}
-.panorama .repo{font:600 var(--type-lead) var(--mono)}
-.panorama .primary .repo{font-size:var(--type-quote)}
-.panorama .optional{fill:var(--surface);stroke:var(--accent);stroke-dasharray:5 4}
 .slide .open-map,.slide .art-label{font:600 var(--type-caption)/1.5 var(--font);color:var(--accent);background:none;border:0;padding:0}
 .slide .open-map{align-self:flex-end}
 .slide .open-map:hover,.slide .art:hover .art-label{text-decoration:underline}
@@ -243,7 +215,6 @@
   .film .slide-body .art img{max-height:calc(305px + var(--air,8px) * 4.6)}
   .film .slide-body svg.map{max-height:calc(308px + var(--air,8px) * 4)}
   .film .slide-body .art.plot svg{height:calc(280px + var(--air,8px) * 3.6)}
-  .film .slide .panorama{width:min(1100px,calc(90% + var(--room,.65) * 6% + var(--extra,0px) * 5))}
   .film .slide .premise{line-height:calc(1.45 + var(--room,.65) * .2)}
 }
 .deck-side,.talk-notes{flex:0 0 var(--side,255px);overflow:auto;padding:0 14px 80px;background:var(--bg);font-size:var(--type-body);line-height:1.7;overscroll-behavior:contain}
@@ -329,12 +300,10 @@
 @media screen and (max-width:740px) and (orientation:portrait){
   .reading .film .diagram-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain}
   .reading .film .diagram-scroll .map{min-width:1040px}
-  .reading .film .diagram-scroll .panorama{min-width:1080px}
   .reading .film .diagram-scroll:before{content:"横向滑动查看全图";display:block;color:var(--muted);font-size:var(--type-caption);margin-bottom:10px}
   .reading .film .slide .by-level{display:table}
 }
 @media print{
-  .presenting .map.panorama{width:95%}
   .presenting .show-space,.presenting .deck-stage{display:block;height:auto;overflow:visible}
   .presenting .slide.split{color:#181524}
   .presenting .slide.split img{content:normal!important}
@@ -476,7 +445,10 @@
 .md-sheet{position:relative;display:grid;place-items:end center;width:42px;height:49px;margin:0 0 8px;border:1px solid var(--line-strong);border-radius:4px;padding-bottom:7px;color:var(--muted);font:600 12px var(--mono);background:var(--surface)}
 .md-sheet:before{content:"";position:absolute;top:9px;left:8px;width:19px;border-block:1.5px solid var(--accent-line);height:7px}
 @media screen{
-  .film [data-key=platform] .slide-body{cursor:pointer;user-select:none}
+  /* 点击空白处仍可推进，手形仅标识可单独操作的控件。 */
+  .film .slide[data-build]{cursor:default}
+  .film .slide[data-build] .slide-body{cursor:default;user-select:none}
+  .film .slide[data-build] :is(a[href],button:enabled,select:enabled){cursor:pointer}
   .film [data-build="1"] .platform-story{--left:247px;--width:590px;--label:158px;--copy:14px;--icon:22px}
   .film [data-build="1"] .story-core{top:calc(29px + var(--rise))}
   .film [data-build="2"] .platform-story{--left:487px;--width:510px;--actors:55px;--path:231px;--path-width:190px;--label:137px;--copy:13px;--icon:21px}
@@ -623,7 +595,6 @@
 .reason-result p{font-weight:600}
 .tune .reason-result :is(b,p){translate:0 calc(var(--row) * -.25)}
 @media screen{
-  .film [data-key=why-cannbot] .slide-body{cursor:pointer;user-select:none}
   .film [data-key=why-cannbot][data-build="1"]::before{opacity:0}
   .film [data-key=why-cannbot][data-build="1"] .reason-track{transform:translateX(103px) scale(1.24)}
   .film [data-key=why-cannbot][data-build="1"] .reason-result{transform:translateX(16px)}
