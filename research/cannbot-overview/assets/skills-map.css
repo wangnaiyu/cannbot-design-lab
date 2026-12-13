@@ -6,14 +6,9 @@
   font:400 13px/1.5 var(--font);color:var(--ink)
 }
 [data-theme=dark] [data-key=inside] .repo-map{--blue:#76aaff;--orange:#ffb356;--purple:#b896ff}
-[data-key=inside] :where(.repo-map button,.direct-open,#directExample form button,.band-jump,.tree-filter){
+[data-key=inside] :where(.repo-map button,#directExample form button,.band-jump,.tree-filter){
   font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:5px 10px
 }
-[data-key=inside] .direct-open{
-  position:absolute;right:18px;bottom:clamp(5px,calc(var(--foot,46px) - 35px),9px);
-  font:400 13px/1.5 var(--font);color:var(--ink)
-}
-[data-key=inside] .direct-open:hover{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink)}
 @media screen{
   .deck-stage:not(.reading) .film [data-key=inside] .slide-body{padding-bottom:0}
 }
@@ -159,14 +154,6 @@
   #directExample form{float:none;margin-bottom:12px}
 }
 @media screen and (max-width:740px) and (orientation:portrait){
-  /* 与固定的竖屏阅读按钮并排，避开底部翻页器。 */
-  .film [data-key=inside] .direct-open{
-    right:calc(100px / var(--scale));bottom:calc(65px / var(--scale));height:calc(40px / var(--scale));
-    font-size:calc(13px / var(--scale));padding:.5em .75em;border-radius:.5em
-  }
-  .reading .film .slide[data-key=inside]{--scale:1;padding-bottom:190px}
-  .reading .film .slide[data-key=inside]>.credit{bottom:164px}
-  .reading .film [data-key=inside] .direct-open{right:17px;bottom:114px}
   .film [data-key=inside] .repo-map{font-size:26px;--layer:112px;--domain:185px;--stage:256px}
   .film .repo-tools,.film .repo-legend{flex-wrap:wrap}
   .film .repo-legend{order:-1;flex-basis:100%;gap:6px 18px}
@@ -207,12 +194,12 @@
   .reading .film .path-status{flex-basis:100%}
 }
 /* 缩略图与打印共用完整分布图，不截取当前滚动位置。 */
-.mini-slide[data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,.direct-open,dialog){display:none!important}
+.mini-slide[data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,dialog){display:none!important}
 .mini-slide[data-key=inside] .repo-panes{grid-template-columns:1fr}
 .mini-slide[data-key=inside] .skills-summary{display:table}
 .mini-slide[data-key=inside] .matrix-scroll{overflow:hidden}
 @media print{
-  [data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,.direct-open,dialog){display:none!important}
+  [data-key=inside] :is(.tree-pane,.repo-tools>button,.band-picker,.skills-detail,.repo-status,dialog){display:none!important}
   [data-key=inside] .repo-panes{grid-template-columns:1fr}
   [data-key=inside] .skills-summary{display:table}
   [data-key=inside] .matrix-scroll{overflow:hidden}
