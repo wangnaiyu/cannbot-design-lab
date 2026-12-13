@@ -105,6 +105,7 @@
   const platform=slideFor('#deck-platform');
   const summary=slideFor('#deck-why-cannbot');
   const builds=new Map([
+    [slideFor('#deck-people'),['四种入口的用户画像','共用的开发流程与 UX 设计']],
     [slideFor('#deck-panorama'),['场景插件','能力架构','产品能力与工程仓库','工程架构与用户触点','完整业务全景图']],
     [platform,['是什么','怎么用','如何工作']],
     [summary,['开发痛点与核心问题','用户诉求与 CANNBot 需要具备的能力']]

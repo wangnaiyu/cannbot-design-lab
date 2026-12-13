@@ -1,0 +1,36 @@
+.slide.closing .folio {display:none}
+/* 终幕。暗底独立于全局主题，画面随舞台铺满。 */
+#deck .slide.split.closing {isolation:isolate;container-type:size;padding:0;overflow:hidden;color:#fafaff;background:#080720;print-color-adjust:exact}
+.finale,.finale::before,.finale::after {position:absolute;inset:0;pointer-events:none}
+.finale {
+ overflow:clip;
+ background:radial-gradient(ellipse 45% 41% at 50% 67%,#7770fc66,transparent 73%),
+ radial-gradient(ellipse 57% 58% at 88% 66%,#3252db75,transparent 70%),
+ radial-gradient(ellipse 52% 45% at 10% 64%,#7831bd8f,transparent 70%),
+ radial-gradient(ellipse 62% 66% at 50% 44%,#2b1f6a,#0e0c32 64%,#07071e)
+}
+.finale::before {content:"";background:radial-gradient(ellipse 41% 8% at 46% 73%,#bbadffab,transparent 71%),
+ radial-gradient(ellipse 31% 17% at 33% 69%,#996fff99,transparent 70%),
+ radial-gradient(ellipse 29% 11% at 77% 61%,#768affad,transparent 70%);
+ mix-blend-mode:screen}
+.finale::after {content:"";background:linear-gradient(transparent 76%,#08071ca3 100%)}
+.finale svg {position:absolute;width:100%;height:100%;left:0;top:0;mix-blend-mode:screen}
+.finale-type {position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.finale-brand {width:min(18.2cqw,30cqh);aspect-ratio:7;margin:0 auto min(3.1cqw,5.2cqh);background:url(end-wordmark.svg?v=3735264b929f) center/contain no-repeat}
+#deck .slide.closing h2 {font-size:min(8.6cqw,12.5cqh);white-space:nowrap;line-height:1.13;letter-spacing:.11em;padding-left:.11em;margin:0;color:#fcfbff;font-weight:600;text-shadow:0 2px 35px #ad9dff55}
+#deck:has(.film>.closing:not([hidden])) .deck-controls {--surface:#161538;--ink:white;--surface-2:#44367a;--accent:#dddaff;--accent-soft:#34305a;--line:#c3b5f541;--muted:#d1ccff;color-scheme:dark}
+#deck:has(.film>.closing:not([hidden])) #portraitMode {background:#141039d1;border-color:#c3b5f541;color:#d1ccff}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .film>.closing:not([hidden]) .waves {animation:wave-lift 13s ease-in-out infinite alternate;transform-origin:50% 65%}
+ .film>.closing:not([hidden]) .tide {animation:wave-lift 10s ease-in-out infinite alternate-reverse;transform-origin:40% 72%}
+ .film>.closing:not([hidden]) .finale-type {animation:finale-in .65s cubic-bezier(.17,.72,.2,1) both}
+ @keyframes wave-lift {from {transform:translate(-2%,1.8%) rotate(1deg)}to {transform:translate(2%,-1.8%) rotate(-1deg)}}
+ @keyframes finale-in {from {opacity:0;translate:0 12px} to {opacity:1;translate:0 0}}
+}
+@media screen and (max-width:740px) and (orientation:portrait) {
+ #deck .reading .film .slide.closing {height:100dvh}
+ .film .finale svg {width:200%;left:-50%;height:72%;top:18%}
+ .film .finale-brand {width:36cqw;margin-bottom:7cqw}
+ #deck .film .slide.closing h2 {font-size:15.5cqw}
+ .film .finale::before {transform:translateY(-4%) scaleX(2.3);opacity:.68}
+}

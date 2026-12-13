@@ -12,6 +12,7 @@ CANNBot Design Lab 收录昇腾智能开发的业务研究与体验设计。可�
 
 - [从插件追到仓库](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#capability-map)
 - [演示第 5 页 · CANNBot Skills 仓库能力地图](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-inside)
+- [演示第 6 页 · 同一个算子为什么需要四种入口？](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-people)
 - [同样是 PASS，为什么只有审查者能推进流程？](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#hccl-case)
 - [论文机制与插件实现对照](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#mapping)
 - [本地验证范围](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#checks)
