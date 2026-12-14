@@ -205,10 +205,19 @@
 }
 @media print {
  .film .slide.ux-page .slide-body {padding:0}
- .film .ux-pin,.film .ux-actions,.film .ux-old,.film .ux-frame video,.film .ux-switch::after,.ux-cinema {display:none!important}
+ .film .ux-pin,.film .ux-actions,.film .ux-old,.film .ux-frame video,.film .ux-frame .ux-gif,.film .ux-switch::after,.ux-cinema {display:none!important}
  .film .ux-frame img {transform:none!important}
  .film .ux-switch>.is-current {border-bottom:2px solid var(--accent)}
 }
 @media screen {
- .film .ux-frame .ux-gif {position:absolute;inset:0;background:var(--movie) center/cover no-repeat}
+ .film .ux-frame .ux-gif {position:absolute;inset:0;background:var(--movie) center/cover no-repeat;cursor:pointer}
+ .film .ux-gif::after {
+   content:"查看完整动图 ↗";position:absolute;left:50%;bottom:5%;transform:translateX(-50%);
+   padding:.44em .86em;border-radius:2em;background:#171620eb;color:white;border:1px solid #ffffff52;
+   font-size:.88em;font-weight:500;line-height:1.35;white-space:nowrap;opacity:0;pointer-events:none
+ }
+ .film .ux-gif:is(:hover,:focus-visible)::after {opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .film .ux-gif::after {transition:opacity .16s ease}
 }
