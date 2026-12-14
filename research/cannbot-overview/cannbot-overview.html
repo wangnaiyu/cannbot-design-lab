@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/people.css?v=7849ebcd87ea">
 <link rel="stylesheet" href="assets/skills-map.css?v=6d10ad0a1fde">
 <link rel="stylesheet" href="assets/finale.css?v=0351a9b384a1">
-<link rel="stylesheet" href="assets/delivery.css?v=c5b8ab422315">
+<link rel="stylesheet" href="assets/delivery.css?v=40b868385649">
 <link rel="stylesheet" href="assets/scenes.css?v=3ac55b372038">
 <script defer src="assets/finale.js?v=e4a59f284774"></script>
 <script defer src="assets/delivery.js?v=e001ef5f24b0"></script>
@@ -84,7 +84,7 @@
 <aside class="speaker-notes" hidden>
 <p data-note="task">介绍 CANNBot 的业务、开发者和三端设计。</p>
 <p data-note="opening-question">一个算子已经写完，开发者还要看到什么才敢交付？</p>
-<p data-note="talking-points">先用工程案例说明为什么需要专门的智能体，再看能力分工和用户画像。接着看开发者如何在 IDE、CLI 和 Web 中完成任务，最后回顾使用数据和下一步计划。</p>
+<p data-note="talking-points">先用工程案例说明为什么需要专门的智能体，再看能力分工和用户画像。接着看开发者如何在 IDE、CLI 和 Web 中完成任务，最后看仓库关注度和产品端使用数据。</p>
 <p data-note="audience-question">第 3 页可展开工程案例。第 7 至 9 页可切换设计图，第 10 页可查阅公开下载记录。按 N 查看讲稿。</p>
 <p data-note="transition">先从运行计算的芯片看起。</p>
 </aside>
@@ -757,7 +757,7 @@
 <p data-note="transition">同一个人可能既用 IDE 插件，也用 CLI。统计用户总数时，怎样避免重复计算？</p>
 </aside>
 </div>
-<div class="slide revision" data-key="usage" data-chapter="sources" data-target="product-sources" data-act="项目总结与规划" hidden>
+<div class="slide revision" data-key="usage" data-chapter="sources" data-target="product-sources" data-act="使用数据" hidden>
 <h2>CANNBot 使用情况</h2>
 <p class="premise">CANNBot 于 6 月 30 日上线。7 月 1 日至 12 月 11 日，IDE 插件与 CLI 共有 <strong>1,863 名用户</strong>，两端各有超过 1,300 人活跃。</p>
 <div class="slide-body"><div class="duo usage-compare">
@@ -812,26 +812,7 @@
 <p data-note="opening-question">使用 IDE 插件的开发者也可能打开终端，怎样看出有多少人使用 CANNBot？</p>
 <p data-note="talking-points">7 月 1 日至 12 月 11 日，IDE 插件与 CLI 共记录 1,863 名用户，活跃成员为 1,780 人。分端看，IDE 插件活跃 1,348 人，CLI 活跃 1,309 人。左表紫色为 Star，青色为 Fork，两列使用相同刻度。技能仓两项均最高。</p>
 <p data-note="audience-question">用户总数采用 IDE 插件和 CLI 合并口径。两端可能有相同用户，不能按分端活跃人数求和。Web 暂无同口径记录。公开记录中的扩展和插件包下载量单独看。</p>
-<p data-note="transition">这些数字描述使用范围。接下来要验证的是开发者能否跑通任务、及时接手并准确验收。</p>
-</aside>
-</div>
-<div class="slide revision" data-key="outlook" data-chapter="experience" data-target="design-map" data-act="项目总结与规划" hidden>
-<h2>2027 年建议先验证开发者能否选对交付版本</h2>
-<p class="premise">直调工作流已经保留了逐轮报告。用同一组记录比较两种查看方式，就能观察开发者是否更容易发现漏测和设备差异。</p>
-<div class="slide-body"><div class="plan-grid">
-  <div class="plan-row plan-head"><span>关键任务</span><span><b>2026</b> 已有基础</span><span><b>2027</b> 建议验证</span><span>观察指标</span></div>
-  <div class="plan-row"><h3>首次运行</h3><p>社区提供场景插件和安装指南，CANNLab 提供云端环境。</p><p>从社区样例进入自己的工程，定位缺失的依赖并跑通第一个算子。</p><span>首次跑通率<br>环境准备耗时</span></div>
-  <div class="plan-row"><h3>中途接手</h3><p>DSH 可在工作区中启动任务，CLI 设计提供待处理会话队列。</p><p>并行运行三组测试，找到等待确认的会话，处理后回到原任务。</p><span>接手耗时<br>误切会话次数</span></div>
-  <div class="plan-row priority"><h3>交付判断</h3><p>直调插件按轮保留验收记录。Sentry 可回看执行过程，CANN-Bench 提供评测题集。</p><p>对照设备、用例和报告，选出可交付版本，指出仍需补测的条件。</p><span>判断正确率<br>漏判次数与定位用时</span></div>
-</div>
-<div class="plan-test"><b>首轮走查</b><span>同一组验收记录</span><i>→</i><span>分别查看原始报告与验收视图</span><i>→</i><span>比较判断结果与用时</span></div></div>
-<div class="credit">2026 年为资料快照 · 2027 年为设计建议，业务排期待确认</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">让已知进展与待讨论方向一一对应。</p>
-<p data-note="opening-question">哪一步失败最容易让开发者误以为工作已经完成？</p>
-<p data-note="talking-points">横向看每一行。首次运行看能否顺利开始，中途接手看能否找对会话，交付判断看能否用证据作决定。建议先拿现有直调记录验证交付判断，交替安排查看顺序以减少熟悉材料的影响。</p>
-<p data-note="audience-question">这里列的是体验验证建议，项目排期尚未确定。</p>
-<p data-note="transition">让开发者在熟悉的工具里开始工作，在需要接手时找对任务，最后凭证据决定交付。</p>
+<p data-note="transition">回到开场的问题，交付一个算子时，你最希望在工具里看到哪项验证结果？</p>
 </aside>
 </div>
 <div class="slide split closing" data-key="closing" data-chapter="experience" data-target="design-map" data-act="结束" hidden>

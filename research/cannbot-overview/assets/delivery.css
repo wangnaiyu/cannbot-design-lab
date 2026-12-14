@@ -54,35 +54,12 @@
 #distribution :is(dd,dt) {border-top:1px solid var(--line);padding:.9em 0;margin:0}
 #distribution::backdrop {background:#100c24a8}
 .mini-slide .usage-more {display:none}
-/* 从左至右对照已有基础、要走查的任务和观察方法。 */
-.plan-row {display:grid;grid-template-columns:13fr 34fr 32fr 21fr;align-items:center;border-bottom:1px solid var(--line);line-height:1.65;padding-block:calc(15px + var(--air,7px)*.7)}
-.plan-row > * {padding:0 1.02em}
-.plan-row h3 {font-size:1.13em;margin:0}
-.plan-grid .plan-row p {margin:0}
-.plan-row span:last-child {border-left:1px solid var(--line-strong)}
-.plan-head {font-weight:600;font-size:1.04em;border-bottom:2px solid var(--accent-line);align-items:baseline}
-.plan-head b {font-size:1.54em;margin-right:.2em;letter-spacing:-.035em}
-.plan-head span:last-child {border:0}
-.plan-row.priority {background:var(--accent-soft);border:0}
-.plan-row.priority :is(h3,span) {color:var(--accent);font-weight:600}
-.plan-test {display:flex;justify-content:center;gap:1.4em;align-items:center;margin-top:1em;font-size:1.07em}
-.plan-test i {font-style:normal;color:var(--accent)}
-.plan-test b {border-right:1px solid var(--accent-line);padding-right:1.4em}
 
 @media screen and (max-width:740px) and (orientation:portrait) {
- .deck-stage:not(.reading) .film .slide:is([data-key=outlook],[data-key=usage]){--type-body:24px;--type-lead:28px;--type-title:44px;--type-section:31px}
+ .deck-stage:not(.reading) .film .slide[data-key=usage]{--type-body:24px;--type-lead:28px;--type-title:44px;--type-section:31px}
  .deck-stage:not(.reading) .film .slide:is([data-key=ide],[data-key=cli],[data-key=web]){--type-body:24px;--type-lead:27px;--type-title:40px;--type-section:31px}
  .film .slide.revision .wide-left {grid-template-columns:1fr}
  .film .slide .usage-compare {grid-template-columns:1fr;gap:2em}
- .film .plan-grid .plan-head {display:none}
- .film .plan-row {display:flex;flex-direction:column;align-items:start;gap:.65em;padding:1em}
- .film .plan-row>* {padding:0;border:none}
- .film .plan-row p::before,.film .plan-row span::before {color:var(--accent);font-weight:600;content:'2026　'}
- .film .plan-row p+p::before {content:'2027　'}
- .film .plan-row span::before {content:'观察　'}
- .film .plan-row span:last-child {padding-left:3em;text-indent:-3em;border:0}
- .film .plan-test {gap:.7em;flex-wrap:wrap;font-size:1em}
- .film .plan-test b {text-align:center;width:100%;padding:0;border:0}
  .film .slide[data-key=usage] .callout {display:block;line-height:1.7}
  .reading .usage-more {display:block;float:none;margin:0 0 .7em}
  .reading .film .usage-totals {font-size:.88em}
@@ -93,13 +70,10 @@
  .reading .film .repo-stat {grid-template-columns:1fr;gap:.26em;text-align:center;justify-items:stretch}
  .reading .film .magnitude {grid-row:2;height:.35em}
  .reading .film .usage-channel {grid-template-columns:7.2em 1fr 3.4em}
- .reading .film .plan-test {flex-direction:column}
- .reading .film .plan-test i {transform:rotate(90deg)}
  #distribution {font-size:14px;padding:1.25em}
  #distribution form {display:flow-root;margin-bottom:.45em}
 }
 @media print {
  .usage-more,#distribution {display:none!important}
- .plan-grid {--air:6px}
  .slide[data-key=usage] .slide-body {gap:12px;padding-block:6px}
 }
