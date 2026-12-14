@@ -123,10 +123,18 @@
       if (!video && movie) {movie.remove();movie=null}
       if (active&&src&&!gif) {
         // 动图与视频仅挂在当前主放映画面上，缩略图和打印使用原比例静帧。
-        gif=document.createElement('span');gif.className='ux-gif';gif.setAttribute('aria-hidden','true');
+        // 动图是独立的原件链接，底下的本地预览仍由「放大查看」使用。
+        gif=document.createElement('a');
+        gif.className='ux-gif';
+        gif.href=current().dataset.gifSource;
+        gif.target='_blank';
+        gif.rel='noopener noreferrer';
+        gif.setAttribute('aria-label','在新标签页查看 GitCode 上的 CANNWork 联动完整动图');
         gif.style.setProperty('--movie','url("'+new URL(src,document.baseURI).href+'")');
-        link.append(gif);
+        frame.append(gif);
       }
+      if (gif) link.tabIndex=-1;
+      else link.removeAttribute('tabindex');
       link.setAttribute('href',gif?src:img.getAttribute('src'));
       if (active&&video) {
         if (!movie) {
