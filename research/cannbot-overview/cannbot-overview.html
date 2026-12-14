@@ -9,12 +9,16 @@
 <script src="../../_shared/theme.js?v=d9894fa4c500"></script>
 <link rel="stylesheet" href="assets/report.css?v=591c79b43130">
 <link rel="stylesheet" href="assets/deck.css?v=a8b66e73134d">
-<link rel="stylesheet" href="assets/panorama.css?v=37d8ac6aaa01">
-<link rel="stylesheet" href="assets/skills-map.css?v=6d10ad0a1fde">
-<link rel="stylesheet" href="assets/people.css?v=7849ebcd87ea">
-<link rel="stylesheet" href="assets/finale.css?v=0351a9b384a1">
-<script defer src="assets/finale.js?v=e4a59f284774"></script>
 <script defer src="assets/report.js?v=ae800c3f92d9"></script>
+<link rel="stylesheet" href="assets/panorama.css?v=37d8ac6aaa01">
+<link rel="stylesheet" href="assets/people.css?v=7849ebcd87ea">
+<link rel="stylesheet" href="assets/skills-map.css?v=6d10ad0a1fde">
+<link rel="stylesheet" href="assets/finale.css?v=0351a9b384a1">
+<link rel="stylesheet" href="assets/delivery.css?v=c5b8ab422315">
+<link rel="stylesheet" href="assets/scenes.css?v=3ac55b372038">
+<script defer src="assets/finale.js?v=e4a59f284774"></script>
+<script defer src="assets/delivery.js?v=e001ef5f24b0"></script>
+<script defer src="assets/scenes.js?v=aa05c0bc70f6"></script>
 <script defer src="assets/deck.js?v=e447de342bdd"></script>
 <script defer src="assets/skills-map.js?v=97cc7c92050c"></script>
 </head>
@@ -78,11 +82,12 @@
           <img src="assets/deck-chip.svg" width="680" height="465" alt="从代码、数据分块到芯片执行">
         </div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">认识 CANNBot</p>
-<p data-note="opening-question">如果拿到一段能运行的模型代码，谁来把它做成可交付的昇腾算子？</p>
-<p data-note="talking-points">先讲平台和助手的分工，再讲四个开发难点。点击痛点可查看案例。再展开三项诉求和对应能力，接着进入业务全景。短讲可按 3 打开总览，选讲第 2、3、4、5、6、7、12、13、16、22、26、28、30、34、37、38、40 页。</p>
-<p data-note="audience-question">算子只是 CANNBot 的一个业务切面。案例的数字来自 CAKE 研究。</p>
-<p data-note="transition">先把模型放到昇腾上运行，看看开发者会接触哪些工具，CANNBot 在哪里帮忙。</p></aside>
+<p data-note="task">介绍 CANNBot 的业务、开发者和三端设计。</p>
+<p data-note="opening-question">一个算子已经写完，开发者还要看到什么才敢交付？</p>
+<p data-note="talking-points">先用工程案例说明为什么需要专门的智能体，再看能力分工和用户画像。接着看开发者如何在 IDE、CLI 和 Web 中完成任务，最后回顾使用数据和下一步计划。</p>
+<p data-note="audience-question">第 3 页可展开工程案例。第 7 至 9 页可切换设计图，第 10 页可查阅公开下载记录。按 N 查看讲稿。</p>
+<p data-note="transition">先从运行计算的芯片看起。</p>
+</aside>
 </div>
 <div class="slide background-page" data-key="platform" data-chapter="engineering" data-target="engineering" data-act="业务背景" data-content-ref="engineering" data-content-name="CANN 与 CANNBot" hidden>
 <h2>CANNBot 是面向昇腾 CANN 开发的一套<span class="story-brand">专业智能体系统</span>，是 CANN 社区的 Infra 智能体层</h2>
@@ -199,7 +204,7 @@
 <p data-note="transition">接下来看全景图。开发者从哪里提出这些任务，CANNBot 又通过哪些插件和工具支持它们？</p>
 </aside>
 </div>
-<div class="slide business-page" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
+<div class="slide business-page" data-key="panorama" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" data-content-ref="D-OVERVIEW-P4" data-content-name="CANNBot 业务全景图" hidden>
 <h2>CANNBot 业务全景图</h2>
 <p class="premise bm-caption">
   <span>核心：强化智能体完成昇腾 CANN 开发任务的能力。</span>
@@ -332,7 +337,7 @@
 </aside>
 
 </div>
-<div class="slide" data-key="inside" data-chapter="system" data-target="capability-map" data-act="业务范围与使用人群" hidden>
+<div class="slide revision" data-key="inside" data-chapter="system" data-target="capability-map" data-act="业务范围与使用人群" hidden>
 <h2>CANNBot Skills 仓库能力地图：从模型层到系统执行层，覆盖昇腾开发全链路</h2>
 <p class="premise">仓库把昇腾开发经验整理成智能体可复用的技能。以算子开发为例，智能体可以调用这些技能设计分块方案、验证精度、定位性能瓶颈。</p>
 <div class="slide-body">
@@ -378,7 +383,7 @@
 <p data-note="transition">同一个任务里，有人写代码，有人并行跑测试，还有人复查验收记录。他们各自需要怎样的工作界面？</p>
 </aside>
 </div>
-<div class="slide profile-page" data-key="people" data-chapter="scope" data-target="audiences" data-act="业务范围与使用人群" data-content-name="CANNBot 用户画像" hidden>
+<div class="slide revision profile-page" data-key="people" data-chapter="scope" data-target="audiences" data-act="业务范围与使用人群" data-content-ref="D-OVERVIEW-P6" data-content-name="CANNBot 用户画像" hidden>
 <h2>CANNBot 用户画像</h2>
 <p class="premise">开发同一个 Abs 算子，为什么需要四种入口？<strong class="profile-answer" data-reveal="2">共用一套算子开发能力，<span>适应不同的操作习惯和算力条件。</span></strong></p>
 <div class="slide-body">
@@ -564,625 +569,272 @@
 <p data-note="opening-question">同一套算子能力，为什么要做三端，还要支持其他编码工具？</p>
 <p data-note="talking-points">同一个开发者可以按任务和环境选择入口。在 IDE、CLI 或 Web 中使用 CANNBot，也可以把同一套算子开发能力接入已有的编码工具。<br><br>以 Abs 为例。在 IDE 里，可以沿着报错位置检查第 33 个元素，逐段确认改动。习惯在多个终端窗口跑测试的人，常用快捷键切窗、调出旧命令改参数。当三组测试里有一组在等确认，CLI 的设计让他按键直达、处理后原路返回。省下的是找窗口和恢复工作的时间。换到没搭好 CANN 环境的电脑，则可以在 CANNLab 先启动可用的 NPU 实例，从 Web 连接试跑，再按项目跟进。已经用惯其他编码 Agent 的人，也可以给原工具装插件。<br><br>再点一下。共用的部分是算子开发流程和验证标准。UX 的工作是让操作顺着用户的习惯走，同时让用户随时看得出任务在哪跑、要不要接手、结果能否验收。原工具已经满足需求时，优先复用它的交互。</p>
 <p data-note="audience-question">同一个人可以换入口。熟手可能更快接手任务，模型推理和编译耗时要另测。Web 需有可用环境，CANNLab 也支持本地 IDE 连接。快捷键和连接路径来自设计稿，四句提问为情境拟写。</p>
-<p data-note="transition">接下来看一条具体需求。开发者想让计算跑得更快，除了性能，还要约定哪些验收条件？</p>
+<p data-note="transition">从 IDE 中的一次代码审查开始。面对助手改过的多个文件，开发者怎样决定保留哪些改动？</p>
 </aside>
 </div>
-<div class="slide" data-key="request" data-chapter="scope" data-target="scope" data-act="业务范围与使用人群" hidden>
-<h2>“把这段计算放到昇腾上，能不能再快一点？”</h2>
-<p class="premise">假设一个团队已经有一段 PyTorch 参考代码。它在模型中被频繁调用，开发者想把几步计算合并为一个算子。</p>
-
-<div class="slide-body"><blockquote>请保留原来的输入和输出，在目标芯片上验证精度，再和原实现比较耗时。<br>如果还值得优化，请告诉我下一轮准备改什么。</blockquote><div class="trio"><div><h3>算得对吗？</h3><p>先约定数据形状、类型和误差。每组输入都要有可比对的参考输出。</p></div><div><h3>能接进工程吗？</h3><p>需要可安装的产物、调用接口和构建记录。换一台机器也要能复查。</p></div><div><h3>值得替换吗？</h3><p>固定输入、硬件和计时范围。既要看收益，也要知道哪些用例变慢了。</p></div></div></div>
-<div class="credit">贯穿示例 · 根据算子开发场景编写</div>
+<div class="slide revision ux-page" data-key="ide" data-chapter="scope" data-target="products" data-act="设计交付方案" hidden>
+<h2>IDE 插件：在代码旁查资料、写文档、核对改动</h2>
+<div class="slide-body"><div class="ux-stage">
+  <div class="ux-layout">
+    <div class="ux-switch" role="group" aria-label="IDE 设计场景">
+      <button type="button" class="is-current" aria-pressed="true">审查代码改动</button>
+      <button type="button" aria-pressed="false">API 推荐</button>
+      <button type="button" aria-pressed="false">全量文档生成</button>
+      <button type="button" aria-pressed="false">增量文档生成</button>
+      <button type="button" aria-pressed="false">文档质检</button>
+      <button type="button" aria-pressed="false">CANNLab 报告联动</button>
+    </div>
+    <div class="ux-art">
+      <div class="ux-frame">
+        <a class="workbench-preview" href="assets/scenes/ide-review.png"><img alt="深色 IDE 设计稿 · 代码旁的增删行与变更文件清单" src="assets/scenes/ide-review.png"></a>
+      </div>
+    </div>
+    <div class="ux-side" aria-live="polite" aria-atomic="true">
+      <div class="ux-copy is-current" data-content-ref="ide.review" data-content-name="先核对差异，再接受改动">
+        <h3>先核对差异，再接受改动</h3>
+        <div class="ux-flow"><span data-icon="list">任务完成</span><span data-icon="diff">对照差异</span><span data-icon="check">决定取舍</span></div>
+        <button type="button" class="ux-point" data-pin="67 32" data-zoom="84 32 2.6"><b>对照原代码判断改动</b><span>回答旁列出文件名，用红绿标出删改。读到修改建议时，能直接核对原来怎么写、现在改成了什么。</span></button>
+        <button type="button" class="ux-point" data-pin="67 79" data-zoom="84 73 2.2"><b>分清任务进度和采纳状态</b><span>任务已完成 5 步，仍有 15 个文件待确认。先看清影响范围，再决定是否整批接受。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.api" data-content-name="让社区资料随问随查"
+           data-src="assets/scenes/ide-api.png" data-alt="IDE 设计稿 · 从对话里的 ShiftLeft 推荐卡片打开社区 API 文档">
+        <h3>让社区资料随问随查</h3>
+        <div class="ux-flow"><span data-icon="chat">描述需求</span><span data-icon="search">挑选 API</span><span data-icon="book">查阅原文</span></div>
+        <button type="button" class="ux-point" data-pin="67 67" data-zoom="84 63 2.7"><b>用自己的话找到 API</b><span>只记得要做移位运算，也能直接提问。回答把左移、右移和对应的 API 放在一起，方便按用途选。</span></button>
+        <button type="button" class="ux-point" data-pin="52 34" data-zoom="36 41 2.25"><b>留在 IDE 里核对社区文档</b><span>点开 ShiftLeft 卡片，昇腾社区文档就在对话旁展开。不用离开 IDE，就能查芯片支持情况和调用示例。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.full" data-content-name="起草时标出待核实之处"
+           data-src="assets/scenes/ide-docs-batch.png" data-alt="IDE 设计稿 · 从选中的算子代码批量起草文档，列出待补齐和待确认的文件">
+        <h3>起草时标出待核实之处</h3>
+        <div class="ux-flow ux-steps" role="group" aria-label="全量文档生成的两个步骤"><button type="button" data-number="01" aria-pressed="true">批量起草</button><button type="button" data-number="02" aria-pressed="false">核对初稿</button></div>
+        <button type="button" class="ux-point" data-pin="67 20" data-zoom="84 22 2.7"><b>从算子代码批量起草</b><span>新算子还没有 README 时，勾选工程里的算子代码就能批量起草，省去逐篇搭建文档框架的工作。</span></button>
+        <button type="button" class="ux-point" data-pin="67 49" data-zoom="84 48 2.85"><b>先找出需要人工核对的文件</b><span>每份文档都列出待补齐和待确认的数量。面对一批初稿，可以先打开疑问较多的那份。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.full.review" data-content-name="起草时标出待核实之处" data-followup
+           data-src="assets/scenes/ide-docs-draft.png" data-alt="IDE 设计稿 · 在初稿中分别标出需要开发者补齐和确认的地方">
+        <h3>起草时标出待核实之处</h3>
+        <button type="button" class="ux-point" data-pin="43 72" data-zoom="33 76 3.4"><b>区分缺失和存疑的内容</b><span>「需开发补齐」指向缺失的公式，「需开发确认」提示核实功能描述。开发者可以直接从标记处动笔。</span></button>
+        <button type="button" class="ux-point" data-pin="43 84" data-zoom="31 82 3.5"><b>对照上下文逐条确认</b><span>计算公式和确认提示留在功能说明下方。看完前后文就能接受或拒绝这一处建议，再处理下一处。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.docs" data-content-name="把审阅范围缩小到改动处"
+           data-src="assets/scenes/ide-docs-diff.png" data-alt="IDE 设计稿 · 右侧列出变更文件，编辑区逐处对照更新前后的差异">
+        <h3>把审阅范围缩小到改动处</h3>
+        <div class="ux-flow"><span data-icon="list">查变更范围</span><span data-icon="diff">逐处对照</span><span data-icon="retry">按需撤销</span></div>
+        <button type="button" class="ux-point" data-pin="67 48" data-zoom="84 52 2.65"><b>先看哪些文件受了影响</b><span>清单列出每份文档的增删行数，展开就能看差异。只改了几处时，无需重新通读整篇文档。</span></button>
+        <button type="button" class="ux-point" data-pin="18 47" data-zoom="34 47 2.45"><b>只撤销不合适的改动</b><span>「撤销更新」紧挨新旧内容的对照区。发现某一处更新有误，可以单独撤回，保留其他改动。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.quality" data-content-name="让修订有轻重、有依据"
+           data-src="assets/scenes/ide-docs-quality.png" data-alt="IDE 设计稿 · 按严重程度查看文档质检报告，对照原文阅读修改建议">
+        <h3>让修订有轻重、有依据</h3>
+        <div class="ux-flow"><span data-icon="list">筛选严重项</span><span data-icon="file">对照原文</span><span data-icon="check">判断取舍</span></div>
+        <button type="button" class="ux-point" data-pin="66 37" data-zoom="84 38 2.7"><b>按严重程度安排修订顺序</b><span>报告把严重、一般和提示分开列出。交付前时间有限，可以先筛出严重问题，逐项检查。</span></button>
+        <button type="button" class="ux-point" data-pin="66 57" data-zoom="72 55 1.7"><b>对照原文判断修改建议</b><span>原文和质检报告并排显示。遇到页内链接失效，可以回看引用位置，核实原因后再修改或忽略。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="ide.report" data-content-name="让提问带上报告上下文"
+           data-src="assets/scenes/toolkit-sent.png" data-gif="assets/scenes/toolkit-send-first-3s.gif" data-ratio="1916/972" data-alt="Ascend C Toolkits 指南演示 · 将报告信息发送到 CANNWork">
+        <h3>让提问带上报告上下文</h3>
+        <div class="ux-flow"><span data-icon="chart">性能报告</span><span data-icon="file">报告信息</span><span data-icon="chat">分析会话</span></div>
+        <div class="ux-point"><b>从性能报告直接发起分析</b><span>在 CANNLab 里，点 Ascend C Toolkits 负载图旁的内置入口，就能请助手分析当前报告。</span></div>
+        <div class="ux-point"><b>在原图旁确认报告已发送</b><span>右下角提示报告已发送，左侧同步打开会话。开发者可以对照负载图继续提问，无需复制报告路径。</span></div>
+      </div>
+    </div>
+  </div>
+</div></div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">“把这段计算放到昇腾上，能不能再快一点？”</p>
-<p data-note="opening-question">这句话里藏了几个验收条件？</p>
-<p data-note="talking-points">先只读需求，停一下，让听众提出缺失的信息。按正确性、可部署性、性能三个问题收拢答案。</p>
-<p data-note="audience-question">示例用来解释流程，后面的 EngramGateFusion 有独立的测试记录。</p>
-<p data-note="transition">先定位这项需求在 CANNBot 中属于哪类工作。</p></aside>
+<p data-note="task">说明开发者如何在编辑器中查社区资料、起草和校对文档，再对照改动做决定。</p>
+<p data-note="opening-question">假设上一页的 Abs 用例已经改过，看到五个步骤全部完成，你会立即接受所有文件吗？</p>
+<p data-note="talking-points">先把任务完成和采纳改动分开。再看 ShiftLeft 推荐卡片怎样在对话旁打开社区文档。新算子从源码起草，切到「核对初稿」区分需补齐和需确认的段落。已有文档只看本次差异，发布前先查严重问题。最后从 CANNLab 的 Ascend C Toolkits 报告发起分析，追问时仍能对照原图。</p>
+<p data-note="audience-question">前五个场景为设计稿，各用独立示例。全量生成从零起草文档。报告动图来自 Ascend C Toolkits 指南，沿用 CANNWork 旧称，使用前需安装并登录。演示停在发送成功的提示处，分析结果需在会话中查看。</p>
+<p data-note="transition">同时有好几组用例在跑，怎样找到需要确认的会话，按对下一步？</p>
+</aside>
 </div>
-<div class="slide" data-key="business" data-chapter="scope" data-target="audiences" data-act="业务范围与使用人群" hidden>
-<h2>同一个模型项目，会在不同层次用到 CANNBot</h2>
-<p class="premise">CANN 是昇腾神经网络处理器（NPU）的软件平台。模型由许多计算操作组成，每种操作称为算子。一个部署问题可能需要从整个模型一直查到芯片上的一次计算。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>谁遇到了问题</th><th>任务从哪里开始</th><th>可以调用的能力</th><th>怎样判断做完了</th></tr></thead><tbody>
-<tr><td>模型工程师</td><td>迁移推理服务，或排查整模型变慢</td><td>模型迁移、推理优化、图编译与自定义算子入图</td><td>输出达到要求，整模型延迟或吞吐满足目标</td></tr>
-<tr><td>算子开发者</td><td>已有公式、参考代码，或一个正确但较慢的算子</td><td>直调或注册开发、专用语言插件、CAKE 并行调优</td><td>能安装、调用，目标用例的精度与性能可复查</td></tr>
-<tr><td>通信与系统开发者</td><td>多设备协作时出现通信开销</td><td>集合通信算子开发、运行环境与执行分析</td><td>在目标环境中核对通信结果与开销</td></tr>
-<tr><td>工具和技能维护者</td><td>智能体反复失败，交付时间过长</td><td>观察会话和工具调用，修订技能、知识或插件</td><td>用同类任务回归，比较失败位置和执行成本</td></tr></tbody></table><div class="callout">接下来沿第二行深入。单个算子的提速能给模型带来多少收益，还取决于它占总耗时的比例。</div></div>
-<div class="credit">应用仓场景清单 · 人群按任务归纳</div>
+<div class="slide revision ux-page" data-key="cli" data-chapter="scope" data-target="products" data-act="设计交付方案" hidden>
+<h2>CLI 工作台：看清会话状态，用键盘接手任务</h2>
+<div class="slide-body"><div class="ux-stage">
+  <div class="ux-layout">
+    <div class="ux-switch" role="group" aria-label="CLI 设计场景">
+      <button type="button" class="is-current" aria-pressed="true">启动动效</button>
+      <button type="button" aria-pressed="false">焦点与快捷键</button>
+      <button type="button" aria-pressed="false">常驻指令台</button>
+      <button type="button" aria-pressed="false">字形与图标降级</button>
+    </div>
+    <div class="ux-art">
+      <div class="ux-frame" style="--ratio:3186/1814">
+        <a class="workbench-preview" href="assets/scenes/nebula.png"><img src="assets/scenes/nebula.png" alt="CANNBot 星云启动动效 · 由字符块拼成的字标和稀疏的星云光点"></a>
+      </div>
+    </div>
+    <div class="ux-side" aria-live="polite" aria-atomic="true">
+      <div class="ux-copy is-current" data-content-ref="cli.brand" data-content-name="用字符的疏密区分主次"
+           data-ratio="3186/1814" data-video="assets/scenes/cli-nebula.mp4">
+        <h3>用字符的疏密区分主次</h3>
+        <div class="ux-flow ux-type"><span data-keycap="█ ▓ ╗">拼出字标轮廓</span><span data-keycap="·  +  *">点出星云层次</span></div>
+        <div class="ux-point"><b>用明暗两层拼出立体字标</b><span>实心块铺出笔画，网纹块压暗侧面，框线勾出转角。红色的 A 在黑白字母间格外醒目。</span></div>
+        <div class="ux-point"><b>用稀疏光点衬托字母起伏</b><span>点号、加号和星号散落在暗处，字标周围留出空隙。即使字母依次起伏，也能一眼读出 CANNBot。</span></div>
+      </div>
+      <div class="ux-copy" data-content-ref="cli.focus" data-content-name="让按键提示跟着焦点走"
+           data-src="assets/scenes/cli-focus-tab.png" data-ratio="2093/1179" data-alt="CLI 会话管理区 · 选中会话后预览待审批命令，底栏提示按 Tab 切换到输入区">
+        <h3>让按键提示跟着焦点走</h3>
+        <div class="ux-flow"><span data-keycap="↑ ↓">移动选择</span><span data-keycap="↵">进入会话</span><span data-keycap="⌃ Q">返回列表</span></div>
+        <button type="button" class="ux-point" data-zoom="26 40 1.85"><b>先看请求，再切进会话</b><span>移动选中行，右侧同步预览待审批的命令。先辨认哪项工作在等你，再按回车进入。</span></button>
+        <button type="button" class="ux-point" data-pin="26 90" data-zoom="21 91 2.25"><b>按下前就能预判结果</b><span>回车在列表里表示进入，在输入框里表示发送并进入。底栏随焦点换提示，按下前就能核对。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="cli.compose" data-content-name="切换焦点，保留会话上下文"
+           data-src="assets/scenes/cli-compose-tab.png" data-ratio="2093/1179" data-alt="CLI 常驻指令台 · 输入区聚焦时会话列表变暗，底栏提示按 Tab 返回会话管理区">
+        <h3>切换焦点，保留会话上下文</h3>
+        <div class="ux-flow ux-zones"><span data-icon="list">会话管理区</span><span data-keycap="Tab">切换焦点</span><span data-icon="input">输入区</span></div>
+        <button type="button" class="ux-point" data-pin="39 84" data-zoom="24 85 2.1"><b>用 Tab 在两个区域间切换</b><span>在会话管理区按 Tab，底部输入框亮起，光标出现后再输入任务。再按 Tab，就能回到会话管理区。</span></button>
+        <button type="button" class="ux-point" data-zoom="78 77 2.1"><b>发送前确认工作目录</b><span>输入框右上方始终显示当前路径。在多个工程间切换时，可以对照任务和目录，避免把命令发到错误的项目。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="cli.glyphs" data-content-name="换个终端也能认出状态"
+           data-src="assets/scenes/cli-glyphs-color.png" data-ratio="1890/1136" data-alt="CLI 状态对照 · 绿色表示运行，橙色表示审批。下方对照彩色内置图标、Unicode 和 ASCII">
+        <h3>换个终端也能认出状态</h3>
+        <div class="ux-flow"><span data-icon="shield">内置图标</span><span data-keycap="◆">Unicode</span><span data-keycap="!">ASCII</span></div>
+        <button type="button" class="ux-point" data-pin="90 19" data-zoom="71 20 1.9"><b>不用颜色也能辨认待办</b><span>绿色表示运行，橙色表示待审批。关闭颜色后，字形旁补上 run、approve 等文字，仍能辨认状态。</span></button>
+        <button type="button" class="ux-point" data-pin="5 63" data-zoom="32 70 1.72"><b>替换字形，保留阅读位置</b><span>缺字时，审批图标可换成 ◆ 或半角叹号。每个图标固定占两列，沿着原来的位置就能找到会话名。</span></button>
+      </div>
+    </div>
+  </div>
+</div></div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">同一个模型项目，会在不同层次用到 CANNBot</p>
-<p data-note="opening-question">模型慢，为什么不能直接从写算子开始？</p>
-<p data-note="talking-points">让听众从自己所在的一行读到最右侧。模型工程师先要定位热点，确认瓶颈后才值得进入算子层。</p>
-<p data-note="audience-question">这些是使用场景的归纳，不能推断各类用户的实际规模。</p>
-<p data-note="transition">同一个任务可以从哪些产品入口发起？</p></aside>
+<p data-note="task">用启动字标、焦点反馈和图标降级说明，如何让终端里的字符既能传达品牌，也能引导操作。</p>
+<p data-note="opening-question">同一张字符网格里，为什么先看到 CANNBot 字标，然后才注意到背景里的星云？</p>
+<p data-note="talking-points">先看星云动效。实心块和网纹块构成笔画，框线补齐折角。切到会话管理区，看选中行和右侧预览。按 Tab 把焦点移到底部输入框，看到光标后再输入。回车在列表中进入会话，在输入框中发送任务。最后沿着 ops-matmul 一行，比较橙色盾牌、菱形和叹号。</p>
+<p data-note="audience-question">演示稿按项目确认的交互说明 Tab 切换焦点。两张底栏示意和内置图标配色由 CLI Patterns 设计稿调整而来。星云视频是品牌动效预览，终端字体和色彩支持取决于使用环境。</p>
+<p data-note="transition">换到没有本地昇腾环境的电脑，怎样接上云端工程，找回刚才的任务？</p>
+</aside>
 </div>
-<div class="slide" data-key="products" data-chapter="scope" data-target="products" data-act="业务范围与使用人群" hidden>
-<h2>开发者选择工作入口，插件决定能执行哪些步骤</h2>
-<p class="premise">智能体（Agent）理解目标、调用工具并根据结果决定下一步。技能（Skill）描述一项专业工作怎么做。场景插件把智能体、技能和脚本组织成可执行流程。</p>
-
-<div class="slide-body"><div class="trio"><div><h3>终端 CLI</h3><p><strong>适合在命令行中并行工作的人。</strong></p><p>在工程目录发起任务，按智能体或自定义分组管理会话。长任务运行时，可以切到另一项工作，再回来查看输出。</p></div><div><h3>IDE 插件</h3><p><strong>适合围绕当前代码审查改动的人。</strong></p><p>结合文件上下文确认任务、查 API、生成或质检文档。通过差异视图判断哪些修改应保留。</p></div><div><h3>Web 工作界面</h3><p><strong>适合跨工作区跟进任务的人。</strong></p><p>连接环境，查看主智能体和子任务的回答、进度与改动，管理技能、插件或定时任务。</p></div></div><div class="callout"><b>沿用已有工具。</b> 安装说明还列出 OpenCode、Codex、Claude Code 等宿主。DeepSeek Harness 另有工作台，可选服务器、目录和工作流。具体支持范围要看插件和运行环境。</div></div>
-<div class="credit">CLI、IDE、Web 为设计场景 · 宿主与工作台依据应用仓文档，未逐端实测</div>
+<div class="slide revision ux-page" data-key="web" data-chapter="scope" data-target="products" data-act="设计交付方案" hidden>
+<h2>Web 工作台：找到可用的云端环境，按项目继续开发</h2>
+<div class="slide-body"><div class="ux-stage">
+  <div class="ux-layout">
+    <div class="ux-switch" role="group" aria-label="Web 与 DSH 设计场景">
+      <button type="button" class="is-current" aria-pressed="true">连接云端环境</button>
+      <button type="button" aria-pressed="false">找回项目会话</button>
+      <button type="button" aria-pressed="false">核对文件变更</button>
+      <button type="button" aria-pressed="false">自定义 DSH 工作台</button>
+    </div>
+    <div class="ux-art">
+      <div class="ux-frame">
+        <a class="workbench-preview" href="assets/scenes/web-connect.png"><img src="assets/scenes/web-connect.png" alt="CANNLab 设计稿 · 已启动的云端环境排在前面，选择实例后即可连接"></a>
+      </div>
+    </div>
+    <div class="ux-side" aria-live="polite" aria-atomic="true">
+      <div class="ux-copy is-current" data-content-ref="web.cloud" data-content-name="先看环境状态，再连接算力">
+        <h3>先看环境状态，再连接算力</h3>
+        <div class="ux-flow"><span data-icon="server">看启动状态</span><span data-icon="cloud">连接环境</span><span data-icon="chip">使用 NPU</span></div>
+        <button type="button" class="ux-point" data-pin="39 45" data-zoom="56 47 3.15"><b>一眼分清哪些环境能连接</b><span>已启动的实例排在上方，未启动的置灰。列表还提示去哪里启动环境，省去逐个试连的麻烦。</span></button>
+        <button type="button" class="ux-point" data-pin="73 37" data-zoom="56 40 3.1"><b>从浏览器直接使用云端 NPU</b><span>选中已启动的 NPU 实例，点旁边的「连接」就能进入开发环境。本地没有昇腾设备也能试跑算子。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="web.projects" data-content-name="按项目找回工作线索"
+           data-src="assets/scenes/web-session.png" data-alt="Web 设计稿 · 在项目分组中找回会话，在输入区核对环境">
+        <h3>按项目找回工作线索</h3>
+        <div class="ux-flow"><span data-icon="folder">找到工程</span><span data-icon="chat">认出会话</span><span data-icon="cloud">核对环境</span></div>
+        <button type="button" class="ux-point" data-pin="17 35" data-zoom="10 35 2.6"><b>用工程名找回中断的任务</b><span>会话按项目分组。隔天回来，只要记得工程名，就能在这个项目里找任务，省去逐条翻找的麻烦。</span></button>
+        <button type="button" class="ux-point" data-pin="33 55" data-zoom="47 56 2.2"><b>动手前看清任务在哪跑</b><span>环境名和工作空间选择入口就在输入框下方。提交新任务前，能再核对一次目标环境。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="web.review" data-content-name="让回答和结果互相佐证"
+           data-src="assets/scenes/web-diff.png" data-alt="Web 设计稿 · 在对话旁展开文件差异，核对修改位置">
+        <h3>让回答和结果互相佐证</h3>
+        <div class="ux-flow"><span data-icon="chat">回看要求</span><span data-icon="file">定位文件</span><span data-icon="diff">核对改动</span></div>
+        <button type="button" class="ux-point" data-pin="36 35" data-zoom="30 38 2"><b>看文件时保留对话线索</b><span>右侧打开代码，左侧仍看得到任务要求和完成清单。读到某一处修改时，能回头核对原意。</span></button>
+        <button type="button" class="ux-point" data-pin="77 29" data-zoom="67 26 2.1"><b>把变化放回前后文里</b><span>增删行与相邻代码一起显示。开发者能结合函数上下文，判断这次替换是否合适。</span></button>
+      </div>
+      <div class="ux-copy" data-content-ref="web.workspace" data-content-name="按项目和任务定制工作台"
+           data-src="assets/scenes/dsh-abs-options.png" data-ratio="1280/819" data-alt="DSH 客户端 · 开发 Abs 算子时，工作区和工作流在输入框上方，权限、模型和推理等级在下方">
+        <h3>按项目和任务定制工作台</h3>
+        <div class="ux-flow"><span data-icon="folder">选工作区</span><span data-icon="sliders">调整模型</span><span data-icon="shield">确认权限</span></div>
+        <button type="button" class="ux-point" data-pin="30 49" data-zoom="47 44 2.65"><b>为项目选好工作流</b><span>创建工作区时可以选好工作流，也可以从空白开始。再打开项目，输入框上方就能看到沿用的流程。</span></button>
+        <button type="button" class="ux-point" data-pin="66 63" data-zoom="60 57 1.65"><b>按任务选择模型和权限</b><span>发送前就能调整模型和推理等级。对于重要项目，还可以选择逐项确认，让助手在执行前先征得同意。</span></button>
+      </div>
+    </div>
+  </div>
+</div></div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">开发者选择工作入口，插件决定能执行哪些步骤</p>
-<p data-note="opening-question">在 IDE 和终端发起相似任务，执行流程一定一样吗？</p>
-<p data-note="talking-points">把界面、场景插件、实际运行环境分开讲。举例说，工作台可以连远端 Linux 环境，界面所在的机器未必承担设备测试。</p>
-<p data-note="audience-question">设计稿不能证明已经上线，也不能证明跨端状态同步。</p>
-<p data-note="transition">同一项任务可以从不同工具发起。接下来沿着工作流，看看各仓库分别提供什么能力。</p></aside>
+<p data-note="task">说明如何从 Web 连接云端 NPU 环境、按项目接续任务，再看 DSH 如何让用户自己安排工作方式。</p>
+<p data-note="opening-question">本地没有昇腾设备，打开环境列表，怎样一眼找到可以运行算子的那一台？</p>
+<p data-note="talking-points">先看已启动和未启动的分组，再看选中实例旁的连接按钮。对照项目列表和文件差异，说明怎样接着上次的任务继续。最后看 DSH 客户端里的 Abs 算子任务。输入框上方显示工作区绑定的工作流，下方可选模型、推理等级和权限。</p>
+<p data-note="audience-question">前三张是 Web 设计稿。NPU 资源和实例状态取决于 CANNLab 账号与环境。最后一张来自 DSH 客户端文档，可选模型依账号而定。切换工作流后，原工作流会话转为只读。两端互通情况未验证。</p>
+<p data-note="transition">同一个人可能既用 IDE 插件，也用 CLI。统计用户总数时，怎样避免重复计算？</p>
+</aside>
 </div>
-<div class="slide" data-key="system" data-chapter="system" data-target="system" data-act="业务范围与使用人群" hidden>
-<h2>五个 CANNBot 仓库组织开发，CANN-Bench 提供评测</h2>
-<p class="premise">从中间的应用仓开始读。左边提供可复用的能力，右边把工作过程和工程结果分开检查。虚线表示按需接入。</p>
-
-<div class="slide-body"><svg class="map" viewBox="0 0 1040 326" role="img" aria-label="应用组织任务，技能、知识与语言支持实现，设备验证产物，评测与观测分别回答不同问题"><defs><marker id="tip-repos" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-<path class="wire " d="M224 41H279V133H340" marker-end="url(#tip-repos)"/>
-<path class="wire " d="M224 155H340" marker-end="url(#tip-repos)"/>
-<path class="wire " d="M224 269H279V177H340" marker-end="url(#tip-repos)"/>
-<path class="wire " d="M573 155H704" marker-end="url(#tip-repos)"/>
-<path class="wire dash" d="M457 115V36H704" marker-end="url(#tip-repos)"/>
-<path class="wire dash" d="M856 195V245" marker-end="url(#tip-repos)"/>
-<g class="box"><rect x="10" y="5" width="214" height="72" rx="9"/><text x="117.0" y="35.5" class="main">cannbot-skills</text><text x="117.0" y="58.5" class="sub">操作步骤、脚本与模板</text></g>
-<g class="box"><rect x="10" y="119" width="214" height="72" rx="9"/><text x="117.0" y="149.5" class="main">cannbot-knowledge</text><text x="117.0" y="172.5" class="sub">接口、调优与排障知识</text></g>
-<g class="box"><rect x="10" y="233" width="214" height="72" rx="9"/><text x="117.0" y="263.5" class="main">cannbot-dsl</text><text x="117.0" y="286.5" class="sub">可选的算子表达方式</text></g>
-<g class="primary"><rect x="340" y="115" width="233" height="80" rx="9"/><text x="456.5" y="149.5" class="main">cannbot</text><text x="456.5" y="172.5" class="sub">组织插件、智能体与验收</text></g>
-<g class="box"><rect x="704" y="115" width="304" height="80" rx="9"/><text x="856.0" y="149.5" class="main">构建工程，在设备上运行</text><text x="856.0" y="172.5" class="sub">得到代码、精度结果与耗时</text></g>
-<g class="box"><rect x="704" y="3" width="304" height="66" rx="9"/><text x="856.0" y="30.5" class="main">cannbot-sentry</text><text x="856.0" y="53.5" class="sub">可选观测 · 智能体怎样工作</text></g>
-<g class="box"><rect x="704" y="245" width="304" height="66" rx="9"/><text x="856.0" y="272.5" class="main">cann-bench</text><text x="856.0" y="295.5" class="sub">可选评测 · 算子表现如何</text></g><text class="tag" x="637" y="143">执行与验证</text><text class="tag" x="577" y="26">会话与工具调用</text><text class="tag" x="922" y="225">题集与评分</text></svg><button class="open-map" data-open="architecture">查看完整六仓架构图 ↗</button></div>
-<div class="credit">依据应用仓架构与各仓职责整理 · 关系随具体插件变化</div>
+<div class="slide revision" data-key="usage" data-chapter="sources" data-target="product-sources" data-act="项目总结与规划" hidden>
+<h2>CANNBot 使用情况</h2>
+<p class="premise">CANNBot 于 6 月 30 日上线。7 月 1 日至 12 月 11 日，IDE 插件与 CLI 共有 <strong>1,863 名用户</strong>，两端各有超过 1,300 人活跃。</p>
+<div class="slide-body"><div class="duo usage-compare">
+  <div class="repo-sheet">
+    <h3 id="usage-repos">GitCode 仓库关注与派生 <small>12 月 8 日</small></h3>
+    <table class="counts" aria-labelledby="usage-repos">
+      <thead><tr>
+        <th scope="col">仓库</th>
+        <th scope="col"><span class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.4 7 .99-5.06 4.98 1.2 7.03L12 18.1l-6.24 3.3 1.2-7.03L1.9 9.39l7-.99Z"/></svg>Star</span></th>
+        <th scope="col"><span class="metric"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="4.5" r="2.5"/><circle cx="18.5" cy="4.5" r="2.5"/><circle cx="12" cy="19.5" r="2.5"/><path d="M5.5 7v2.5Q5.5 12 8 12h8q2.5 0 2.5-2.5V7M12 12v5"/></svg>Fork</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-skills" target="_blank" rel="noopener">cannbot-skills</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:2792"></i>2,792</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:1376"></i>1,376</span></td>
+        </tr>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cannbot" target="_blank" rel="noopener">cannbot</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:1174"></i>1,174</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:251"></i>251</span></td>
+        </tr>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cann-bench" target="_blank" rel="noopener">cann-bench</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:561"></i>561</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:228"></i>228</span></td>
+        </tr>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-dsl" target="_blank" rel="noopener">cannbot-dsl</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:530"></i>530</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:264"></i>264</span></td>
+        </tr>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-knowledge" target="_blank" rel="noopener">cannbot-knowledge</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:477"></i>477</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:139"></i>139</span></td>
+        </tr>
+        <tr><th scope="row"><a href="https://gitcode.com/cann/cannbot-sentry" target="_blank" rel="noopener">cannbot-sentry</a></th>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:381"></i>381</span></td>
+          <td><span class="repo-stat"><i class="magnitude" aria-hidden="true" style="--count:40"></i>40</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="usage-sheet">
+    <h3>产品端使用数据 <small>7 月 1 日至 12 月 11 日</small></h3>
+    <div class="usage-totals"><div>用户总数<b>1,863</b></div><div>活跃成员<b>1,780</b></div></div>
+    <div class="usage-freq"><span>使用频次</span><span>高频 <b>888</b></span><span>中频 <b>725</b></span><span>低频 <b>125</b></span></div>
+    <div class="usage-channel"><span>IDE 插件活跃</span><i style="--count:1348"></i><b>1,348</b></div>
+    <div class="usage-channel"><span>CLI 活跃</span><i style="--count:1309"></i><b>1,309</b></div>
+    <div class="usage-channel"><span>Web 活跃</span><span>暂无同口径记录</span></div>
+  </div>
+</div>
+<div class="callout"><button type="button" class="usage-more" aria-haspopup="dialog" aria-controls="distribution">查看公开记录 ↗</button><b>统计口径</b>　Star 和 Fork 分别反映仓库关注与派生。同一用户可能使用 IDE 插件和 CLI，两端活跃人数不能直接相加。</div></div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">五个 CANNBot 仓库组织开发，CANN-Bench 提供评测</p>
-<p data-note="opening-question">为什么评测和观测要分开？</p>
-<p data-note="talking-points">沿实线走一次开发，再沿两条虚线读两份证据。CANN-Bench 有题集和评分规则，Sentry 能帮助回看工具和技能的执行过程。</p>
-<p data-note="audience-question">并非每个插件都使用 CANNBot DSL 或接入统一评测。另有 Ascend/agent-skills 负责生态收录和分发。</p>
-<p data-note="transition">用同一个“慢”字试着选对工具。</p></aside>
+<p data-note="task">说明 CANNBot 的用户规模，区分仓库数据、用户总数与各端活跃人数。</p>
+<p data-note="opening-question">使用 IDE 插件的开发者也可能打开终端，怎样看出有多少人使用 CANNBot？</p>
+<p data-note="talking-points">7 月 1 日至 12 月 11 日，IDE 插件与 CLI 共记录 1,863 名用户，活跃成员为 1,780 人。分端看，IDE 插件活跃 1,348 人，CLI 活跃 1,309 人。左表紫色为 Star，青色为 Fork，两列使用相同刻度。技能仓两项均最高。</p>
+<p data-note="audience-question">用户总数采用 IDE 插件和 CLI 合并口径。两端可能有相同用户，不能按分端活跃人数求和。Web 暂无同口径记录。公开记录中的扩展和插件包下载量单独看。</p>
+<p data-note="transition">这些数字描述使用范围。接下来要验证的是开发者能否跑通任务、及时接手并准确验收。</p>
+</aside>
 </div>
-<div class="slide" data-key="evidence" data-chapter="system" data-target="system" data-act="业务范围与使用人群" hidden>
-<h2>开发者说“慢”，先问计时从哪里开始</h2>
-<p class="premise">回到那段 PyTorch 计算。要决定下一步改模型、改算子还是改智能体，需要把几种耗时分开记录。</p>
-
-<div class="slide-body"><div class="trio"><div><h3>模型响应慢</h3><p><strong>看一次完整推理。</strong></p><p>从应用请求到返回结果，包含框架调度、多个算子和可能重叠的工作。</p><p>先定位热点。只有占用足够时间的计算，才值得投入专项优化。</p></div><div><h3>算子运行慢</h3><p><strong>看设备性能分析。</strong></p><p>Profiling 记录计算、数据搬运、等待和各核心的执行时间。项目用例或基准评测用来比较版本。</p><p>先识别瓶颈，再选择分块、融合或调度等改法。</p></div><div><h3>智能体交付慢</h3><p><strong>看会话与工具记录。</strong></p><p>一次任务可能包含多轮编译、失败重试、设备排队和人工确认。Sentry 可以帮助追踪执行过程。</p><p>查清时间花在哪个阶段，再决定是否修改技能。</p></div></div><div class="callout">举例来说，若某个串行算子只占总耗时的 10%，将它的耗时减半，整模型总耗时约减少 5%。这里假设其他工作不变。</div></div>
-<div class="credit">分析示例 · 10% 为教学假设</div>
+<div class="slide revision" data-key="outlook" data-chapter="experience" data-target="design-map" data-act="项目总结与规划" hidden>
+<h2>2027 年建议先验证开发者能否选对交付版本</h2>
+<p class="premise">直调工作流已经保留了逐轮报告。用同一组记录比较两种查看方式，就能观察开发者是否更容易发现漏测和设备差异。</p>
+<div class="slide-body"><div class="plan-grid">
+  <div class="plan-row plan-head"><span>关键任务</span><span><b>2026</b> 已有基础</span><span><b>2027</b> 建议验证</span><span>观察指标</span></div>
+  <div class="plan-row"><h3>首次运行</h3><p>社区提供场景插件和安装指南，CANNLab 提供云端环境。</p><p>从社区样例进入自己的工程，定位缺失的依赖并跑通第一个算子。</p><span>首次跑通率<br>环境准备耗时</span></div>
+  <div class="plan-row"><h3>中途接手</h3><p>DSH 可在工作区中启动任务，CLI 设计提供待处理会话队列。</p><p>并行运行三组测试，找到等待确认的会话，处理后回到原任务。</p><span>接手耗时<br>误切会话次数</span></div>
+  <div class="plan-row priority"><h3>交付判断</h3><p>直调插件按轮保留验收记录。Sentry 可回看执行过程，CANN-Bench 提供评测题集。</p><p>对照设备、用例和报告，选出可交付版本，指出仍需补测的条件。</p><span>判断正确率<br>漏判次数与定位用时</span></div>
+</div>
+<div class="plan-test"><b>首轮走查</b><span>同一组验收记录</span><i>→</i><span>分别查看原始报告与验收视图</span><i>→</i><span>比较判断结果与用时</span></div></div>
+<div class="credit">2026 年为资料快照 · 2027 年为设计建议，业务排期待确认</div>
 <aside class="speaker-notes" hidden>
-<p data-note="task">开发者说“慢”，先问计时从哪里开始</p>
-<p data-note="opening-question">把一个算子提速两倍，模型也能快两倍吗？</p>
-<p data-note="talking-points">可以用 100 毫秒总耗时、其中 10 毫秒属于这个算子来口算。改完总耗时是 95 毫秒。</p>
-<p data-note="audience-question">有重叠执行时不能直接相加。测量边界一变，加速比的含义也变了。</p>
-<p data-note="transition">接下来选一个能同时观察开发过程和设备结果的工作流。</p></aside>
+<p data-note="task">让已知进展与待讨论方向一一对应。</p>
+<p data-note="opening-question">哪一步失败最容易让开发者误以为工作已经完成？</p>
+<p data-note="talking-points">横向看每一行。首次运行看能否顺利开始，中途接手看能否找对会话，交付判断看能否用证据作决定。建议先拿现有直调记录验证交付判断，交替安排查看顺序以减少熟悉材料的影响。</p>
+<p data-note="audience-question">这里列的是体验验证建议，项目排期尚未确定。</p>
+<p data-note="transition">让开发者在熟悉的工具里开始工作，在需要接手时找对任务，最后凭证据决定交付。</p>
+</aside>
 </div>
-<div class="slide" data-key="workflow" data-chapter="workflow" data-target="workflow" data-act="跟随 CAKE 交付一个算子" hidden>
-<h2>CAKE 把开发、调优和经验复用放进同一套工作流</h2>
-<p class="premise">CAKE 是 Collaborative Agentic Kernel Evolution 的缩写。CANNBot-CAKE 可译为“面向昇腾 NPU 的协同智能体算子演进系统”。它把智能体、技能、评测与知识复用集中在一个场景中，论文还公开了架构和逐轮实验，适合用来观察 CANNBot 如何工作。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="1"></div><div>
-<dl>
-<dt>谁执行？</dt><dd>生成与演进智能体编排任务，Router 选路线，Skills 执行专业步骤。</dd>
-<dt>怎么检查？</dt><dd>Harness 组织执行和检查。评测环节给出正确性与性能证据。</dd>
-<dt>怎样留给以后？</dt><dd>CAKE Book 保存经验。自演进智能体分析历史记录，提出知识或流程改进。</dd></dl></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">CAKE 原文 · 图 1，第 3 页 ↗</a> · Pan 等 · CANNBot-CAKE，arXiv v1 · 其他场景可有不同流程</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">CAKE 把开发、调优和经验复用放进同一套工作流</p>
-<p data-note="opening-question">为什么不直接从任意一个插件讲起？</p>
-<p data-note="talking-points">指向图左侧的生成和演进任务，再指出共享知识与右侧自演进智能体。CAKE 的英文是 Collaborative Agentic Kernel Evolution。它让三种不同时间尺度的工作同时可见。</p>
-<p data-note="audience-question">研究架构、某次提交中的社区插件和用户能看到的界面需要分别核对。</p>
-<p data-note="transition">按开发者实际要做的判断，重新读这张架构图。</p></aside>
-</div>
-<div class="slide" data-key="journey" data-chapter="workflow" data-target="workflow" data-act="跟随 CAKE 交付一个算子" hidden>
-<h2>同一条需求会经过两次关键判断</h2>
-<p class="premise">先判断结果是否正确，再判断性能是否值得继续投入。构建失败、精度错误和速度不达标，需要返回不同步骤。</p>
-
-<div class="slide-body"><svg class="map" viewBox="0 0 1040 303" role="img" aria-label="规格到交付，失败修复、验收或继续优化"><defs><marker id="tip-journey" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-<path class="wire " d="M183 50H215" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M396 50H429" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M601 50H634" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M799 50H839" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M935 85V193" marker-end="url(#tip-journey)"/>
-<path class="wire dash" d="M856 85V133H510V85" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M839 213H700" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M593 193V160H882V193" marker-end="url(#tip-journey)"/>
-<path class="wire " d="M935 269V292H138V269" marker-end="url(#tip-journey)"/>
-<g class="box"><rect x="5" y="15" width="178" height="70" rx="9"/><text x="94.0" y="44.5" class="main">明确规格</text><text x="94.0" y="67.5" class="sub">输入、输出、约束</text></g>
-<g class="box"><rect x="215" y="15" width="181" height="70" rx="9"/><text x="305.5" y="44.5" class="main">建立参考实现</text><text x="305.5" y="67.5" class="sub">正确答案与用例</text></g>
-<g class="box"><rect x="429" y="15" width="172" height="70" rx="9"/><text x="515.0" y="44.5" class="main">选择路线</text><text x="515.0" y="67.5" class="sub">生成代码与工程</text></g>
-<g class="box"><rect x="634" y="15" width="165" height="70" rx="9"/><text x="716.5" y="44.5" class="main">构建与安装</text><text x="716.5" y="67.5" class="sub">在目标环境调用</text></g>
-<g class="primary"><rect x="839" y="15" width="192" height="70" rx="9"/><text x="935.0" y="44.5" class="main">精度验证</text><text x="935.0" y="67.5" class="sub">逐用例对照参考值</text></g>
-<g class="box"><rect x="839" y="193" width="192" height="76" rx="9"/><text x="935.0" y="225.5" class="main">判断是否继续</text><text x="935.0" y="248.5" class="sub">比较实测结果与目标</text></g>
-<g class="box"><rect x="487" y="193" width="213" height="76" rx="9"/><text x="593.5" y="225.5" class="main">并行优化并复测</text><text x="593.5" y="248.5" class="sub">筛除错误或退化版本</text></g>
-<g class="primary"><rect x="5" y="193" width="260" height="76" rx="9"/><text x="135.0" y="225.5" class="main">交付最佳有效版本</text><text x="135.0" y="248.5" class="sub">源码、安装包、验证与限制</text></g><text class="tag" x="969" y="143">通过</text><text class="tag" x="670" y="123">未通过，定位后返回相应阶段</text><text class="tag" x="770" y="203">仍有预算和空间</text><text class="tag" x="700" y="151">比较后再判断</text><text class="tag" x="431" y="282">已达目标、收益有限或预算用尽</text></svg><button class="open-map" data-open="delivery">展开完整交付流程 ↗</button></div>
-<div class="credit">CAKE §2–3 · 横向图按用户决策重排，虚线为修复示意</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">同一条需求会经过两次关键判断</p>
-<p data-note="opening-question">如果输出错了，可以继续比速度吗？</p>
-<p data-note="talking-points">先沿上排走到精度验证。接口绑定失败时检查构建和安装，误差超限时核查规格、参考值和实现。只有有效版本才能成为优化起点。</p>
-<p data-note="audience-question">若预算用完仍没有通过验证的版本，应交接失败记录，不能声称完成交付。</p>
-<p data-note="transition">当验证通过时，接手的人需要拿到什么？</p></aside>
-</div>
-<div class="slide" data-key="deliver" data-chapter="workflow" data-target="deliverables" data-act="跟随 CAKE 交付一个算子" hidden>
-<h2>交付时，另一位工程师应当能安装、复测和解释结果</h2>
-<p class="premise">用“换一个人、换一台目标设备还能不能复查”来检验交付物。每一项材料都对应一个实际操作。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>接手者要做什么</th><th>需要带走的材料</th><th>验收时追问什么</th></tr></thead><tbody>
-<tr><td>重建正确答案</td><td>算子规格、PyTorch 参考实现、测试输入、误差阈值和必要的随机种子</td><td>边界形状、类型和参数都覆盖了吗？</td></tr>
-<tr><td>重建可执行工程</td><td>主机侧分块逻辑、设备侧核函数、构建配置、元数据和调用包装</td><td>哪些代码决定分块和数据搬运？</td></tr>
-<tr><td>安装并实际调用</td><td>适配目标环境的 CANN 自定义算子包、Python 绑定和调用示例</td><td>安装后，接口能否找到并成功调用？</td></tr>
-<tr><td>复核结果与收益</td><td>逐用例精度、失败输入、性能基线、设备记录、版本来源与已知限制</td><td>比较对象是谁？有没有变慢或未通过的输入？</td></tr></tbody></table><div class="callout">把“已生成代码”“已编译”“已验证”“可交付”分开记录。后面会看到，最快版本出现后，团队仍然做了一轮交付验证。</div></div>
-<div class="credit">CAKE §2 · 交付清单按接手任务整理</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">交付时，另一位工程师应当能安装、复测和解释结果</p>
-<p data-note="opening-question">如果只给你一份安装包，哪些问题仍然无从回答？</p>
-<p data-note="talking-points">让听众分别扮演调用者、维护者和评测者。三个人需要同一个版本号，才能把结果对应到相同代码。</p>
-<p data-note="audience-question">具体插件的交付结构可能不同。表中列的是希望保留的证据。</p>
-<p data-note="transition">交付正确版本以后，可以选择停下，也可以继续。</p></aside>
-</div>
-<div class="slide" data-key="modes" data-chapter="modes" data-target="modes" data-act="跟随 CAKE 交付一个算子" hidden>
-<h2>只有需求时先生成，已有正确实现时可以直接调优</h2>
-<p class="premise">Generation 和 Evolution 是 CAKE 的两种任务入口。选哪一个，取决于手里有没有能用来比较的版本，以及愿意投入多少设备时间。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>如何选择</th><th>Generation · 生成</th><th>Evolution · 演进</th></tr></thead><tbody>
-<tr><td>从哪里开始</td><td>公式、自然语言、接口说明或参考代码</td><td>通过正确性检查的实现和可复测的基线</td></tr>
-<tr><td>智能体主要做什么</td><td>理解语义，生成工程，编译验证并修复</td><td>分析设备瓶颈，多路试验，比较候选版本</td></tr>
-<tr><td>何时结束</td><td>满足交付条件，或记录未能通过的阶段</td><td>接近目标、继续收益有限，或达到预算上限</td></tr>
-<tr><td>用户拿到什么</td><td>可部署版本及其规格、源码和验证材料</td><td>最佳有效版本、与基线的差异和未采用方案的依据</td></tr>
-<tr><td>社区插件入口</td><td><code>cake:cake</code></td><td><code>cake:cake-evo</code></td></tr></tbody></table><div class="callout">两种模式可以连续使用。保存第一份正确实现、输入和设备记录，下一轮才有公平的比较起点。</div></div>
-<div class="credit">CAKE §2–3 · 社区插件文档中的入口随版本变化</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">只有需求时先生成，已有正确实现时可以直接调优</p>
-<p data-note="opening-question">能否只做演进？</p>
-<p data-note="talking-points">有正确实现时可以直接建立基线。只有公式时，即使目标是性能，也要先得到可比较的版本。</p>
-<p data-note="audience-question">生成阶段也可以包含性能检查。模式的区别在于主要目标。</p>
-<p data-note="transition">“演进模式”和“系统自演进”容易混淆，下一页按改变的对象来区分。</p></aside>
-</div>
-<div class="slide" data-key="loops" data-chapter="loops" data-target="loops" data-act="跟随 CAKE 交付一个算子" hidden>
-<h2>同一份运行记录，能在两个层次发挥作用</h2>
-<p class="premise">算子级演进改变这次要交付的代码。系统级演进改变后续任务能检索到的经验，以及智能体遵循的技能、模板和规则。</p>
-
-<div class="slide-body"><svg class="map" viewBox="0 0 1040 310" role="img" aria-label="左侧为当前算子优化，右侧为跨任务经验，记录进入知识库，审核后影响后续任务"><defs><marker id="tip-levels" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-<path class="wire " d="M204 68V123" marker-end="url(#tip-levels)"/>
-<path class="wire " d="M204 181V236" marker-end="url(#tip-levels)"/>
-<path class="wire " d="M100 236V220H4V152H18" marker-end="url(#tip-levels)"/>
-<path class="wire " d="M836 68V123" marker-end="url(#tip-levels)"/>
-<path class="wire " d="M836 181V236" marker-end="url(#tip-levels)"/>
-<path class="wire dash" d="M390 152H503V39H650" marker-end="url(#tip-levels)"/>
-<path class="wire dash" d="M650 265H553V197H425V165H390" marker-end="url(#tip-levels)"/>
-<g class="primary"><rect x="18" y="10" width="372" height="58" rx="9"/><text x="204.0" y="45.0" class="main">当前算子 · 固定规格和正确性要求</text></g>
-<g class="box"><rect x="18" y="123" width="372" height="58" rx="9"/><text x="204.0" y="158.0" class="main">分析瓶颈，并行修改，实测比较</text></g>
-<g class="box"><rect x="18" y="236" width="372" height="58" rx="9"/><text x="204.0" y="271.0" class="main">决定继续探索，或交付有效版本</text></g>
-<g class="primary"><rect x="650" y="10" width="372" height="58" rx="9"/><text x="836.0" y="45.0" class="main">跨任务 · 汇总成功与失败轨迹</text></g>
-<g class="box"><rect x="650" y="123" width="372" height="58" rx="9"/><text x="836.0" y="158.0" class="main">自演进智能体提炼经验与适用条件</text></g>
-<g class="box"><rect x="650" y="236" width="372" height="58" rx="9"/><text x="836.0" y="271.0" class="main">知识可检索，稳定变更经人工审核</text></g><text class="tag" x="70" y="210">继续探索</text><text class="tag" x="564" y="29">留下运行记录</text><text class="tag" x="478" y="218">影响下一次选择</text><text class="tag" x="280" y="102">设备反馈</text><text class="tag" x="279" y="216">比较收益</text><text class="tag" x="906" y="102">查重复问题</text><text class="tag" x="899" y="216">核对反例</text></svg><button class="open-map" data-open="evolution">查看两层演进的完整反馈路径 ↗</button></div>
-<div class="credit">CAKE §3、§5 · 虚线表示跨任务的信息传递</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">同一份运行记录，能在两个层次发挥作用</p>
-<p data-note="opening-question">一次普通生成没有提速，也可能帮助系统改进吗？</p>
-<p data-note="talking-points">某编译器版本反复报错。当前任务先修复，跨任务再查出现条件和反例。经验可以先入库，也可以直接提出工程变更建议。</p>
-<p data-note="audience-question">系统级改进不等于模型自动重新训练。写成正式规则还要经过审核和回归。</p>
-<p data-note="transition">接下来拆开看支撑这两层工作的四个设计，先从选择路线开始。</p></aside>
-</div>
-<div class="slide" data-key="designs" data-chapter="designs" data-target="routing" data-act="四个设计如何协作" hidden>
-<h2>设计一　先排除不能运行的路线，再预测哪条更合适</h2>
-<p class="premise">实现同一个数学操作，可以使用不同的领域专用语言（DSL）和配套技能。路由器 Router 根据设备约束、计算特征和历史实测选择起点。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="2"></div><div>
-<dl>
-<dt>筛选</dt><dd>按芯片与算子类型检查兼容性。只剩一条就直接选，无法判断时记录原因并交给模型。</dd>
-<dt>比较</dt><dd>按分块、调度、归约、搬运等八项特征估分。可以选当前最优，也可以试测证据少但有潜力的路线。</dd>
-<dt>更新</dt><dd>把预测与实测配对保存。技能升级后，旧版观测在估算中按半权重计入，再补充新评测。</dd></dl></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">CAKE 原文 · 图 2，第 9 页 ↗</a> · §3</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">设计一　先排除不能运行的路线，再预测哪条更合适</p>
-<p data-note="opening-question">同一个算子换芯片后还会走相同路线吗？</p>
-<p data-note="talking-points">沿图从上往下读。先看芯片是否支持。多条可用时，通常选择当前预测较好的路线。如果另一条的潜在表现好、既有实测又少，也可以分配机会探索。开发者还可以用规格中的 dsl_track 字段指定路线。</p>
-<p data-note="audience-question">预测分只帮助选择起点，后续仍需要编译和设备验证。</p>
-<p data-note="transition">先固定芯片，只改变算子。</p></aside>
-</div>
-<div class="slide" data-key="routing" data-chapter="designs" data-target="routing-2" data-act="四个设计如何协作" hidden>
-<h2>同一台 910B 上，四种计算选出了三条路线</h2>
-<p class="premise">横着读每一行。紫色是本例采用的最高预测分。先比较 GELU 和 Gather，看看按索引取数据为什么会改变选择。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>算子</th><th>DSL-A</th><th>DSL-B</th><th>DSL-C</th><th>选择依据</th></tr></thead><tbody>
-<tr><td>GELU</td><td><b>0.694</b></td><td>0.463</td><td>0.613</td><td>逐元素计算，A 的基础生成能力占优。</td></tr>
-<tr><td>Gather</td><td>0.239</td><td>0.252</td><td><b>0.366</b></td><td>按索引取数据，C 更适合这类搬运与访问。</td></tr>
-<tr><td>Conv2D</td><td>0.165</td><td><b>0.314</b></td><td>0.218</td><td>卷积依赖数据分块，B 占优。</td></tr>
-<tr><td>MHA</td><td><b>0.257</b></td><td>0.168</td><td>0.101</td><td>多头注意力调度复杂，A 再次排在前面。</td></tr></tbody></table><div class="callout">这些是归一化预测分，无法直接换算成成功率或加速比。按论文的兼容表，换到 950 后，向量和矩阵、向量混合任务只剩 C 可用。后面的 950PR 总分无法单独证明多路线选择的收益。</div></div>
-<div class="credit">CAKE §3 · 表 2 · 论文匿名标记三条路线</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">同一台 910B 上，四种计算选出了三条路线</p>
-<p data-note="opening-question">0.694 是否意味着大约七成机会通过？</p>
-<p data-note="talking-points">沿同一行比较。决定取决于可行集合，也取决于这项任务看重的能力。历史观测遇到基础设施故障时可以留作排查，同时排除出能力估算。</p>
-<p data-note="audience-question">四例都选择最高分，其他任务也可能探索不确定的路线。</p>
-<p data-note="transition">选择路线以后，怎样让不同阶段对需求的理解保持一致？</p></aside>
-</div>
-<div class="slide" data-key="skills" data-chapter="designs" data-target="skills-2" data-act="四个设计如何协作" hidden>
-<h2>设计二　用同一份规格串起可以逐项检查的技能</h2>
-<p class="premise">CAKE 有 30 多个 Skills。编排智能体按阶段和路线调用其中一部分。向量与矩阵任务可以共用规格和验证步骤，在生成代码时选择不同技能。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>阶段</th><th>留下的产物</th><th>继续之前先检查</th></tr></thead><tbody>
-<tr><td>定义任务</td><td><code>op_desc.json</code> 算子规格</td><td>接口、数据形状、类型、约束和误差是否一致？</td></tr>
-<tr><td>建立参照</td><td>PyTorch 参考实现与函数化表达</td><td>能否计算预期输出，并看清输入到输出的数据流？</td></tr>
-<tr><td>选择与实现</td><td>路线记录、主机分块逻辑、设备代码</td><td>实现是否遵守同一份规格，目标芯片是否支持？</td></tr>
-<tr><td>构建与部署</td><td>安装包、接口绑定、调用示例</td><td>能否在目标环境安装并实际执行？</td></tr>
-<tr><td>验证与分析</td><td>逐用例误差、耗时、设备性能记录</td><td>哪些输入通过？下一步应当修正确性还是查性能？</td></tr></tbody></table><div class="callout">例如，输入允许多种长度时，生成代码、构造测试和最终验收都应从同一份规格读取范围，避免各阶段自行猜测。</div></div>
-<div class="credit">CAKE §2 · 阶段产物按工程任务归类</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">设计二　用同一份规格串起可以逐项检查的技能</p>
-<p data-note="opening-question">为什么需要单独保存规格？</p>
-<p data-note="talking-points">如果参考实现和生成代码同时误读了需求，两者可能彼此吻合。仍要能回到数学定义逐项核对。</p>
-<p data-note="audience-question">技能数量不等于每次任务都要执行的步骤数。</p>
-<p data-note="transition">看一个只有部分输入出错的例子。</p></aside>
-</div>
-<div class="slide" data-key="repair" data-chapter="designs" data-target="skills-3" data-act="四个设计如何协作" hidden>
-<h2>只有最后几项算错，应该从哪一步继续？</h2>
-<p class="premise">假设输入长度恰好能整除分块大小时都通过，换成不能整除的长度就失败。保留下来的输入、分块方案和误差分布，让开发者可以检验一个具体猜想。</p>
-
-<div class="slide-body"><ol class="track"><li>复现失败输入</li><li>核对规格与参照</li><li>检查尾部分块</li><li>重新构建</li><li>复测并回归</li></ol><div class="trio"><div><h3>先缩小范围</h3><p>保留通过和失败的两组输入。核对参考输出，观察误差是否集中在最后一块。</p></div><div><h3>只改有证据的环节</h3><p>若最后一块被漏算，修复分块或设备代码。如果问题出在参考实现，先修参照并重算预期结果。</p></div><div><h3>验证修复是否成立</h3><p>重跑原失败输入，再执行整套用例。限制反复重试，无法解决时把记录交给人。</p></div></div><div class="callout">如果同类问题反复出现，还应检查生成模板。一次修复可以留下跨任务可用的测试条件。</div></div>
-<div class="credit">根据报告构造的排障示例 · 不计入论文实验</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">只有最后几项算错，应该从哪一步继续？</p>
-<p data-note="opening-question">看到尾部错误就能确定分块有问题吗？</p>
-<p data-note="talking-points">请听众补一个可能原因，例如参考实现对填充的处理不同。对照规格之后再修改。</p>
-<p data-note="audience-question">猜想要靠复测确认，重试本身无法证明问题已修好。</p>
-<p data-note="transition">精度通过后，才进入性能判断。</p></aside>
-</div>
-<div class="slide" data-key="roofline" data-chapter="designs" data-target="tuning-2" data-act="四个设计如何协作" hidden>
-<h2>设计三　先用设备实测定位瓶颈，再估算优化空间</h2>
-<p class="premise">Profiling 记录实际执行中的耗时、等待和负载。Roofline 模型估算硬件理想条件下的性能上限。两者结合，才能判断先查数据搬运还是计算。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="4"></div><div>
-<dl>
-<dt>读图</dt><dd>横轴是每搬运一单位数据能做多少计算。左侧斜线受带宽限制，右侧水平线受计算峰值限制。</dd>
-<dt>估时间</dt><dd>分别估算读取、写回、矩阵计算和向量计算耗时。假设能充分重叠，取四项的最大值作为时间下界。</dd>
-<dt>找方向</dt><dd>实测离下界很远时，继续查同步、调度和负载。接近下界时，评估继续探索的成本。</dd></dl></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">CAKE 原文 · 图 4，第 10 页 ↗</a> · §4 · 理想下界依赖硬件和输入假设</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">设计三　先用设备实测定位瓶颈，再估算优化空间</p>
-<p data-note="opening-question">为什么要取最大值？</p>
-<p data-note="talking-points">假设几项工作可以同时开始，最慢的一项完成之前，整体不可能结束。实际还会有依赖和同步开销。</p>
-<p data-note="audience-question">离理论下界还有几倍差距，并不保证能获得同样倍数的加速。</p>
-<p data-note="transition">定位值得检查的方向后，可以同时检验几种假设。</p></aside>
-</div>
-<div class="slide" data-key="parallel" data-chapter="designs" data-target="tuning-4" data-act="四个设计如何协作" hidden>
-<h2>让多个智能体从同一版代码出发，分别验证不同假设</h2>
-<p class="premise">各路独立修改同一份初始代码，在相同条件下验证。先排除精度不合格的版本，再比较速度。实际并行数取决于任务和预算。</p>
-
-<div class="slide-body"><svg class="map" viewBox="0 0 1040 309" role="img" aria-label="四路从同一起点探索，逐一验证后汇合。继续时回到分析，结束后交付并提炼经验。"><defs><marker id="tip-branches" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-<path class="wire " d="M84 77V111" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M84 164V199" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M648 148H684" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M832 148H872" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M952 191V243" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M872 269H824" marker-end="url(#tip-branches)"/>
-<path class="wire dash" d="M952 106V12H184V211H164" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M164 230H210V51H250" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M421 51H454V148H493" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M164 230H210V126H250" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M421 126H454V148H493" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M164 230H210V201H250" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M421 201H454V148H493" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M164 230H210V276H250" marker-end="url(#tip-branches)"/>
-<path class="wire " d="M421 276H454V148H493" marker-end="url(#tip-branches)"/>
-<g class="box"><rect x="4" y="24" width="160" height="53" rx="9"/><text x="84.0" y="56.5" class="main">可运行的算子</text></g>
-<g class="box"><rect x="4" y="111" width="160" height="53" rx="9"/><text x="84.0" y="143.5" class="main">采集设备数据</text></g>
-<g class="primary"><rect x="4" y="199" width="160" height="65" rx="9"/><text x="84.0" y="226.0" class="main">Advisor 分析</text><text x="84.0" y="249.0" class="sub">瓶颈与优化空间</text></g>
-<g class="box"><rect x="493" y="106" width="155" height="85" rx="9"/><text x="570.5" y="143.0" class="main">分别编译与验证</text><text x="570.5" y="166.0" class="sub">先核精度，再计时</text></g>
-<g class="box"><rect x="684" y="106" width="148" height="85" rx="9"/><text x="758.0" y="143.0" class="main">比较并分级</text><text x="758.0" y="166.0" class="sub">复盘收益与失败</text></g>
-<g class="primary"><rect x="872" y="106" width="161" height="85" rx="9"/><text x="952.5" y="154.5" class="main">继续探索吗？</text></g>
-<g class="box"><rect x="872" y="243" width="161" height="52" rx="9"/><text x="952.5" y="275.0" class="main">交付最佳有效版</text></g>
-<g class="box"><rect x="634" y="243" width="190" height="52" rx="9"/><text x="729.0" y="275.0" class="main">提炼可复用的经验</text></g>
-<g class="box"><rect x="250" y="24" width="171" height="54" rx="9"/><text x="335.5" y="45.5" class="main">Agent A</text><text x="335.5" y="68.5" class="sub">调整数据分块</text></g>
-<g class="box"><rect x="250" y="99" width="171" height="54" rx="9"/><text x="335.5" y="120.5" class="main">Agent B</text><text x="335.5" y="143.5" class="sub">减少数据搬运</text></g>
-<g class="box"><rect x="250" y="174" width="171" height="54" rx="9"/><text x="335.5" y="195.5" class="main">Agent C</text><text x="335.5" y="218.5" class="sub">调整指令调度</text></g>
-<g class="box"><rect x="250" y="249" width="171" height="54" rx="9"/><text x="335.5" y="270.5" class="main">Agent D</text><text x="335.5" y="293.5" class="sub">尝试算子融合</text></g><text class="tag" x="723" y="38">继续，用最新结果重新分析</text><text class="tag" x="985" y="221">结束</text></svg><button class="open-map" data-open="parallel">展开完整并行探索流程 ↗</button></div>
-<div class="credit">CAKE §4 · 横向重排并行探索流程 · 虚线回到下一轮分析</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">让多个智能体从同一版代码出发，分别验证不同假设</p>
-<p data-note="opening-question">为什么不能让四个智能体同时改同一份文件？</p>
-<p data-note="talking-points">独立改动帮助判断收益来自哪里。几项有效改动组合后也需要重新验证，不能直接相加。</p>
-<p data-note="audience-question">并行可以同时探索更多方向，也要付出设备时间和调用成本。</p>
-<p data-note="transition">看一轮结果怎样改变下一轮。</p></aside>
-</div>
-<div class="slide" data-key="search" data-chapter="designs" data-target="tuning-5" data-act="四个设计如何协作" hidden>
-<h2>每次提速后，最值得改的地方都可能变化</h2>
-<p class="premise">Advisor 读取新一轮的性能记录，比较哪些候选有效、哪些失败，再决定下一轮方向。图中展示搜索过程，右侧用一个假设场景说明如何换方向。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="5"></div><div>
-<dl>
-<dt>第一轮</dt><dd>重复搬运占用时间。尝试复用片上数据，复测确认搬运减少。</dd>
-<dt>下一轮</dt><dd>搬运缩短后，向量计算变得突出。调整指令，再检查各核心是否同时结束。</dd>
-<dt>何时停</dt><dd>接近估算下界或预算用尽时，保留最佳有效版本，送交目标环境验收。再从有效修改中提炼候选规则。</dd></dl></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">CAKE 原文 · 图 5，第 11 页 ↗</a> · §4 · 右侧为讲解示例</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">每次提速后，最值得改的地方都可能变化</p>
-<p data-note="opening-question">一项优化在上一轮有效，为什么这一轮可能不再值得做？</p>
-<p data-note="talking-points">先指出图中候选和反馈的关系，再讲右侧示例。每次修改都可能改变最耗时的步骤。</p>
-<p data-note="audience-question">停止搜索只表示本轮任务结束，没有证明找到了全局最优实现。</p>
-<p data-note="transition">下一次遇到相似任务，怎样用上这些记录？</p></aside>
-</div>
-<div class="slide" data-key="knowledge" data-chapter="designs" data-target="knowledge-3" data-act="四个设计如何协作" hidden>
-<h2>设计四　一次修复可以供人检索，反复验证后可以写进流程</h2>
-<p class="premise">假设某个 CANN 版本对接口有特殊限制，多个任务因此编译失败。自演进智能体（Self-Evolving Agent）可以从持续集成平台的历史任务中查找共性。</p>
-
-<div class="slide-body"><ol class="track"><li>定位错误</li><li>保留版本与修复</li><li>查找重复案例</li><li>核对反例</li><li>提出变更并审核</li></ol>
-<table><thead>
-<tr><th>去向</th><th>保存什么</th><th>下次怎样使用</th></tr></thead><tbody>
-<tr><td>运行记录</td><td>原始日志、输入、代码版本、修复与验证结果</td><td>复查当时发生了什么，也能找到不适用的反例。</td></tr>
-<tr><td>CAKE Book 知识库</td><td>错误特征、适用芯片和软件版本、修复方法、来源与审核状态</td><td>相似任务检索到经验后，先检查条件是否匹配。</td></tr>
-<tr><td>技能、模板或校验</td><td>反复成立的条件、建议改动与回归用例</td><td>维护者审核合入后，后续生成可以提前规避问题。</td></tr></tbody></table><div class="callout">优化后，系统还会从有效改动中提炼候选规则（Post-Evolution Mining，PMR）。跨任务分析还可以从失败记录中发现问题。新证据与旧规则冲突时，应当缩小范围或修订。</div></div>
-<div class="credit">CAKE §5 · 编译错误为机制示例 · 正式变更需要人工审核</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">设计四　一次修复可以供人检索，反复验证后可以写进流程</p>
-<p data-note="opening-question">一次修复成功，足以把它写进所有任务的模板吗？</p>
-<p data-note="talking-points">举一个反例。新版接口可能取消限制，旧规则反而阻止有效写法。先保留版本范围和可追溯的证据。</p>
-<p data-note="audience-question">这里改变的是检索内容与工作流，不能推断底层模型参数持续更新。</p>
-<p data-note="transition">回到仓库，看看哪些部分能直接查证。</p></aside>
-</div>
-<div class="slide" data-key="implementation" data-chapter="designs" data-target="mapping" data-act="四个设计如何协作" hidden>
-<h2>从研究机制追到仓库，要检查具体插件和版本</h2>
-<p class="premise">同名能力可能分布在多个仓库。以 CAKE 为例，先找到注册入口，再检查智能体定义、随附技能和实际安装内容。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>想确认什么</th><th>当前快照可以查到什么</th><th>还要补哪一步</th></tr></thead><tbody>
-<tr><td>在哪里启动？</td><td>应用仓社区目录使用 CAKE2 名称，市场登记为 <code>cake</code>。文档列出生成与演进入口。</td><td>核对宿主、插件版本和可用命令。</td></tr>
-<tr><td>技能从哪里来？</td><td>插件声明中的共享技能列表为空，目录本身随附技能。单查独立技能仓会遗漏实现。</td><td>打开具体 Agent 定义与技能文件，核对安装后的内容。</td></tr>
-<tr><td>路线是否全部可用？</td><td>研究展示多条生成路线。社区插件的标准生成 Agent 写明 Vector 范围。</td><td>按任务类型、芯片和实装版本验证可用路线。</td></tr>
-<tr><td>哪些经验能影响以后？</td><td>公开仓库有知识检索和运行观测能力。</td><td>继续查来源、审核、回写和后续命中记录，才能确认跨任务效果。</td></tr></tbody></table><div class="callout">复查一次运行时，同时记录应用仓提交、依赖来源、安装版本和运行环境。只看仓库今天的默认分支，无法重建当时的行为。</div></div>
-<div class="credit">应用仓 fdb5a9e6 · 社区插件说明、Agent 定义与依赖声明</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">从研究机制追到仓库，要检查具体插件和版本</p>
-<p data-note="opening-question">看到论文中的能力，怎样判断今天能否用到？</p>
-<p data-note="talking-points">从插件入口一路追到随附技能，再找实际执行记录。三处信息缺一处，都可能高估或低估当前安装。</p>
-<p data-note="audience-question">这里是仓库核对结果，尚未逐端安装复现。</p>
-<p data-note="transition">把研究和安装版本区分开后，先看一整套题的覆盖情况，再追踪一道题在二十轮里发生了什么。</p></aside>
-</div>
-<div class="slide" data-key="examples" data-chapter="examples" data-target="evaluation" data-act="用实验检查效果" hidden>
-<h2>53 个算子都能编译，其中 38 个通过全部隐藏用例</h2>
-<p class="premise">面对新输入，算子还能算对吗？研究团队在 Ascend 950PR 上测试 CANN-Bench v1.1 的 53 道题，每题有 20 个标准用例和 80 个额外保留的隐藏用例。</p>
-
-<div class="slide-body"><div class="duo"><div><h3>按用例看，有多少次计算通过？</h3>
-<dl>
-<dt>标准输入</dt><dd><strong>1,060 / 1,060　全部通过</strong><br>所有算子都编译成功，通过了给定的标准测试。</dd>
-<dt>隐藏输入</dt><dd><strong>4,167 / 4,240　通过率 98.28%</strong><br>把每个算子的 80 个隐藏用例分别计数，还有 73 次计算未通过。</dd></dl></div><div><h3>按算子看，有多少题一次错误都没有？</h3><div class="op-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>每格代表一道题，按结果分组。<strong>38 题</strong>全部通过（实心），另有 15 题至少错了一次（空心）。</p></div></div><div class="callout">榜单按算子和测试集分别选取 1.1.0–1.1.2 各修订版的最佳结果。判断一次提交能否成功，还需要单独记录首次运行。</div></div>
-<div class="credit">CAKE §6 · 2026 年 10 月 15 日榜单快照</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">53 个算子都能编译，其中 38 个通过全部隐藏用例</p>
-<p data-note="opening-question">如果有人告诉你通过率接近 99%，你敢把这批算子全部装进项目吗？</p>
-<p data-note="talking-points">先让听众选分母。按单次输入计数，一道题允许有少数输入失败。按整题验收，只要错一个就没有全过。两组一共测试 5,300 个用例。</p>
-<p data-note="audience-question">跨修订版、跨测试集分别择优，意味着这些数字也不能保证同一个安装包能同时复现全部最佳结果。这里引用研究团队的成绩，未重新运行 NPU 实验。</p>
-<p data-note="transition">既然标准用例都通过了，为什么总分只有七十多？</p></aside>
-</div>
-<div class="slide" data-key="difficulty" data-chapter="examples" data-target="evaluation-2" data-act="用实验检查效果" hidden>
-<h2>标准用例全部通过，综合平均仍是 78.63 分</h2>
-<p class="premise">算得对只是评分的一部分。编译占 20%，功能正确性占 30%，性能占 50%。标准集平均 79.31 分，隐藏集平均 77.95 分，两组等权得到 78.63 分。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="7"></div><div><h3>先看右图的通过率</h3><p>标准用例全部通过，隐藏用例暴露出难度差异。</p><h3>再看左图的综合分</h3><p>分数同时受正确性和耗时影响。下表列出隐藏集。</p><table class="by-level"><thead>
-<tr><th>难度 / 题数</th><th>隐藏通过率</th><th>隐藏均分</th></tr></thead><tbody>
-<tr><td>L1 / 8</td><td>100%</td><td>91.76</td></tr>
-<tr><td>L2 / 16</td><td>99.22%</td><td>80.31</td></tr>
-<tr><td>L3 / 21</td><td>98.21%</td><td>76.46</td></tr>
-<tr><td>L4 / 8</td><td>94.84%</td><td>63.34</td></tr></tbody></table></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">CAKE 原文 · 图 7，第 16 页 ↗</a> · §6</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">标准用例全部通过，综合平均仍是 78.63 分</p>
-<p data-note="opening-question">如果开发目标从“能用”改成“值得替换现有实现”，要多看哪一个指标？</p>
-<p data-note="talking-points">从右向左读原图。四档分别有 8、16、21、8 道题。即使只看全过的标准集，四档平均分仍为 86.86、82.07、76.32、74.11，性能足以拉开差距。</p>
-<p data-note="audience-question">通过率和综合分的单位不同，不能相减来估计性能损失。不同难度的题数也不同，不能把四档平均分简单相加再除以四。</p>
-<p data-note="transition">接下来固定一道题、同一台设备和同一批输入，单看多轮调优能缩短多少时间。</p></aside>
-</div>
-<div class="slide" data-key="case" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
-<h2>同一个算子经过多轮调优，设备耗时减少 46.6%</h2>
-<p class="premise">EngramGateFusion 是一道涉及门控递推和卷积的 Level 3 任务。题目给了正确性参照，缺少官方优化版本，团队就用 CAKE 生成的第一个可运行版本作为起点。</p>
-
-<div class="slide-body"><div class="wide-left"><div><h3>相同 20 组输入的设备总耗时</h3><div style="display:flex;justify-content:space-between;margin:.9em 0 .3em"><span>第 1 轮</span><strong>1,451.7 μs</strong></div><div aria-hidden="true" style="height:1.1em;background:var(--surface-2);border-radius:.2em"><div style="height:100%;width:100%;background:var(--accent-line);border-radius:inherit"></div></div><div style="display:flex;justify-content:space-between;margin:.9em 0 .3em"><span>第 19 轮</span><strong>775.7 μs</strong></div><div aria-hidden="true" style="height:1.1em;background:var(--surface-2);border-radius:.2em"><div style="height:100%;width:53.43%;background:var(--accent);border-radius:inherit"></div></div><p>两轮都在 Ascend 910B2 上测量，条形越短越快。</p></div><div><div class="stat">1.87×</div><h3>第 19 轮相对第 1 轮加速</h3><p>20 组输入合计节省 676.0 微秒。本地评分从 64.53 升至 72.80。</p><p>整个任务用了 <strong>20 轮、36 个候选版本、1,037 次大模型调用</strong>。最后一轮留给交付验证。</p></div></div></div>
-<div class="credit">CAKE §4.4 · EngramGateFusion，Ascend 910B2</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">同一个算子经过多轮调优，设备耗时减少 46.6%</p>
-<p data-note="opening-question">要判断多轮演进有没有帮助，你会选择哪个版本来比较？</p>
-<p data-note="talking-points">两根条从同一个零点开始。用原耗时除以新耗时得到 1.87 倍。用节省的时间除以原耗时得到 46.6%。两种说法描述同一组数据。</p>
-<p data-note="audience-question">这里加总的是 20 组输入在设备上执行的时间。用户等待智能体完成开发的时间、整次模型推理的时间，都需要另外测量。</p>
-<p data-note="transition">第 19 轮已经取得这次提速，第 20 轮为什么还要调用模型 186 次？</p></aside>
-</div>
-<div class="slide" data-key="rounds" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
-<h2>优化有时要换方向，也要为放弃的方案付出成本</h2>
-<p class="premise">蓝线看左轴，记录与未融合实现的耗时比。灰柱看右轴，记录各轮模型调用。第 20 轮没有新的计时，虚线沿用第 19 轮的值。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-paper="6"></div><div><h3>第 2–10 轮，先省调用和空间</h3><p>向量接口每次调用都有固定开销，先减少调用次数。随后调整遍历顺序、缩小卷积缓冲区，再按输入形状分块，尝试让搬运与计算重叠。</p><h3>第 12–19 轮，放弃与保留</h3><p>尝试转移部分计算，用掉 94 次模型调用后放弃。第 17 轮重新审视筛选规则，第 19 轮提前合并权重，每行少做一次乘法。</p></div></div></div>
-<div class="credit"><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">CAKE 原文 · 图 6，第 13 页 ↗</a> · §4.4 · 910B2 开发，910C 验收</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">优化有时要换方向，也要为放弃的方案付出成本</p>
-<p data-note="opening-question">先看最后一根柱子。没有新增计时的这一轮，为什么值得投入？</p>
-<p data-note="talking-points">先读左轴的融合指标，再读右轴每轮调用量。第 12 轮花了 94 次调用排除一个方向，第 17 轮重新审视候选筛选规则。不同指标各有峰值，第 19 轮报告的是设备总耗时。</p>
-<p data-note="audience-question">本地和官方得分来自不同设备与验收流程。不能拿 72.80 减 71.30 判断性能退化。任务用完 20 轮预算才停，仍有未探索的空间。</p>
-<p data-note="transition">图上最后一轮没有新计时。为什么还要花 186 次模型调用？</p></aside>
-</div>
-<div class="slide" data-key="acceptance" data-chapter="examples" data-target="case" data-act="用实验检查效果" hidden>
-<h2>第 19 轮已经提速，为什么还需要第 20 轮？</h2>
-<p class="premise">在开发设备 910B2 上验证通过的包，第一次提交到 910C 时有 12 个用例失败。两台设备分别有 48 和 40 个向量核心，执行方式可能随配置变化，暴露出主机与设备对缓冲区布局的不同理解。</p>
-
-<div class="slide-body"><svg class="map" viewBox="0 0 1040 210" role="img" aria-label="主机预留空间和设备实际布局不一致。两侧共用定义后，在目标设备重新验收。"><defs><marker id="tip-repair" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>
-<path class="wire " d="M230 44H308" marker-end="url(#tip-repair)"/>
-<path class="wire " d="M230 168H308" marker-end="url(#tip-repair)"/>
-<path class="wire " d="M559 44H602V91H654" marker-end="url(#tip-repair)"/>
-<path class="wire " d="M559 168H602V121H654" marker-end="url(#tip-repair)"/>
-<path class="wire " d="M826 106H894" marker-end="url(#tip-repair)"/>
-<g class="primary"><rect x="6" y="5" width="224" height="78" rx="9"/><text x="118.0" y="50.0" class="main">主机侧 Host</text></g>
-<g class="primary"><rect x="6" y="132" width="224" height="72" rx="9"/><text x="118.0" y="174.0" class="main">设备侧 Kernel</text></g>
-<g class="box"><rect x="308" y="5" width="251" height="78" rx="9"/><text x="433.5" y="38.5" class="main">计算预留空间</text><text x="433.5" y="61.5" class="sub">依据输入形状与分块策略</text></g>
-<g class="box"><rect x="308" y="132" width="251" height="72" rx="9"/><text x="433.5" y="162.5" class="main">按实际布局读写</text><text x="433.5" y="185.5" class="sub">使用片上缓冲区</text></g>
-<g class="primary"><rect x="654" y="64" width="172" height="84" rx="9"/><text x="740.0" y="100.5" class="main">共用头文件</text><text x="740.0" y="123.5" class="sub">统一布局定义</text></g>
-<g class="box"><rect x="894" y="64" width="140" height="84" rx="9"/><text x="964.0" y="100.5" class="main">重新打包</text><text x="964.0" y="123.5" class="sub">在 910C 复测</text></g><text class="tag" x="430" y="113">两边计算不一致</text></svg><div class="callout"><strong>第 20 轮花了 186 次模型调用。</strong> 修复后，20 个官方用例全部通过，得分 71.30。其中 6 个结果逐位一致，其余与参考值最多相差一个 bf16 末位单位。这个结果验证了交付包在目标环境的正确性。</div></div>
-<div class="credit">CAKE §4.4 · 跨设备修复过程示意 · 第 20 轮没有新增耗时测量</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">第 19 轮已经提速，为什么还需要第 20 轮？</p>
-<p data-note="opening-question">假如只保留耗时曲线，最后一轮看起来有没有价值？</p>
-<p data-note="talking-points">主机要预留空间，设备按具体布局使用这块空间。把计算规则分开维护，一边改了另一边就可能跟不上。共用定义后再在目标设备重新验证。</p>
-<p data-note="audience-question">核心数不同可能改变执行条件。真正修复的是两侧对布局的计算不一致。正式评分和本地评分的设备也不同。</p>
-<p data-note="transition">知道每一轮究竟改善了什么，再来解读几种常被放在一起的倍数。</p></aside>
-</div>
-<div class="slide" data-key="metrics" data-chapter="examples" data-target="metrics" data-act="用实验检查效果" hidden>
-<h2>先对齐比较对象和计时范围，再谈加速倍数</h2>
-<p class="premise">同一个实验可以回答不同问题。想知道多轮演进本身贡献了多少，最直接的比较是第 1 轮和第 19 轮在同一设备上的耗时。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>想回答什么？</th><th>报告数值</th><th>怎样理解比较口径</th></tr></thead><tbody>
-<tr><td>多轮调优有多少收益？</td><td><strong>1.87×</strong></td><td>同一算子、同一设备，比较两轮的设备总耗时。</td></tr>
-<tr><td>融合后调用有多快？</td><td><strong>29.5×</strong></td><td>与未融合的 PyTorch 实现比较，两侧都计端到端时间。这里取算术平均。</td></tr>
-<tr><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 的曲线表示什么？</td><td>45.5× → 98.2×</td><td>分子是 PyTorch 端到端耗时，分母只计设备核函数。两侧计时范围不同。</td></tr>
-<tr><td>离理论下界还有多远？</td><td>25.7× → 12.6×</td><td>实际耗时与估算下界的平均比值。越小越接近下界，余量未必都能兑现。</td></tr>
-<tr><td>整套题平均加速多少？</td><td>1.334×</td><td>摘要报告的整体相对基线结果。正文未详细说明汇总方法，不能直接外推到整模型。</td></tr></tbody></table></div>
-<div class="credit">CAKE 摘要、§4.4、<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6 ↗</a> · 整套题与单算子采用不同硬件</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">先对齐比较对象和计时范围，再谈加速倍数</p>
-<p data-note="opening-question">如果只能给业务方报一个速度数字，先问对方希望替换哪个版本，以及计时从哪里开始、到哪里结束。</p>
-<p data-note="talking-points">未融合的 PyTorch 组合实现原本会发起约一百次小算子调用。对照两端完整调用时间，算术平均加速 29.5 倍，几何平均为 27.6 倍。若把分母缩到设备核函数，就会得到图中更大的指标。</p>
-<p data-note="audience-question">98.2 倍不能当作端到端加速。12.6 倍也不能当作再投一轮就能获得的收益。两者都不能直接回答整个应用会快多少。</p>
-<p data-note="transition">有了这些结果，我们能对 CANNBot 的价值做多强的判断？</p></aside>
-</div>
-<div class="slide" data-key="limits" data-chapter="limits" data-target="limits" data-act="用实验检查效果" hidden>
-<h2>已有案例说明任务怎样交付，推广还要验证成本与稳定性</h2>
-<p class="premise">把规格、候选代码、设备结果和修复记录放在同一项任务里，开发者就能复查选择、定位错误，也能把有效做法留给下一次开发。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>要做的判断</th><th>已有证据</th><th>下一步怎样验证</th></tr></thead><tbody>
-<tr><td>新任务能否一次完成？</td><td>53 题的择优结果展示了可达到的覆盖范围。</td><td>固定版本，对新任务分别记录首次与最终通过率、重试次数。</td></tr>
-<tr><td>哪些机制真正有帮助？</td><td>路由、技能、知识检索都有工作记录。</td><td>对相同任务给相同预算，逐项比较固定路线、关闭检索或替换技能的结果。</td></tr>
-<tr><td>值得再投入一轮吗？</td><td>单算子提速，也花了调用成本去排除错误方向和修复兼容性。</td><td>跨算子、芯片与输入复测，同时记录设备时间、模型费用和人工接手时间。</td></tr></tbody></table><div class="callout">这些数据来自 CAKE 研究，未在本报告中复跑。第一季 53 题与后续第二季 60 题需要分开比较。</div></div>
-<div class="credit">CAKE §6–7 · 证据范围与后续验证建议</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">已有案例说明任务怎样交付，推广还要验证成本与稳定性</p>
-<p data-note="opening-question">如果要决定是否在团队里采用这套流程，成绩单上还缺哪些列？</p>
-<p data-note="talking-points">给出一个可操作的比较方法。选团队真实任务，固定芯片、版本和验收条件，同时记录首次结果、最终结果、失败原因与人工投入。跨任务知识复用还要观察新任务是否真的少走弯路。</p>
-<p data-note="audience-question">910B 路由例子展示了选择过程。950PR 上有些任务通过兼容性检查后只剩一条可行路线，不能把整体成绩归因于四条路线竞争。与人工专家相比节约多少工时也缺少系统对照。</p>
-<p data-note="transition">这些尚待收集的证据，也恰好是用户在界面里决定继续、暂停或接手时需要看到的信息。</p></aside>
-</div>
-<div class="slide" data-key="experience" data-chapter="experience" data-target="experience-2" data-act="开发者怎样判断与接管" hidden>
-<h2>回到长任务时，开发者需要知道哪一版通过了哪些检查</h2>
-<p class="premise">把刚才的跨设备失败放到工作台上。看到“任务完成”，开发者可能以为可以发布。把版本、设备、用例和下一步并列展示，就能看清还有哪些工作。</p>
-
-<div class="slide-body"><ol class="track"><li>已生成</li><li>编译与安装</li><li>接口可调用</li><li>精度验证</li><li>性能复测</li><li>交付验收</li></ol>
-<table><thead>
-<tr><th>回到任务的时间</th><th>当前已知</th><th>还需要做什么</th></tr></thead><tbody>
-<tr><td>第 19 轮后</td><td>910B2 上有更快的实现，可以查看改动、输入与耗时。</td><td>检查准备提交的包和目标设备。</td></tr>
-<tr><td>首次官方验证后</td><td>910C 上有 12 个用例失败。本地记录仍然保留。</td><td>查看失败输入，定位主机和设备的布局差异。</td></tr>
-<tr><td>第 20 轮修复后</td><td>修复包通过 20 个官方用例。可查看分数和误差。</td><td>保留交付版本，标明最新计时来自第 19 轮。</td></tr></tbody></table><div class="callout">建议让每个状态都能打开对应的文件或运行记录。任务暂停时，显示等待原因、可继续的位置和需要谁决定。</div></div>
-<div class="credit">基于 EngramGateFusion 的体验推演 · 表中为建议展示的信息</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">回到长任务时，开发者需要知道哪一版通过了哪些检查</p>
-<p data-note="opening-question">离开一小时后回来，第一眼最需要知道什么？</p>
-<p data-note="talking-points">比较同一任务在三个时点的答案。让用户看清验收范围，可以避免把本地通过误读为目标设备通过。</p>
-<p data-note="audience-question">这是根据实验推导的设计建议，各端现有能力还需实测。</p>
-<p data-note="transition">如果多个候选同时完成，怎样选择？</p></aside>
-</div>
-<div class="slide" data-key="candidates" data-chapter="experience" data-target="experience-4" data-act="开发者怎样判断与接管" hidden>
-<h2>如果只能再验证一个交付包，你会选哪一版？</h2>
-<p class="premise">假设五个版本在同一设备上处理相同输入。先看精度，再看耗时。选一个版本，看看它能否进入交付检查。</p>
-
-<div class="slide-body"><div class="choices">
-<table><thead>
-<tr><th>选择版本</th><th>改动</th><th>精度</th><th>设备耗时</th><th>相对基线</th></tr></thead><tbody>
-<tr><td><button type="button" aria-pressed="false" data-why="保留基线，后续各版都要用相同设备和输入来比较。">初始版本</button></td><td>原始实现</td><td>通过</td><td><div class="duration"><span><i style="width:95.24%"></i></span>100 μs</div></td><td>1.00×</td></tr>
-<tr><td><button type="button" aria-pressed="false" data-why="A 通过精度且节省了 15 μs。再看 B，同样通过，但耗时更短。">方案 A</button></td><td>调整数据分块</td><td>通过</td><td><div class="duration"><span><i style="width:80.95%"></i></span>85 μs</div></td><td>1.18×</td></tr>
-<tr><td><button type="button" aria-pressed="false" data-why="优先保留 B。它在精度通过的版本中耗时最短，较初始版本减少 28%。交付前还要验证最终安装包。">方案 B</button></td><td>减少数据搬运</td><td>通过</td><td><div class="duration"><span><i style="width:68.57%"></i></span>72 μs</div></td><td>1.39×</td></tr>
-<tr><td><button type="button" aria-pressed="false" data-why="先修复 C。精度没有通过，速度暂不参与排名。应当能从这行直接找到失败用例和对应改动。">方案 C</button></td><td>调整指令调度</td><td>未通过</td><td>不参与比较</td><td>—</td></tr>
-<tr><td><button type="button" aria-pressed="false" data-why="D 算对了，但比初始版本慢 5 μs。保留退化记录，避免重复尝试。">方案 D</button></td><td>改变缓存策略</td><td>通过</td><td><div class="duration"><span><i style="width:100.00%"></i></span>105 μs</div></td><td>0.95×</td></tr></tbody></table></div><div class="callout choice-response" aria-live="polite">点击版本名称查看判断依据。比较时还要保留每一版的代码、运行记录和失败用例。</div><div class="print-answer">优先验证 B 的交付包。B 在精度通过的版本中耗时最短，较初始版本减少 28%。</div></div>
-<div class="credit">产品体验推演 · 数据为教学示例，与前面的 CAKE 实测无关 · 彩条长度表示耗时，越短越快</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">如果只能再验证一个交付包，你会选哪一版？</p>
-<p data-note="opening-question">如果还剩一次设备验证机会，你愿意把它给谁？</p>
-<p data-note="talking-points">先让大家投票，再点选候选行。B 在通过精度的版本中耗时最短。C 需要回到错误用例，D 需要解释退化。候选、执行它的智能体和用户会话是三个不同对象。</p>
-<p data-note="audience-question">这些数字只用于说明比较方法。即使选中 B，仍要核对目标环境、误差范围和交付包。</p>
-<p data-note="transition">有了最佳有效版本以后，还要决定是否继续投入，以及何时由人接手。</p></aside>
-</div>
-<div class="slide" data-key="control" data-chapter="experience" data-target="experience-5" data-act="开发者怎样判断与接管" hidden>
-<h2>让人接手时，要留下能继续工作的版本和依据</h2>
-<p class="premise">性能调优插件的说明区分自动化与交互式推进。目标已确认时可以连续运行，需要人判断时可以停下来审阅证据。下面是对工作台的设计建议。</p>
-
-<div class="slide-body"><div class="trio"><div><h3>为什么这样选？</h3><p>先展示选择理由，再提供原始证据。</p><p>例如 Gather 倾向搬运路线，展开后可以查到被排除的路线、预测分、技能版本和实际表现。</p></div><div><h3>下一轮值得吗？</h3><p>并列展示最佳有效版本、耗时变化、失败方向、已用调用次数和剩余预算。</p><p>允许暂停、调整目标，或从某一版重新尝试。</p></div><div><h3>这条经验可靠吗？</h3><p>标明算子、芯片、软件版本、输入范围、验证次数和审核状态。</p><p>允许纠正不适用的经验，说明反馈会影响哪些后续任务。</p></div></div><div class="callout">CLI 可从会话和键盘操作进入，IDE 可联系代码差异，Web 可组织长任务和多轮结果。跨端核对时使用相同的任务、版本和运行标识。</div></div>
-<div class="credit">报告第 10 章 · 插件说明、CLI 设计资料和待验证建议</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">让人接手时，要留下能继续工作的版本和依据</p>
-<p data-note="opening-question">如果下一轮可能还要调用模型一百次，你希望看到什么？</p>
-<p data-note="talking-points">选择一次真实暂停，观察用户能否说出停在哪里、为什么停、可以从哪里继续。</p>
-<p data-note="audience-question">插件提供交互式流程，不能据此认定三端都实现了这些控件。</p>
-<p data-note="transition">换到 PyPTO，看看文档已经明确哪些前置条件。</p></aside>
-</div>
-<div class="slide" data-key="pypto" data-chapter="pypto" data-target="pypto-workflow" data-act="开发者怎样判断与接管" hidden>
-<h2>PyPTO 把完整开发和单独调优分成两个入口</h2>
-<p class="premise">应用仓的 PyPTO 算子插件列出七个阶段。Golden 是核对结果的正确性参照。已经有实现的用户，可以带着前序产物和记录进入调优。</p>
-
-<div class="slide-body"><ol class="track"><li>需求规划</li><li>生成 Golden</li><li>算子设计</li><li>验证准备</li><li>算子实现</li><li>精度验证</li><li>性能调优</li></ol>
-<dl>
-<dt>单独调优</dt><dd>先检查前面阶段留下的规格、实现和记录是否齐备。缺少参照时，需要补齐才能判断改动是否仍然正确。</dd>
-<dt>未指定目标</dt><dd>仍需做精度回归和产物检查，明确哪些输入已验证。</dd>
-<dt>已指定目标</dt><dd>对照实测耗时判断。若以硬件极限为停止理由，需要给出可复查的论证。</dd></dl><div class="callout">CAKE 的三条路线使用匿名名称。现有材料无法把 PyPTO 对应到其中一条，也无法仅凭相似步骤确认两者采用同样的并行搜索和知识回写。</div></div>
-<div class="credit">应用仓 · PyPTO 插件工作流说明</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">PyPTO 把完整开发和单独调优分成两个入口</p>
-<p data-note="opening-question">如果只想调优，还需要哪些旧文件？</p>
-<p data-note="talking-points">先看正确性参照和已有实现，再看环境、用例与目标。</p>
-<p data-note="audience-question">这是插件文档描述的流程。</p>
-<p data-note="transition">选一个具体的性能判断，看工具怎样帮助核对。</p></aside>
-</div>
-<div class="slide" data-key="lanes" data-chapter="pypto" data-target="profile-ux" data-act="开发者怎样判断与接管" hidden>
-<h2>智能体说“计算在等数据”，开发者怎样核实？</h2>
-<p class="premise">泳道把搬运与计算放在同一时间轴上。假设两批数据可以独立处理，搬运 B 可以提前到计算 A 期间。双缓冲让两批数据有各自的存放空间。</p>
-
-<div class="slide-body"><div class="wide-left"><div data-lanes></div><div>
-<dl>
-<dt>查现象</dt><dd>从结论跳到具体核心和等待区间，检查搬运与计算是否真的串行。</dd>
-<dt>查改动</dt><dd>对照分块、缓冲区和搬运指令，确认数据依赖允许重叠。</dd>
-<dt>查复测</dt><dd>用同样输入对比空闲区间、总耗时与精度，并检查是否出现新的瓶颈。</dd></dl></div></div><button class="open-map" data-open="profile">查看从性能分析到复测的完整流程 ↗</button></div>
-<div class="credit">工具设计示意 · 泳道不代表实测时长</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">智能体说“计算在等数据”，开发者怎样核实？</p>
-<p data-note="opening-question">看到搬运和计算重叠，就能认定代码变快了吗？</p>
-<p data-note="talking-points">先指出第二次搬运提前，再看最后完成的时刻。实际收益还受同步、资源竞争和额外缓冲开销影响。</p>
-<p data-note="audience-question">示意图没有使用测量数据。需要把性能区间、代码版本和复测记录关联后再判断。</p>
-<p data-note="transition">回到最初那条请求，看看交付、继续和复用三个决定。</p></aside>
-</div>
-<div class="slide" data-key="takeaway" data-chapter="experience" data-target="design-map" data-act="结论与出处" hidden>
-<h2>回到最初的需求，开发者最后要做三个决定</h2>
-<p class="premise">团队希望把几步 PyTorch 计算做成一个昇腾算子。走完这条路，CANNBot 的价值可以通过三次具体决定来检查。</p>
-
-<div class="slide-body"><div class="trio"><div><h3>这份实现可以交付吗？</h3><p><strong>核对规格、工程和逐用例结果。</strong></p><p>接手者能安装、调用和复测。对未覆盖的输入、目标设备和已知失败有明确记录。</p><p>仍有错误时，回到出错的阶段。</p></div><div><h3>下一轮值得继续吗？</h3><p><strong>核对同一基线下的收益和成本。</strong></p><p>看最佳有效版本、剩余瓶颈、已尝试的方向，以及设备时间与调用预算。</p><p>收益有限时，允许停在已验证的版本。</p></div><div><h3>这条经验可以复用吗？</h3><p><strong>核对适用条件、来源和反例。</strong></p><p>保留硬件、输入、版本与修复证据。先供相似任务查阅，再由维护者判断是否写进规则。</p><p>条件不匹配时，重新验证。</p></div></div><div class="callout">可以把这三问带到任何一个插件里走查。最有说明力的材料，是同一任务的需求、实现、设备证据和用户决策。</div></div>
-<div class="credit">综合判断 · 交付、优化与经验复用</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">回到最初的需求，开发者最后要做三个决定</p>
-<p data-note="opening-question">现在回看最开始那条请求，你会再补哪条约束？</p>
-<p data-note="talking-points">让听众各选一个决定，说出必须看到的证据。把结果分别对应到规格、性能记录和知识来源。</p>
-<p data-note="audience-question">并非所有插件都已经实现这三组体验。它们也可以作为后续仓库和产品研究的检查问题。</p>
-<p data-note="transition">接下来列出资料出处，方便按问题返回原文或报告。</p></aside>
-</div>
-<div class="slide" data-key="sources" data-chapter="sources" data-target="sources" data-act="结论与出处" hidden>
-<h2>从架构图、运行记录和具体版本复查结论</h2>
-<p class="premise">想继续了解某项能力，可以按下面的路径核对。每张演示页的“回到报告版”都会定位到对应的章节或小节。</p>
-
-<div class="slide-body">
-<table><thead>
-<tr><th>问题</th><th>优先阅读</th><th>重点核对</th></tr></thead><tbody>
-<tr><td>系统如何工作？</td><td><a href="https://arxiv.org/abs/2610.31034v1" target="_blank" rel="noopener">CANNBot-CAKE · arXiv v1 ↗</a>，Deng Pan、Xue-Jian Gao 等，2026 年 10 月</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=3" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 1（PDF 第 3 页）">图 1</a> 看架构，<a href="https://arxiv.org/pdf/2610.31034v1#page=9" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 2（PDF 第 9 页）">图 2</a> 看路由，<a href="https://arxiv.org/pdf/2610.31034v1#page=10" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 4（PDF 第 10 页）">图 4</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=11" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 5（PDF 第 11 页）">图 5</a> 看性能判断与搜索。</td></tr>
-<tr><td>实验支持什么？</td><td>同一预印本的<a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a>、<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 与实验章节。对照 CANN-Bench 第一季归档。</td><td><a href="https://arxiv.org/pdf/2610.31034v1#page=13" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 6（PDF 第 13 页）">图 6</a> 跟踪单个算子的多轮试验，<a href="https://arxiv.org/pdf/2610.31034v1#page=16" target="_blank" rel="noopener" title="在新标签页查看 CAKE 论文图 7（PDF 第 16 页）">图 7</a> 比较不同难度。先看设备、题集、版本和分母。</td></tr>
-<tr><td>当前仓库有什么？</td><td><a href="#repo-sources">报告中的仓库版本与文件入口</a>，2026 年 12 月 7 日核对</td><td>从应用仓找到插件，再看技能、知识、编程工具、观测和评测的具体提交。</td></tr>
-<tr><td>用户实际看到什么？</td><td><a href="#product-sources">产品与使用人群依据</a>、<a href="#glossary">术语速查</a>及相应版本的操作记录</td><td>区分界面设计、文档说明和真实运行。报告未逐端实测，也未复跑 NPU 实验。</td></tr></tbody></table><div class="callout">六幅英文插图取自上述 CAKE 预印本。中文流程、对照图和讲解示例依据报告整理。实验结果保留原研究的比较条件。</div></div>
-<div class="credit">CANNBot Design Lab · 研究资料与术语</div>
-<aside class="speaker-notes" hidden>
-<p data-note="task">从架构图、运行记录和具体版本复查结论</p>
-<p data-note="opening-question">需要复查时，应该先打开哪份材料？</p>
-<p data-note="talking-points">现场可点击图号打开论文对应页，也可以回到报告查看实现入口。需要核对产品时记录客户端、插件和部署环境。</p>
-<p data-note="audience-question">仓库会继续变化，研究快照不能替代当前安装信息。</p>
-<p data-note="transition">这些资料可以帮助大家回到自己的项目，核对一次算子交付的设备、用例和结果。</p></aside>
-</div>
-<div class="slide split closing" data-key="closing" data-chapter="experience" data-target="design-map" data-act="结论与出处" hidden>
+<div class="slide split closing" data-key="closing" data-chapter="experience" data-target="design-map" data-act="结束" hidden>
   <div class="finale" aria-hidden="true"></div>
   <div class="finale-type">
     <div class="finale-brand" role="img" aria-label="CANNBot"></div>
@@ -2503,5 +2155,10 @@
   window.addEventListener('hashchange',()=>{if(modal.open)modal.close()});
 })();
 </script>
+<dialog id="distribution" aria-labelledby="distribution-title">
+<form method="dialog"><button type="submit" autofocus>返回使用情况 ×</button></form>
+<h2 id="distribution-title">公开入口与下载记录</h2><p>2026 年 12 月 8 日查询。扩展累计下载量和插件包单周下载量的统计周期不同，同一用户也可能多次下载。</p>
+<dl><dt><a href="https://open-vsx.org/api/CANN-PUB/cannbot-toolkit/latest" target="_blank" rel="noopener">IDE 插件 ↗</a></dt><dd>Open VSX 的 cannbot-toolkit 扩展累计下载 <b>29,332</b> 次。2.1.0 版显示名为 CANNWork。</dd><dt><a href="https://gitcode.com/org/cann/cannlab" target="_blank" rel="noopener">CLI ↗</a></dt><dd>CANNLab 介绍了内置的 CLI 模式。多会话工作台设计的发布范围仍待核对。</dd><dt><a href="https://gitcode.com/org/cann/cannbot/" target="_blank" rel="noopener">Web ↗</a></dt><dd>CANN 社区已有 CANNBot 专页，提供在线体验入口和本地部署说明。</dd><dt><a href="https://api.npmjs.org/downloads/point/2026-11-30:2026-12-06/@cannbot-plugin/cannbot-dsh" target="_blank" rel="noopener">DSH ↗</a></dt><dd>11 月 30 日至 12 月 6 日，npm 记录工作台插件包下载 <b>817</b> 次。</dd></dl>
+</dialog>
 <script id="skillsSnapshot" type="application/json">{"snapshot":"snapshot · 2026-09-01\n        master@404df810 · clean","tree":[{"path":"cannbot-skills","dir":true,"meta":"root","icon":"▣"},{"path":".claude-plugin","dir":true,"meta":"","icon":"▣"},{"path":".claude-plugin/marketplace.json","dir":false,"meta":"41 entries","icon":"{ }"},{"path":".gitcode","dir":true,"meta":"","icon":"▣"},{"path":".gitcode/ISSUE_TEMPLATE","dir":true,"meta":"","icon":"▣"},{"path":".gitcode/pipeline-ut-test-download-link.png","dir":false,"meta":"","icon":"IMG"},{"path":".gitcode/PULL_REQUEST_TEMPLATE.zh-CN.md","dir":false,"meta":"","icon":"M"},{"path":"docs","dir":true,"meta":"","icon":"▣"},{"path":"docs/agent","dir":true,"meta":"","icon":"▣"},{"path":"docs/agent/sota-approach-skill-design.md","dir":false,"meta":"","icon":"M"},{"path":"docs/images","dir":true,"meta":"","icon":"▣"},{"path":"docs/architecture-design.md","dir":false,"meta":"","icon":"M"},{"path":"docs/CONTRIBUTING.md","dir":false,"meta":"","icon":"M"},{"path":"docs/feature-list.md","dir":false,"meta":"","icon":"M"},{"path":"docs/GOVERNANCE.md","dir":false,"meta":"","icon":"M"},{"path":"docs/installation-guide.md","dir":false,"meta":"","icon":"M"},{"path":"docs/README.md","dir":false,"meta":"","icon":"M"},{"path":"docs/skills-usage.md","dir":false,"meta":"","icon":"M"},{"path":"docs/STANDARDS.md","dir":false,"meta":"","icon":"M"},{"path":"graph","dir":true,"meta":"10 dirs","icon":"▣"},{"path":"graph/ge-coredump-diagnose","dir":true,"meta":"","icon":"S"},{"path":"graph/ge-dynamic-shape-diagnose","dir":true,"meta":"","icon":"S"},{"path":"graph/ge-fusion-pass-skill","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-custom-ops-guide","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-compile-error-diagnosis","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-dfx-triage","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-knowledge","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-performance-diagnosis","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-runtime-error-diagnosis","dir":true,"meta":"","icon":"S"},{"path":"graph/torch-npugraph-ex-template","dir":true,"meta":"","icon":"S"},{"path":"infra","dir":true,"meta":"5 dirs","icon":"▣"},{"path":"infra/cannbot-skill-reviewer","dir":true,"meta":"","icon":"S"},{"path":"infra/gitcode-issue-gen","dir":true,"meta":"","icon":"S"},{"path":"infra/gitcode-issue-handler","dir":true,"meta":"","icon":"S"},{"path":"infra/gitcode-pr-handler","dir":true,"meta":"","icon":"S"},{"path":"infra/gitcode-toolkit","dir":true,"meta":"","icon":"S"},{"path":"model","dir":true,"meta":"19 dirs","icon":"▣"},{"path":"model/model-infer-fusion","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-graph-mode","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-harmony","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-kvcache","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-migrator","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-multi-stream","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-parallel-analysis","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-parallel-impl","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-perf-breakdown","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-precision-debug","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-prefetch","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-profiling","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-quantization","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-runtime-debug","dir":true,"meta":"","icon":"S"},{"path":"model/model-infer-superkernel","dir":true,"meta":"","icon":"S"},{"path":"model/model-recommend-analysis","dir":true,"meta":"","icon":"S"},{"path":"model/model-train-accuracy-debug","dir":true,"meta":"","icon":"S"},{"path":"model/model-train-log-visualization","dir":true,"meta":"","icon":"S"},{"path":"model/model-train-oom-analysis","dir":true,"meta":"","icon":"S"},{"path":"ops","dir":true,"meta":"70 dirs","icon":"▣"},{"path":"ops/aiss-tiling-solver","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-api-best-practices","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-blaze-best-practice","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-blaze-migration","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-code-review","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-crash-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-direct-invoke-template","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-direct-invoke-to-registry-invoke","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-docs-gen","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-docs-search","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-env-check","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-mc2-best-practice","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-perf-optimize","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-performance-best-practices","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-precision-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-regbase-best-practice","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-registry-invoke-template","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-registry-invoke-to-direct-invoke","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-runtime-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-simt-best-practices","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-simt-tiling-design","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-st-design","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-sync-audit","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-tiling-design","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-ut-develop","dir":true,"meta":"","icon":"S"},{"path":"ops/ascendc-whitebox-design","dir":true,"meta":"","icon":"S"},{"path":"ops/cann-env-setup","dir":true,"meta":"","icon":"S"},{"path":"ops/catlass-op-design","dir":true,"meta":"","icon":"S"},{"path":"ops/catlass-op-develop","dir":true,"meta":"","icon":"S"},{"path":"ops/catlass-op-perf-tune","dir":true,"meta":"","icon":"S"},{"path":"ops/npu-arch","dir":true,"meta":"","icon":"S"},{"path":"ops/ops-precision-standard","dir":true,"meta":"","icon":"S"},{"path":"ops/ops-profiling","dir":true,"meta":"","icon":"S"},{"path":"ops/ops-simulator","dir":true,"meta":"","icon":"S"},{"path":"ops/ops-spec-gen","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-api-explore","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-docs-search","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-general-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-golden-generate","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-intent-understand","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-memory-template","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-construct","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-design","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-develop","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-knowledge","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-perf-tune","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-plan","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-review","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-op-verify","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-orchestration-manual","dir":true,"meta":"","icon":"▣"},{"path":"ops/pypto-orchestration-manual/references/agents.md","dir":false,"meta":"","icon":"M"},{"path":"ops/pypto-orchestration-manual/SKILL.md","dir":false,"meta":"","icon":"M"},{"path":"ops/pypto-precision-compare","dir":true,"meta":"","icon":"S"},{"path":"ops/pypto-precision-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-api-best-practices","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-env-check","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-op-design","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-op-develop","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-op-test-design","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-perf-optimization","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-programming-model-guide","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-review","dir":true,"meta":"","icon":"S"},{"path":"ops/tilelang-submodule-pull","dir":true,"meta":"","icon":"S"},{"path":"ops/torch-ascendc-op-extension","dir":true,"meta":"","icon":"S"},{"path":"ops/torch-ops-profiler","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-latency-optimizer","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-op-coding","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-op-designer","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-op-verifier","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-precision-debug","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-simulator-optimizer","dir":true,"meta":"","icon":"S"},{"path":"ops/triton-task-extractor","dir":true,"meta":"","icon":"S"},{"path":"plugins-community","dir":true,"meta":"17 dirs","icon":"▣"},{"path":"plugins-community/ascendc-port-orchestrator","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/autoresearch","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/cannbot-dsl","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/cannbot-insight","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/cannbot-knowledge","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/catlass-dsl-generator","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/collaborative-agent-kernel-evolution","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/cuda2ascend","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/install-helper","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/ops-easyasc-dsl","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/ops-perf-evolution","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/ops-perf-optimize","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/ops-qa-suite","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/science-model-npu-migration","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/shmem-ops-generator","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/tilelang2ascendc-ops-generator","dir":true,"meta":"","icon":"S"},{"path":"plugins-community/triton-optimizer","dir":true,"meta":"","icon":"S"},{"path":"plugins-official","dir":true,"meta":"10 dirs","icon":"▣"},{"path":"plugins-official/catlass-op-generator","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/model-infer-optimize","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/ops-code-reviewer","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/ops-direct-invoke","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/ops-direct-invoke-flash","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/ops-registry-invoke","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/pypto-op-orchestrator","dir":true,"meta":"case","icon":"▣"},{"path":"plugins-official/pypto-op-orchestrator/agents","dir":true,"meta":"8","icon":"▣"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-architect.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-coder.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-debugger.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-designer.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-mathematician.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-optimizer.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-planner.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/agents/pypto-op-verifier.md","dir":false,"meta":"","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/evals","dir":true,"meta":"","icon":"▣"},{"path":"plugins-official/pypto-op-orchestrator/evals/evals.json","dir":false,"meta":"3 text","icon":"{ }"},{"path":"plugins-official/pypto-op-orchestrator/hooks","dir":true,"meta":"","icon":"▣"},{"path":"plugins-official/pypto-op-orchestrator/hooks/pypto-op-lint","dir":true,"meta":"","icon":"▣"},{"path":"plugins-official/pypto-op-orchestrator/hooks/hooks.json","dir":false,"meta":"","icon":"{ }"},{"path":"plugins-official/pypto-op-orchestrator/hooks/opencode/lib/state-transition-core.ts","dir":false,"meta":"","icon":"TS"},{"path":"plugins-official/pypto-op-orchestrator/hooks/opencode/pypto-op-lint.ts","dir":false,"meta":"","icon":"TS"},{"path":"plugins-official/pypto-op-orchestrator/hooks/opencode/pypto-state-transition.ts","dir":false,"meta":"","icon":"TS"},{"path":"plugins-official/pypto-op-orchestrator/hooks/session-start-pypto","dir":false,"meta":"","icon":"$"},{"path":"plugins-official/pypto-op-orchestrator/.claude-plugin/plugin.json","dir":false,"meta":"","icon":"{ }"},{"path":"plugins-official/pypto-op-orchestrator/.gitignore","dir":false,"meta":"","icon":"·"},{"path":"plugins-official/pypto-op-orchestrator/AGENTS.md","dir":false,"meta":"primary","icon":"A"},{"path":"plugins-official/pypto-op-orchestrator/init.sh","dir":false,"meta":"multi-host","icon":"$"},{"path":"plugins-official/pypto-op-orchestrator/quickstart.md","dir":false,"meta":"","icon":"M"},{"path":"plugins-official/tilelang-op-orchestrator","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/torch-compile","dir":true,"meta":"","icon":"P"},{"path":"plugins-official/triton-op-generator","dir":true,"meta":"","icon":"P"},{"path":"runtime","dir":true,"meta":"1 dir","icon":"▣"},{"path":"runtime/runtime_migration","dir":true,"meta":"","icon":"▣"},{"path":"runtime/runtime_migration/assets","dir":true,"meta":"","icon":"▣"},{"path":"runtime/runtime_migration/evals","dir":true,"meta":"","icon":"▣"},{"path":"runtime/runtime_migration/references","dir":true,"meta":"","icon":"▣"},{"path":"runtime/runtime_migration/SKILL.md","dir":false,"meta":"","icon":"M"},{"path":"tests","dir":true,"meta":"7 suites","icon":"▣"},{"path":"tests/behavior","dir":true,"meta":"","icon":"▣"},{"path":"tests/benchmark","dir":true,"meta":"","icon":"▣"},{"path":"tests/benchmark/config","dir":true,"meta":"","icon":"▣"},{"path":"tests/benchmark/prompts","dir":true,"meta":"","icon":"▣"},{"path":"tests/benchmark/scripts","dir":true,"meta":"","icon":"▣"},{"path":"tests/benchmark/README.md","dir":false,"meta":"","icon":"M"},{"path":"tests/benchmark/runner/isolation_check.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/benchmark/runner/run_eval.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/benchmark/runner/setup_cann_bench.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/benchmark/runner/test_kimi_harness.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/benchmark/runner/test_multi_agent_dispatch.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/benchmark/runner/test_token_collection.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/integration","dir":true,"meta":"","icon":"▣"},{"path":"tests/lib","dir":true,"meta":"","icon":"▣"},{"path":"tests/lib/dependency_validator.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/lib/rules.yaml","dir":false,"meta":"","icon":"Y"},{"path":"tests/lib/skill_validator.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/system","dir":true,"meta":"","icon":"▣"},{"path":"tests/system/config","dir":true,"meta":"","icon":"▣"},{"path":"tests/system/docs","dir":true,"meta":"","icon":"▣"},{"path":"tests/system/docs/ST_COVERAGE_REPORT.md","dir":false,"meta":"","icon":"M"},{"path":"tests/system/docs/ST_COVERAGE_SPECIFICATION.md","dir":false,"meta":"","icon":"M"},{"path":"tests/system/docs/ST_DESIGN_AND_DEVELOPMENT_GUIDE.md","dir":false,"meta":"","icon":"M"},{"path":"tests/system/scripts","dir":true,"meta":"","icon":"▣"},{"path":"tests/system/scripts/opencode_runner.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/system/scripts/run_eval.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/system/scripts/sandbox_manager.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/system/scripts/test_skill_evals.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/system/scripts/test_team_evals.py","dir":false,"meta":"","icon":"PY"},{"path":"tests/tools","dir":true,"meta":"","icon":"▣"},{"path":"tests/unit","dir":true,"meta":"","icon":"▣"},{"path":"tests/gate_check.sh","dir":false,"meta":"","icon":"$"},{"path":"tests/README.md","dir":false,"meta":"","icon":"M"},{"path":"tests/run-tests.sh","dir":false,"meta":"","icon":"$"},{"path":"tools","dir":true,"meta":"3 dirs","icon":"▣"},{"path":"tools/asys-toolkit","dir":true,"meta":"","icon":"▣"},{"path":"tools/asys-toolkit/references","dir":true,"meta":"","icon":"▣"},{"path":"tools/asys-toolkit/scripts","dir":true,"meta":"","icon":"▣"},{"path":"tools/asys-toolkit/SKILL.md","dir":false,"meta":"","icon":"M"},{"path":"tools/msaicerr-toolkit","dir":true,"meta":"","icon":"▣"},{"path":"tools/msaicerr-toolkit/references","dir":true,"meta":"","icon":"▣"},{"path":"tools/msaicerr-toolkit/scripts","dir":true,"meta":"","icon":"▣"},{"path":"tools/msaicerr-toolkit/SKILL.md","dir":false,"meta":"","icon":"M"},{"path":"tools/msnpureport-toolkit","dir":true,"meta":"","icon":"▣"},{"path":"tools/msnpureport-toolkit/references","dir":true,"meta":"","icon":"▣"},{"path":"tools/msnpureport-toolkit/scripts","dir":true,"meta":"","icon":"▣"},{"path":"tools/msnpureport-toolkit/SKILL.md","dir":false,"meta":"","icon":"M"},{"path":".gitattributes","dir":false,"meta":"","icon":"·"},{"path":".gitignore","dir":false,"meta":"","icon":"·"},{"path":".gitmodules","dir":false,"meta":"","icon":"·"},{"path":"AGENTS.md","dir":false,"meta":"","icon":"A"},{"path":"CHANGELOG.md","dir":false,"meta":"","icon":"M"},{"path":"install.ps1","dir":false,"meta":"","icon":"PS"},{"path":"install.sh","dir":false,"meta":"","icon":"$"},{"path":"LICENSE","dir":false,"meta":"","icon":"M"},{"path":"OAT.xml","dir":false,"meta":"","icon":"XML"},{"path":"README.md","dir":false,"meta":"","icon":"M"}],"bands":[["准备与规划",2],["构建与集成",3],["验证与诊断",2],["性能与演进",2],["交付与治理",1]],"stages":["环境 / 知识","需求 / 规格","设计 / 选型","实现 / 迁移","接入 / 部署","测试 / 精度","诊断 / 修复","Profiling / 分析","调优 / 演进","Review / QA / 发布"],"rows":[{"layer":["模型层","模型目标与框架行为",2],"name":"模型训练","note":"3 atomic Skills · no Plugin Team","paths":["model/model-train-accuracy-debug","model/model-train-log-visualization","model/model-train-oom-analysis","plugins-community/science-model-npu-migration"],"cells":[null,null,null,{"action":"训练 / 推理代码迁到昇腾","dots":{"skill":["plugins-community/science-model-npu-migration/SKILL.md"]},"resources":[["science-model-npu-migration",["plugins-community/science-model-npu-migration/SKILL.md"]]]},{"action":"框架、依赖与脚本适配","dots":{"skill":["plugins-community/science-model-npu-migration/SKILL.md"]},"resources":[["migration workflow",["plugins-community/science-model-npu-migration/SKILL.md"]]]},{"action":"基线对比与训练曲线","dots":{"skill":["model/model-train-accuracy-debug/SKILL.md","model/model-train-log-visualization/SKILL.md"]},"resources":[["accuracy + logs",["model/model-train-accuracy-debug","model/model-train-log-visualization"]]]},{"action":"精度定界与 OOM 分析","dots":{"skill":["model/model-train-accuracy-debug/SKILL.md","model/model-train-oom-analysis/SKILL.md"]},"resources":[["accuracy-debug · oom",["model/model-train-accuracy-debug","model/model-train-oom-analysis"]]]},{"action":"解析 loss、MFU、TPS 等指标","dots":{"skill":["model/model-train-log-visualization/SKILL.md"]},"resources":[["log-visualization",["model/model-train-log-visualization"]]]},null,{"action":"迁移结果与对比归档","dots":{"skill":["plugins-community/science-model-npu-migration/SKILL.md"]},"resources":[["mig_docs",["plugins-community/science-model-npu-migration/SKILL.md"]]]}]},{"layer":null,"name":"模型推理","note":"1 Primary + 9 Subagents","paths":["model","plugins-official/model-infer-optimize","plugins-community/science-model-npu-migration"],"cells":[{"action":"模型分析与 eager baseline","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/agents/model-infer-analyzer.md"],"skill":["model/model-infer-migrator/SKILL.md"]},"resources":[["migrator · analyzer",["model/model-infer-migrator","plugins-official/model-infer-optimize/agents/model-infer-analyzer.md"]]]},{"action":"定义固定流程或探索目标","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/AGENTS.md"]},"resources":[["model-infer-optimize",["plugins-official/model-infer-optimize/AGENTS.md"]]]},{"action":"并行与单点优化方案","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/agents/model-infer-analyzer.md"],"skill":["model/model-infer-parallel-analysis/SKILL.md"]},"resources":[["parallel-analysis",["model/model-infer-parallel-analysis","plugins-official/model-infer-optimize/agents/model-infer-analyzer.md"]]]},{"action":"模型适配与并行改造","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/agents/model-infer-implementer.md"],"skill":["model/model-infer-migrator/SKILL.md","model/model-infer-parallel-impl/SKILL.md"]},"resources":[["implementer · parallel-impl",["model/model-infer-migrator","model/model-infer-parallel-impl","plugins-official/model-infer-optimize/agents/model-infer-implementer.md"]]]},{"action":"KV、融合、量化、图与端侧","dots":{"skill":["model/model-infer-kvcache/SKILL.md","model/model-infer-fusion/SKILL.md","model/model-infer-quantization/SKILL.md","model/model-infer-graph-mode/SKILL.md","model/model-infer-harmony/SKILL.md"]},"resources":[["KV · fusion · quant · graph",["model/model-infer-kvcache","model/model-infer-fusion","model/model-infer-quantization","model/model-infer-graph-mode","model/model-infer-harmony"]]]},{"action":"精度与性能独立复核","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/agents/model-infer-reviewer.md","plugins-official/model-infer-optimize/agents/model-infer-sota-reviewer.md"],"skill":["model/model-infer-precision-debug/SKILL.md"]},"resources":[["reviewers · precision",["plugins-official/model-infer-optimize/agents/model-infer-reviewer.md","plugins-official/model-infer-optimize/agents/model-infer-sota-reviewer.md","model/model-infer-precision-debug"]]]},{"action":"精度、HCCL、OOM 与卡死","dots":{"skill":["model/model-infer-precision-debug/SKILL.md","model/model-infer-runtime-debug/SKILL.md"]},"resources":[["precision · runtime DFX",["model/model-infer-precision-debug","model/model-infer-runtime-debug"]]]},{"action":"采集并拆回模型组件","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/agents/model-infer-sota-profile-analyzer.md"],"skill":["model/model-infer-profiling/SKILL.md","model/model-infer-perf-breakdown/SKILL.md"]},"resources":[["profiling · breakdown",["model/model-infer-profiling","model/model-infer-perf-breakdown","plugins-official/model-infer-optimize/agents/model-infer-sota-profile-analyzer.md"]]]},{"action":"多流、预取、SuperKernel 循环","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/AGENTS.md"],"skill":["model/model-infer-multi-stream/SKILL.md","model/model-infer-prefetch/SKILL.md","model/model-infer-superkernel/SKILL.md"]},"resources":[["SOTA optimization loop",["model/model-infer-multi-stream","model/model-infer-prefetch","model/model-infer-superkernel","plugins-official/model-infer-optimize"]]]},{"action":"baseline、Plan 与验收报告","dots":{"team":["plugins-official/model-infer-optimize"],"agent":["plugins-official/model-infer-optimize/AGENTS.md"]},"resources":[["model-infer Team",["plugins-official/model-infer-optimize"]]]}]},{"layer":["图与编译层","模型与算子的连接面",1],"name":"图模式 / 图编译","note":"Primary + 专科 Agent + Skills","paths":["graph","plugins-official/torch-compile"],"cells":[{"action":"npugraph_ex 模式知识","dots":{"skill":["graph/torch-npugraph-ex-knowledge/SKILL.md"]},"resources":[["npugraph-ex-knowledge",["graph/torch-npugraph-ex-knowledge"]]]},{"action":"npugraph_ex 统一分诊；GE 专科未编排","dots":{"team":["plugins-official/torch-compile"],"agent":["plugins-official/torch-compile/AGENTS.md"],"skill":["graph/torch-npugraph-ex-dfx-triage/SKILL.md","graph/ge-dynamic-shape-diagnose/SKILL.md","graph/ge-coredump-diagnose/SKILL.md"]},"resources":[["torch-compile · standalone GE",["plugins-official/torch-compile/AGENTS.md","graph/torch-npugraph-ex-dfx-triage","graph/ge-dynamic-shape-diagnose","graph/ge-coredump-diagnose"]]]},{"action":"PyTorch 原生入图、GE 融合与拆分","dots":{"skill":["graph/torch-custom-ops-guide/SKILL.md","graph/ge-fusion-pass-skill/SKILL.md","model/model-infer-graph-mode/SKILL.md"]},"resources":[["custom ops · GE pass",["graph/torch-custom-ops-guide","graph/ge-fusion-pass-skill","model/model-infer-graph-mode"]]]},{"action":"图模式模板与 Pass 实现","dots":{"team":["plugins-official/torch-compile"],"agent":["plugins-official/torch-compile/AGENTS.md"],"skill":["graph/torch-npugraph-ex-template/SKILL.md","graph/ge-fusion-pass-skill/SKILL.md"]},"resources":[["template · fusion pass",["plugins-official/torch-compile","graph/torch-npugraph-ex-template","graph/ge-fusion-pass-skill"]]]},{"action":"图捕获、缓存与自定义算子","dots":{"team":["plugins-official/torch-compile"],"agent":["plugins-official/torch-compile/AGENTS.md"],"skill":["graph/torch-custom-ops-guide/SKILL.md","graph/torch-npugraph-ex-template/SKILL.md"]},"resources":[["graph integration",["plugins-official/torch-compile","graph/torch-custom-ops-guide","graph/torch-npugraph-ex-template"]]]},{"action":"MRE、Pass 与动态 Shape 验证","dots":{"skill":["graph/torch-npugraph-ex-template/SKILL.md","graph/ge-fusion-pass-skill/SKILL.md","graph/ge-dynamic-shape-diagnose/SKILL.md"]},"resources":[["MRE · pass · shape",["graph/torch-npugraph-ex-template","graph/ge-fusion-pass-skill","graph/ge-dynamic-shape-diagnose"]]]},{"action":"编译、运行、动态 Shape 与 core 专科","dots":{"skill":["graph/torch-npugraph-ex-compile-error-diagnosis/SKILL.md","graph/torch-npugraph-ex-runtime-error-diagnosis/SKILL.md","graph/ge-dynamic-shape-diagnose/SKILL.md","graph/ge-coredump-diagnose/SKILL.md"]},"resources":[["npugraph DFX · GE DFX",["graph/torch-npugraph-ex-compile-error-diagnosis","graph/torch-npugraph-ex-runtime-error-diagnosis","graph/ge-dynamic-shape-diagnose","graph/ge-coredump-diagnose"]]]},{"action":"定位冗余搬运等热点","dots":{"skill":["graph/torch-npugraph-ex-performance-diagnosis/SKILL.md"]},"resources":[["performance-diagnosis",["graph/torch-npugraph-ex-performance-diagnosis"]]]},{"action":"融合与图结构优化","dots":{"skill":["graph/ge-fusion-pass-skill/SKILL.md","graph/torch-npugraph-ex-performance-diagnosis/SKILL.md"]},"resources":[["GE pass · reinplace",["graph/ge-fusion-pass-skill","graph/torch-npugraph-ex-performance-diagnosis"]]]},null]},{"layer":["算子编程层","高层 DSL → Kernel 与专用通信",6],"name":"PyPTO","note":"1 Primary + 8 Subagents · 7 stages","paths":["plugins-official/pypto-op-orchestrator","ops"],"cells":[{"action":"文档、API 与经验检索","dots":{"skill":["ops/pypto-docs-search/SKILL.md","ops/pypto-api-explore/SKILL.md","ops/pypto-op-knowledge/SKILL.md"]},"resources":[["docs · API · knowledge",["ops/pypto-docs-search","ops/pypto-api-explore","ops/pypto-op-knowledge"]]]},{"action":"意图理解与可行性规划","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-planner.md"],"skill":["ops/pypto-intent-understand/SKILL.md","ops/pypto-op-plan/SKILL.md"]},"resources":[["Planner · plan",["plugins-official/pypto-op-orchestrator/agents/pypto-op-planner.md","ops/pypto-intent-understand","ops/pypto-op-plan"]]]},{"action":"Tile、Loop 与模块契约","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-architect.md","plugins-official/pypto-op-orchestrator/agents/pypto-op-designer.md"],"skill":["ops/pypto-op-design/SKILL.md"]},"resources":[["Architect · Designer",["plugins-official/pypto-op-orchestrator/agents/pypto-op-architect.md","plugins-official/pypto-op-orchestrator/agents/pypto-op-designer.md","ops/pypto-op-design"]]]},{"action":"逐模块实现与受控合成","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-coder.md"],"skill":["ops/pypto-op-construct/SKILL.md","ops/pypto-op-develop/SKILL.md"]},"resources":[["Coder · construct",["plugins-official/pypto-op-orchestrator/agents/pypto-op-coder.md","ops/pypto-op-construct","ops/pypto-op-develop"]]]},{"action":"形成可运行 PyPTO 工程","dots":{"skill":["ops/pypto-op-develop/SKILL.md","ops/pypto-op-verify/SKILL.md"]},"resources":[["develop · verify",["ops/pypto-op-develop","ops/pypto-op-verify"]]]},{"action":"Golden、模块门禁与 E2E","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-mathematician.md","plugins-official/pypto-op-orchestrator/agents/pypto-op-verifier.md"],"skill":["ops/pypto-golden-generate/SKILL.md","ops/pypto-op-verify/SKILL.md"]},"resources":[["Golden · Verifier",["plugins-official/pypto-op-orchestrator/agents/pypto-op-mathematician.md","plugins-official/pypto-op-orchestrator/agents/pypto-op-verifier.md","ops/pypto-golden-generate","ops/pypto-op-verify"]]]},{"action":"失败分类、二分与固定修复链","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-debugger.md"],"skill":["ops/pypto-general-debug/SKILL.md","ops/pypto-precision-compare/SKILL.md","ops/pypto-precision-debug/SKILL.md"]},"resources":[["Debugger · precision",["plugins-official/pypto-op-orchestrator/agents/pypto-op-debugger.md","ops/pypto-general-debug","ops/pypto-precision-compare","ops/pypto-precision-debug"]]]},{"action":"泳道、trace 与基准拆解","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-optimizer.md"],"skill":["ops/pypto-op-perf-tune/perf-analyzer/SKILL.md","ops/pypto-op-perf-tune/tune-swimlane/SKILL.md"]},"resources":[["perf analyzer · swimlane",["plugins-official/pypto-op-orchestrator/agents/pypto-op-optimizer.md","ops/pypto-op-perf-tune/perf-analyzer","ops/pypto-op-perf-tune/tune-swimlane"]]]},{"action":"Frontend、Swimlane、Incore 循环","dots":{"team":["plugins-official/pypto-op-orchestrator"],"agent":["plugins-official/pypto-op-orchestrator/agents/pypto-op-optimizer.md"],"skill":["ops/pypto-op-perf-tune/SKILL.md"]},"resources":[["Optimizer · perf-tune",["plugins-official/pypto-op-orchestrator/agents/pypto-op-optimizer.md","ops/pypto-op-perf-tune"]]]},{"action":"Review、MEMORY 与调优报告","dots":{"skill":["ops/pypto-op-review/SKILL.md","ops/pypto-memory-template/SKILL.md","ops/pypto-op-perf-tune/SKILL.md"]},"resources":[["review · MEMORY",["ops/pypto-op-review","ops/pypto-memory-template","ops/pypto-op-perf-tune"]]]}]},{"layer":null,"name":"TileLang","note":"1 Primary + 3 Subagents","paths":["plugins-official/tilelang-op-orchestrator","ops/tilelang-op-design","ops/tilelang-op-develop","ops/tilelang-perf-optimization"],"cells":[{"action":"环境、子模块与编程模式","dots":{"skill":["ops/tilelang-env-check/SKILL.md","ops/tilelang-submodule-pull/SKILL.md","ops/tilelang-programming-model-guide/SKILL.md"]},"resources":[["env · programming model",["ops/tilelang-env-check","ops/tilelang-submodule-pull","ops/tilelang-programming-model-guide"]]]},{"action":"需求理解与阶段入口","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-analyst.md"]},"resources":[["tilelang-op-analyst",["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-analyst.md"]]]},{"action":"Developer / Expert 方案","dots":{"skill":["ops/tilelang-op-design/SKILL.md","ops/tilelang-api-best-practices/SKILL.md"]},"resources":[["op-design · API",["ops/tilelang-op-design","ops/tilelang-api-best-practices"]]]},{"action":"生成 Kernel 与测试代码","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-developer.md"],"skill":["ops/tilelang-op-develop/SKILL.md"]},"resources":[["Developer · develop",["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-developer.md","ops/tilelang-op-develop"]]]},{"action":"`@tilelang.jit` 工程接入","dots":{"skill":["ops/tilelang-op-develop/SKILL.md","ops/tilelang-programming-model-guide/SKILL.md"]},"resources":[["jit workflow",["ops/tilelang-op-develop","ops/tilelang-programming-model-guide"]]]},{"action":"测试设计与精度验证","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-developer.md"],"skill":["ops/tilelang-op-test-design/SKILL.md"]},"resources":[["test-design",["ops/tilelang-op-test-design","plugins-official/tilelang-op-orchestrator/agents/tilelang-op-developer.md"]]]},{"action":"失败恢复与设计回退","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/AGENTS.md"]},"resources":[["orchestrator recovery",["plugins-official/tilelang-op-orchestrator/AGENTS.md"]]]},{"action":"瓶颈定位与性能对比","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-perf-tuner.md"],"skill":["ops/tilelang-perf-optimization/SKILL.md"]},"resources":[["perf-tuner",["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-perf-tuner.md","ops/tilelang-perf-optimization"]]]},{"action":"迭代优化与性能验收","dots":{"team":["plugins-official/tilelang-op-orchestrator"],"agent":["plugins-official/tilelang-op-orchestrator/agents/tilelang-op-perf-tuner.md"],"skill":["ops/tilelang-perf-optimization/SKILL.md"]},"resources":[["performance optimization",["ops/tilelang-perf-optimization","plugins-official/tilelang-op-orchestrator/agents/tilelang-op-perf-tuner.md"]]]},{"action":"格式、代码与交付审查","dots":{"skill":["ops/tilelang-review/SKILL.md"]},"resources":[["tilelang-review",["ops/tilelang-review"]]]}]},{"layer":null,"name":"Triton","note":"2 Plugin Teams · Agents + Skills","paths":["plugins-official/triton-op-generator","plugins-community/triton-optimizer","ops/triton-op-coding","ops/triton-latency-optimizer"],"cells":[{"action":"任务提取与工作区准备","dots":{"skill":["ops/triton-task-extractor/SKILL.md"]},"resources":[["task-extractor",["ops/triton-task-extractor"]]]},{"action":"形成算子任务契约","dots":{"team":["plugins-official/triton-op-generator"],"agent":["plugins-official/triton-op-generator/AGENTS.md"],"skill":["ops/triton-task-extractor/SKILL.md"]},"resources":[["generator · task",["plugins-official/triton-op-generator/AGENTS.md","ops/triton-task-extractor"]]]},{"action":"算法与 Kernel 结构设计","dots":{"skill":["ops/triton-op-designer/SKILL.md"]},"resources":[["triton-op-designer",["ops/triton-op-designer"]]]},{"action":"生成 Triton Ascend Kernel","dots":{"team":["plugins-official/triton-op-generator"],"agent":["plugins-official/triton-op-generator/AGENTS.md"],"skill":["ops/triton-op-coding/SKILL.md"]},"resources":[["generator · coding",["plugins-official/triton-op-generator","ops/triton-op-coding"]]]},{"action":"PyTorch 算子转 Triton NPU","dots":{"team":["plugins-community/triton-optimizer"],"skill":["plugins-community/triton-optimizer/skills/triton-npu-convert/SKILL.md"]},"resources":[["triton-npu-convert",["plugins-community/triton-optimizer/skills/triton-npu-convert/SKILL.md"]]]},{"action":"精度与性能验证","dots":{"skill":["ops/triton-op-verifier/SKILL.md"]},"resources":[["triton-op-verifier",["ops/triton-op-verifier"]]]},{"action":"精度与仿真排障","dots":{"skill":["ops/triton-precision-debug/SKILL.md","ops/triton-simulator-optimizer/SKILL.md"]},"resources":[["precision · simulator",["ops/triton-precision-debug","ops/triton-simulator-optimizer"]]]},{"action":"延迟基线与候选评估","dots":{"skill":["ops/triton-op-verifier/SKILL.md","ops/triton-latency-optimizer/SKILL.md"]},"resources":[["verify · latency",["ops/triton-op-verifier","ops/triton-latency-optimizer"]]]},{"action":"延迟、仿真与 round 优化","dots":{"team":["plugins-community/triton-optimizer"],"skill":["ops/triton-latency-optimizer/SKILL.md","ops/triton-simulator-optimizer/SKILL.md","plugins-community/triton-optimizer/skills/triton-npu-optimize/SKILL.md"]},"resources":[["latency · optimizer",["ops/triton-latency-optimizer","ops/triton-simulator-optimizer","plugins-community/triton-optimizer/skills/triton-npu-optimize/SKILL.md"]]]},{"action":"报告与会话归档","dots":{"team":["plugins-official/triton-op-generator"],"agent":["plugins-official/triton-op-generator/AGENTS.md"]},"resources":[["triton-op-generator",["plugins-official/triton-op-generator/AGENTS.md"]]]}]},{"layer":null,"name":"CATLASS","note":"2 Plugin Teams · Agents + Skills","paths":["plugins-official/catlass-op-generator","plugins-community/catlass-dsl-generator","ops/catlass-op-design","ops/catlass-op-develop","ops/catlass-op-perf-tune"],"cells":[{"action":"组件与 DSL 知识","dots":{"team":["plugins-community/catlass-dsl-generator"],"skill":["plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/SKILL.md","ops/catlass-op-design/SKILL.md"]},"resources":[["CATLASS knowledge",["plugins-community/catlass-dsl-generator/skills/catlass-dsl-knowledge/SKILL.md","ops/catlass-op-design"]]]},{"action":"需求分析与工程约束","dots":{"team":["plugins-official/catlass-op-generator"],"agent":["plugins-official/catlass-op-generator/agents/catlass-op-architect.md"]},"resources":[["catlass-op-architect",["plugins-official/catlass-op-generator/agents/catlass-op-architect.md"]]]},{"action":"组件、TileShape 与 pipeline","dots":{"team":["plugins-official/catlass-op-generator"],"agent":["plugins-official/catlass-op-generator/agents/catlass-op-architect.md"],"skill":["ops/catlass-op-design/SKILL.md"]},"resources":[["catlass-op-design",["ops/catlass-op-design","plugins-official/catlass-op-generator/agents/catlass-op-architect.md"]]]},{"action":"模板拼装与代码生成","dots":{"team":["plugins-official/catlass-op-generator"],"agent":["plugins-official/catlass-op-generator/agents/catlass-op-generator.md"],"skill":["ops/catlass-op-develop/SKILL.md"]},"resources":[["generator · develop",["plugins-official/catlass-op-generator/agents/catlass-op-generator.md","ops/catlass-op-develop"]]]},{"action":"进入 Ascend C 直调工程","dots":{"team":["plugins-official/catlass-op-generator","plugins-official/ops-direct-invoke"],"agent":["plugins-official/catlass-op-generator/AGENTS.md","plugins-official/ops-direct-invoke/AGENTS.md"]},"resources":[["direct-invoke framework",["plugins-official/catlass-op-generator","plugins-official/ops-direct-invoke"]]]},{"action":"独立构建与精度验收","dots":{"team":["plugins-official/catlass-op-generator"],"agent":["plugins-official/catlass-op-generator/agents/catlass-op-reviewer.md"]},"resources":[["catlass-op-reviewer",["plugins-official/catlass-op-generator/agents/catlass-op-reviewer.md"]]]},{"action":"复用 Ascend C 精度排查","dots":{"skill":["ops/ascendc-precision-debug/SKILL.md"]},"resources":[["ascendc-precision-debug",["ops/ascendc-precision-debug"]]]},{"action":"Benchmark 与 Kernel 对比","dots":{"team":["plugins-community/catlass-dsl-generator"],"skill":["plugins-community/catlass-dsl-generator/skills/catlass-dsl-bench/SKILL.md","ops/catlass-op-perf-tune/SKILL.md"]},"resources":[["DSL bench · perf",["plugins-community/catlass-dsl-generator/skills/catlass-dsl-bench/SKILL.md","ops/catlass-op-perf-tune"]]]},{"action":"Tile、Policy 与 DSL 优化","dots":{"team":["plugins-community/catlass-dsl-generator"],"skill":["ops/catlass-op-perf-tune/SKILL.md","plugins-community/catlass-dsl-generator/skills/catlass-dsl-optimize/SKILL.md"]},"resources":[["perf-tune · DSL optimize",["ops/catlass-op-perf-tune","plugins-community/catlass-dsl-generator/skills/catlass-dsl-optimize/SKILL.md"]]]},{"action":"C1–C11 审查与交付","dots":{"team":["plugins-official/catlass-op-generator"],"agent":["plugins-official/catlass-op-generator/agents/catlass-op-reviewer.md"]},"resources":[["catlass reviewer",["plugins-official/catlass-op-generator/agents/catlass-op-reviewer.md"]]]}]},{"layer":null,"name":"Ascend C","note":"10 Plugin Teams · Agents + Skills","paths":["ops","plugins-official/ops-direct-invoke","plugins-official/ops-direct-invoke-flash","plugins-official/ops-registry-invoke","plugins-official/ops-code-reviewer","plugins-community/ascendc-port-orchestrator","plugins-community/autoresearch","plugins-community/collaborative-agent-kernel-evolution","plugins-community/ops-perf-evolution","plugins-community/ops-perf-optimize","plugins-community/tilelang2ascendc-ops-generator"],"cells":[{"action":"环境、文档与 NPU 架构","dots":{"skill":["ops/ascendc-env-check/SKILL.md","ops/ascendc-docs-search/SKILL.md","ops/npu-arch/SKILL.md","ops/cann-env-setup/SKILL.md"]},"resources":[["env · docs · arch",["ops/ascendc-env-check","ops/ascendc-docs-search","ops/npu-arch","ops/cann-env-setup"]]]},{"action":"规格、需求与 API 约束","dots":{"team":["plugins-official/ops-direct-invoke","plugins-official/ops-registry-invoke"],"agent":["plugins-official/ops-registry-invoke/agents/ascendc-ops-architect.md","plugins-official/ops-direct-invoke/agents/ascendc-kernel-architect.md"]},"resources":[["architect roles",["plugins-official/ops-registry-invoke/agents/ascendc-ops-architect.md","plugins-official/ops-direct-invoke/agents/ascendc-kernel-architect.md"]]]},{"action":"Tiling、API 与模板选型","dots":{"skill":["ops/ascendc-tiling-design/SKILL.md","ops/aiss-tiling-solver/SKILL.md","ops/ascendc-api-best-practices/SKILL.md","ops/ascendc-direct-invoke-template/SKILL.md","ops/ascendc-registry-invoke-template/SKILL.md"]},"resources":[["tiling · API · templates",["ops/ascendc-tiling-design","ops/aiss-tiling-solver","ops/ascendc-api-best-practices","ops/ascendc-direct-invoke-template","ops/ascendc-registry-invoke-template"]]]},{"action":"直调、注册、Flash 与迁移","dots":{"team":["plugins-community/ascendc-port-orchestrator","plugins-community/tilelang2ascendc-ops-generator","plugins-official/ops-direct-invoke","plugins-official/ops-direct-invoke-flash","plugins-official/ops-registry-invoke"],"agent":["plugins-official/ops-direct-invoke/AGENTS.md","plugins-official/ops-direct-invoke-flash/AGENTS.md","plugins-official/ops-registry-invoke/AGENTS.md"],"skill":["plugins-community/ascendc-port-orchestrator/skills/ascendc-cross-gen-port/SKILL.md","plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md"]},"resources":[["official Teams · porting",["plugins-official/ops-direct-invoke","plugins-official/ops-direct-invoke-flash","plugins-official/ops-registry-invoke","plugins-community/ascendc-port-orchestrator/skills/ascendc-cross-gen-port/SKILL.md","plugins-community/tilelang2ascendc-ops-generator/skills/tilelang2ascend-translator/SKILL.md"]]]},{"action":"ACLNN、GEIR 与 Torch Extension","dots":{"team":["plugins-official/ops-registry-invoke"],"agent":["plugins-official/ops-registry-invoke/AGENTS.md"],"skill":["ops/torch-ascendc-op-extension/SKILL.md","ops/ascendc-direct-invoke-to-registry-invoke/SKILL.md"]},"resources":[["registry · torch extension",["plugins-official/ops-registry-invoke","ops/torch-ascendc-op-extension","ops/ascendc-direct-invoke-to-registry-invoke"]]]},{"action":"UT、ST、白盒与精度标准","dots":{"skill":["ops/ascendc-ut-develop/SKILL.md","ops/ascendc-st-design/SKILL.md","ops/ascendc-whitebox-design/SKILL.md","ops/ops-precision-standard/SKILL.md"]},"resources":[["UT · ST · whitebox",["ops/ascendc-ut-develop","ops/ascendc-st-design","ops/ascendc-whitebox-design","ops/ops-precision-standard"]]]},{"action":"精度、Runtime、Crash 与同步","dots":{"skill":["ops/ascendc-precision-debug/SKILL.md","ops/ascendc-runtime-debug/SKILL.md","ops/ascendc-crash-debug/SKILL.md","ops/ascendc-sync-audit/SKILL.md"]},"resources":[["precision · crash · sync",["ops/ascendc-precision-debug","ops/ascendc-runtime-debug","ops/ascendc-crash-debug","ops/ascendc-sync-audit"]]]},{"action":"性能采集与瓶颈分析","dots":{"skill":["ops/ops-profiling/SKILL.md","ops/ops-simulator/SKILL.md"]},"resources":[["profiling · simulator",["ops/ops-profiling","ops/ops-simulator"]]]},{"action":"方案调优、进化与自动研究","dots":{"team":["plugins-community/autoresearch","plugins-community/collaborative-agent-kernel-evolution","plugins-community/ops-perf-evolution","plugins-community/ops-perf-optimize"],"agent":["plugins-community/ops-perf-optimize/AGENTS.md","plugins-community/ops-perf-evolution/AGENTS.md","plugins-community/autoresearch/AGENTS.md","plugins-community/collaborative-agent-kernel-evolution/agents/cake-evo.md"],"skill":["ops/ascendc-perf-optimize/SKILL.md"]},"resources":[["perf · evolution · research",["ops/ascendc-perf-optimize","plugins-community/ops-perf-optimize","plugins-community/ops-perf-evolution","plugins-community/autoresearch","plugins-community/collaborative-agent-kernel-evolution"]]]},{"action":"代码审查、文档、QA 与 PR","dots":{"team":["plugins-official/ops-code-reviewer"],"agent":["plugins-community/ops-qa-suite/AGENTS.md","plugins-official/ops-code-reviewer/AGENTS.md"],"skill":["ops/ascendc-docs-gen/SKILL.md","plugins-community/ops-qa-suite/.opencode/skills/tool-reports-to-issue/SKILL.md","infra/gitcode-pr-handler/SKILL.md"]},"resources":[["reviewer · QA · PR",["plugins-official/ops-code-reviewer","ops/ascendc-docs-gen","plugins-community/ops-qa-suite/AGENTS.md","plugins-community/ops-qa-suite/.opencode/skills/tool-reports-to-issue/SKILL.md","infra/gitcode-pr-handler"]]]}]},{"layer":null,"name":"通信算子 / SHMEM","note":"1 Plugin Team · Agent + Skills","paths":["plugins-community/shmem-ops-generator"],"cells":[{"action":"SHMEM 约束与参考","dots":{"team":["plugins-community/shmem-ops-generator"],"agent":["plugins-community/shmem-ops-generator/AGENTS.md"]},"resources":[["SHMEM knowledge",["plugins-community/shmem-ops-generator/AGENTS.md"]]]},{"action":"集合通信需求确认","dots":{"team":["plugins-community/shmem-ops-generator"],"agent":["plugins-community/shmem-ops-generator/AGENTS.md"]},"resources":[["shmem orchestrator",["plugins-community/shmem-ops-generator/AGENTS.md"]]]},{"action":"通信与通算融合方案","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-design/SKILL.md"]},"resources":[["shmem-ops-design",["plugins-community/shmem-ops-generator/skills/shmem-ops-design/SKILL.md"]]]},{"action":"通信算子代码生成","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-code-gen/SKILL.md","plugins-community/shmem-ops-generator/skills/shmem-ops-dev/SKILL.md"]},"resources":[["code-gen · dev",["plugins-community/shmem-ops-generator/skills/shmem-ops-code-gen/SKILL.md","plugins-community/shmem-ops-generator/skills/shmem-ops-dev/SKILL.md"]]]},{"action":"Torch binding 与框架接入","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-torch-bind/SKILL.md"]},"resources":[["shmem-ops-torch-bind",["plugins-community/shmem-ops-generator/skills/shmem-ops-torch-bind/SKILL.md"]]]},{"action":"用例与正确性评测","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-testcase-gen/SKILL.md","plugins-community/shmem-ops-generator/skills/shmem-ops-correctness-eval/SKILL.md"]},"resources":[["testcase · correctness",["plugins-community/shmem-ops-generator/skills/shmem-ops-testcase-gen/SKILL.md","plugins-community/shmem-ops-generator/skills/shmem-ops-correctness-eval/SKILL.md"]]]},{"action":"编译与运行排错","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-compile-debug/SKILL.md"]},"resources":[["compile-debug",["plugins-community/shmem-ops-generator/skills/shmem-ops-compile-debug/SKILL.md"]]]},{"action":"HCCL / aclnn 性能对比","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-performance-eval/SKILL.md"]},"resources":[["performance-eval",["plugins-community/shmem-ops-generator/skills/shmem-ops-performance-eval/SKILL.md"]]]},{"action":"通信算子自动优化","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-performance-optim/SKILL.md"]},"resources":[["performance-optim",["plugins-community/shmem-ops-generator/skills/shmem-ops-performance-optim/SKILL.md"]]]},{"action":"代码走读与交付","dots":{"team":["plugins-community/shmem-ops-generator"],"skill":["plugins-community/shmem-ops-generator/skills/shmem-ops-code-review/SKILL.md"]},"resources":[["code-review",["plugins-community/shmem-ops-generator/skills/shmem-ops-code-review/SKILL.md"]]]}]},{"layer":["系统执行层","设备、资源与故障现场",1],"name":"Runtime / 系统维测","note":"Runtime migration + 3 tool Skills","paths":["runtime","tools","ops/cann-env-setup"],"cells":[{"action":"环境、Device 与健康检查","dots":{"skill":["ops/cann-env-setup/SKILL.md","tools/asys-toolkit/SKILL.md"]},"resources":[["env · asys info",["ops/cann-env-setup","tools/asys-toolkit"]]]},{"action":"Runtime 迁移可行性","dots":{"skill":["runtime/runtime_migration/SKILL.md"]},"resources":[["runtime_migration",["runtime/runtime_migration"]]]},{"action":"兼容层或直接迁移","dots":{"skill":["runtime/runtime_migration/SKILL.md"]},"resources":[["migration design",["runtime/runtime_migration"]]]},{"action":"CUDA Runtime → CANN Runtime","dots":{"skill":["runtime/runtime_migration/SKILL.md"]},"resources":[["runtime implementation",["runtime/runtime_migration"]]]},{"action":"设备、内存、流、事件与 IPC","dots":{"skill":["runtime/runtime_migration/SKILL.md"]},"resources":[["runtime adapters",["runtime/runtime_migration"]]]},{"action":"环境样例与迁移验证","dots":{"skill":["runtime/runtime_migration/SKILL.md","tools/msaicerr-toolkit/SKILL.md"]},"resources":[["sample verification",["runtime/runtime_migration","tools/msaicerr-toolkit"]]]},{"action":"日志、Dump、栈与 AI Core Error","dots":{"skill":["tools/asys-toolkit/SKILL.md","tools/msaicerr-toolkit/SKILL.md","tools/msnpureport-toolkit/SKILL.md"]},"resources":[["asys · msaicerr · report",["tools/asys-toolkit","tools/msaicerr-toolkit","tools/msnpureport-toolkit"]]]},{"action":"系统级性能数据采集","dots":{"skill":["tools/asys-toolkit/SKILL.md"]},"resources":[["asys profiling",["tools/asys-toolkit"]]]},null,{"action":"故障证据与迁移报告","dots":{"skill":["runtime/runtime_migration/SKILL.md","tools/asys-toolkit/SKILL.md","tools/msaicerr-toolkit/SKILL.md","tools/msnpureport-toolkit/SKILL.md"]},"resources":[["runtime · DFX reports",["runtime/runtime_migration","tools"]]]}]},{"layer":["工程保障层","↔ 横切全部旅程",1],"name":"能力治理 / 工程协作","note":"Plugin Team · QA / Insight Agents · Skills","paths":["infra","tests","plugins-community/cannbot-knowledge","plugins-community/cannbot-insight","plugins-community/install-helper","plugins-community/ops-qa-suite"],"cells":[{"action":"知识检索与跨宿主发现","dots":{"team":["plugins-community/cannbot-knowledge"],"agent":["plugins-community/cannbot-knowledge/AGENTS.md"],"skill":["plugins-community/cannbot-knowledge/skills/knowledge-query/SKILL.md"]},"resources":[["knowledge · installer",["plugins-community/cannbot-knowledge/AGENTS.md","plugins-community/cannbot-knowledge/skills/knowledge-query/SKILL.md","plugins-community/install-helper",".claude-plugin/marketplace.json"]]]},{"action":"Issue、PR 与任务材料生成","dots":{"skill":["infra/gitcode-issue-gen/SKILL.md","infra/gitcode-toolkit/SKILL.md"]},"resources":[["issue-gen · toolkit",["infra/gitcode-issue-gen","infra/gitcode-toolkit"]]]},{"action":"Skill 契约与入库审查","dots":{"skill":["infra/cannbot-skill-reviewer/SKILL.md"]},"resources":[["skill-reviewer",["infra/cannbot-skill-reviewer"]]]},{"action":"Plugin、Agent 与 Skill 装配","dots":{"team":["plugins-official/catlass-op-generator","plugins-official/model-infer-optimize","plugins-official/ops-code-reviewer","plugins-official/ops-direct-invoke","plugins-official/ops-direct-invoke-flash","plugins-official/ops-registry-invoke","plugins-official/pypto-op-orchestrator","plugins-official/tilelang-op-orchestrator","plugins-official/torch-compile","plugins-official/triton-op-generator"],"agent":["plugins-official/catlass-op-generator/AGENTS.md","plugins-official/model-infer-optimize/AGENTS.md","plugins-official/ops-code-reviewer/AGENTS.md","plugins-official/ops-direct-invoke/AGENTS.md","plugins-official/ops-direct-invoke-flash/AGENTS.md","plugins-official/ops-registry-invoke/AGENTS.md","plugins-official/pypto-op-orchestrator/AGENTS.md","plugins-official/tilelang-op-orchestrator/AGENTS.md","plugins-official/torch-compile/AGENTS.md","plugins-official/triton-op-generator/AGENTS.md"],"skill":["ops/ascendc-direct-invoke-template/SKILL.md"]},"resources":[["marketplace · plugins",[".claude-plugin/marketplace.json","plugins-community/install-helper","plugins-official","ops/ascendc-direct-invoke-template"]]]},{"action":"多宿主 installer 与 adapter","dots":{"team":["plugins-official/pypto-op-orchestrator"]},"resources":[["install-helper · init.sh",["plugins-community/install-helper","plugins-official/pypto-op-orchestrator/init.sh"]]]},{"action":"UT、ST 与 benchmark 分层验证","dots":{},"resources":[["UT · ST · cann_bench",["tests/unit","tests/system","tests/benchmark"]]]},{"action":"Issue 状态机与最小修复","dots":{"skill":["infra/gitcode-issue-handler/SKILL.md"]},"resources":[["issue-handler",["infra/gitcode-issue-handler"]]]},{"action":"Agent 会话与上下文观测","dots":{"agent":["plugins-community/cannbot-insight/AGENTS.md"]},"resources":[["cannbot-insight",["plugins-community/cannbot-insight/AGENTS.md"]]]},{"action":"评测、经验与知识回灌","dots":{"team":["plugins-community/cannbot-knowledge"],"agent":["plugins-community/cannbot-knowledge/AGENTS.md"],"skill":["plugins-community/cannbot-knowledge/skills/ops-knowledge-ingest/SKILL.md"]},"resources":[["eval · knowledge ingest",["tests","plugins-community/cannbot-knowledge/AGENTS.md","plugins-community/cannbot-knowledge/skills/ops-knowledge-ingest/SKILL.md"]]]},{"action":"QA、PR、Issue 与知识发布","dots":{"team":["plugins-community/cannbot-knowledge"],"agent":["plugins-community/ops-qa-suite/AGENTS.md","plugins-community/cannbot-knowledge/AGENTS.md"],"skill":["plugins-community/ops-qa-suite/.opencode/skills/tool-reports-to-issue/SKILL.md","infra/gitcode-pr-handler/SKILL.md","infra/gitcode-issue-handler/SKILL.md","plugins-community/cannbot-knowledge/skills/knowledge-issue-report/SKILL.md"]},"resources":[["QA · PR · Issue · Knowledge",["plugins-community/ops-qa-suite/AGENTS.md","plugins-community/ops-qa-suite/.opencode/skills/tool-reports-to-issue/SKILL.md","infra/gitcode-pr-handler","infra/gitcode-issue-handler","plugins-community/cannbot-knowledge/AGENTS.md","plugins-community/cannbot-knowledge/skills/knowledge-issue-report/SKILL.md"]]]}]}]}</script>
 </body></html>

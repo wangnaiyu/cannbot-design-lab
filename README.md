@@ -11,8 +11,11 @@ CANNBot Design Lab 收录昇腾智能开发的业务研究与体验设计。可�
 开发者选择场景插件，维护者按仓库管理实现。两种分工怎样对应？报告追踪了直调算子和 PyPTO 插件共用的编排技能，用通信算子案例解释角色交接，再对照 CAKE 论文讨论调优、评测与经验复用。
 
 - [从插件追到仓库](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#capability-map)
+- [从封面开始放映 12 页演示](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-scope)
 - [演示第 5 页 · CANNBot Skills 仓库能力地图](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-inside)
 - [演示第 6 页 · 同一个算子为什么需要四种入口？](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-people)
+- [演示第 7–9 页 · IDE 插件、CLI 和 Web 工作台](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-ide)
+- [演示第 10 页 · 仓库数据与产品端使用数据](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#deck-usage)
 - [同样是 PASS，为什么只有审查者能推进流程？](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#hccl-case)
 - [论文机制与插件实现对照](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#mapping)
 - [本地验证范围](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#checks)
