@@ -58,7 +58,7 @@
       "title": "认识 CANNBot",
       "intent": "research",
       "sub": "domain",
-      "summary": "从开发任务看场景插件、Agent 和技能怎样配合，再追到各仓库的实现。结合通信算子、模型迁移和 CAKE 调优案例，区分论文结果、流程声明与本地验证。",
+      "summary": "从一个算子漏算的第 33 个数出发，看 CANNBot 怎样组织昇腾开发、调优与验证。对照 IDE、CLI 和 Web 三端设计，了解开发者如何审改代码、调度会话和连接云端算力。",
       "cover": "cover.svg?v=d719f5af5479",
       "topics": [
         "operator-development",

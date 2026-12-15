@@ -237,3 +237,52 @@ h4{font-size:19px;line-height:1.6;margin:30px 0 10px}
 .editions button:hover,.editions button[aria-selected=true]{color:var(--accent)}
 .editions button[aria-selected=true]{border-color:var(--accent)}
 #report[hidden],.presenting :is(.hero,.mobile,#meter,.editions,footer){display:none}
+
+/* Reading mode. The slide player keeps its own controls and stage sizes. */
+.read-rail,.lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.read-rail a{margin-left:16px;font:500 13px/2 var(--font);text-decoration:none;color:var(--muted)}
+.read-rail a:hover{color:var(--accent);text-decoration:underline}
+#report .read-extra{border-block:1px solid var(--line);padding:12px 0;font-size:15px}
+#report .read-extra[open]>summary{margin-bottom:16px}
+#report :is(.block-lab,.timing-example){border:1px solid var(--line);border-radius:14px;padding:clamp(15px,3vw,26px);background:var(--surface)}
+#report :is(.block-lab,.timing-example,.repo-figure) figcaption{margin:16px 0 0;color:var(--muted)}
+.lab-top>div{display:flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:9px}
+.lab-top button{min-width:48px;padding:8px;border:0;border-radius:6px;background:none;font:600 15px/1.25 var(--mono)}
+.lab-top [aria-pressed=true]{background:var(--accent);color:var(--on-accent,#fff)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px);margin-top:25px}
+.lab-grid:empty{display:none}
+.lab-grid>div{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(2px,.4vw,5px);align-content:start}
+.lab-grid i{aspect-ratio:1;background:var(--surface-2);border:1px solid var(--line);border-radius:16%}
+.lab-grid i[data-value]{background:var(--accent);border-color:transparent}
+.lab-grid .tail i[data-value]{background:light-dark(#007b7e,#5ed5cc)}
+.lab-grid b{grid-column:1/-1;font:600 14px/2 var(--mono);margin-top:6px;color:var(--muted)}
+.block-lab p{font-size:16px;line-height:1.75;margin:14px 0}
+.timing-example>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0}
+.timing-example span{display:flex;overflow:hidden;border-radius:4px}
+.timing-example i{width:50%;background:var(--accent);color:var(--on-accent,#fff);text-align:center;font:600 14px/2.65 var(--mono)}
+.timing-example i+i{background:var(--line-strong);color:var(--ink)}
+.timing-example>div strong{width:62px;text-align:right}
+#report .evidence-list li{padding-left:.4em;margin:14px 0}
+#report kbd{font:600 .88em var(--mono);padding:.1em .38em;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;background:var(--surface)}
+#report .repo-comparison{--fork:#007b7e;table-layout:fixed;min-width:0}
+html[data-theme=dark] #report .repo-comparison{--fork:#5ed5cc}
+.repo-comparison tr>:first-child{width:34%}
+.repo-comparison a{color:var(--ink)}
+.repo-comparison tr>:nth-child(2){--series:var(--accent)}
+.repo-comparison tr>:nth-child(3){--series:var(--fork)}
+.repo-comparison tr>:nth-child(n+2){border-left:1px solid var(--line);text-align:center}
+.repo-comparison thead tr>:nth-child(n+2){color:var(--series);background:color-mix(in srgb,var(--series) 10%,var(--surface))}
+.repo-comparison td span{display:grid;grid-template-columns:1fr 4.5ch;align-items:center;gap:12px;text-align:right}
+.repo-comparison i{height:11px;background:linear-gradient(90deg,var(--series) var(--length),color-mix(in srgb,var(--series) 11%,var(--surface)) var(--length));border-radius:2px}
+@media(max-width:640px){
+  .read-rail a{margin-left:10px;font-size:12px}
+  .lab-top b{font-size:16px}
+  .lab-grid b{font-size:12px}
+  .timing-example>div{font-size:13px;gap:8px}
+  .timing-example i{font-size:12px}
+  #report .repo-comparison :is(td,th){font-size:13px;padding:10px 7px;vertical-align:middle}
+  .repo-comparison tr>:first-child{width:42%}
+  .repo-comparison td span{display:flex;gap:6px;flex-direction:column-reverse}
+  .repo-comparison td i{height:6px;width:100%}
+}
+@media print{.read-rail a,.lab-top>div{display:none}}
