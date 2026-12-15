@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="985" viewBox="0 0 1000 566.0920" role="img" aria-label="Advisor 分析当前最佳候选的瓶颈。在理论余量与预算允许时生成多个候选，分别检验和分级，再作下一轮分析。停止后复验最佳有效版本。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="19" y="48" width="310" height="121" rx="16" fill="#EDF5FF" stroke="#AFD0FA" stroke-width="2"/>
+<g transform="translate(77 87) scale(0.82)">
+<path d="M5 5L16 16M9 -4A13 13 0 1 1 -17 -4A13 13 0 0 1 9 -4Z" stroke="#2263B7" stroke-width="3.2" fill="none"/>
+</g>
+<text x="187" y="97" text-anchor="middle" font-size="28" font-weight="650" fill="#2263B7">Advisor 分析</text>
+<text x="174" y="139" text-anchor="middle" font-size="24" font-weight="500" fill="#211D3D">定位当前版本的瓶颈</text>
+<path d="M329 109H373" stroke="#2263B7" stroke-width="3.4" fill="none"/>
+<path d="M383 109l-12 -6.959999999999999v13.919999999999998z" stroke="#2263B7" stroke-width="1.5" fill="#2263B7"/>
+<path d="M535 15L682 109L535 203L388 109Z" stroke="#5B34E0" stroke-width="3" fill="#F3F0FF"/>
+<text x="535" y="101" text-anchor="middle" font-size="26" font-weight="650" fill="#4825BA">还有余量</text>
+<text x="535" y="135" text-anchor="middle" font-size="26" font-weight="650" fill="#4825BA">和预算吗？</text>
+<path d="M683 109H738" stroke="#5B34E0" stroke-width="3.4" fill="none"/>
+<path d="M748 109l-12 -6.959999999999999v13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<text x="714" y="89" text-anchor="middle" font-size="22" font-weight="600" fill="#4825BA">否</text>
+<rect x="752" y="48" width="232" height="121" rx="16" fill="#F3F0FF" stroke="#CABCF8" stroke-width="2"/>
+<text x="868" y="98" text-anchor="middle" font-size="24" font-weight="650" fill="#4825BA">保留最佳有效版本</text>
+<text x="868" y="135" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">在目标环境验收</text>
+<path d="M535 204V249" stroke="#5B34E0" stroke-width="3.4" fill="none"/>
+<path d="M535 259l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<text x="560" y="238" text-anchor="middle" font-size="22" font-weight="600" fill="#4825BA">是</text>
+<rect x="382" y="263" width="306" height="112" rx="16" fill="#E9F9F5" stroke="#A3DED3" stroke-width="2"/>
+<text x="535" y="308" text-anchor="middle" font-size="27" font-weight="650" fill="#047668">并行生成候选</text>
+<text x="535" y="345" text-anchor="middle" font-size="24" font-weight="500" fill="#211D3D">分别尝试不同改法</text>
+<path d="M688 319H738" stroke="#047668" stroke-width="3.4" fill="none"/>
+<path d="M748 319l-12 -6.959999999999999v13.919999999999998z" stroke="#047668" stroke-width="1.5" fill="#047668"/>
+<rect x="752" y="263" width="232" height="112" rx="16" fill="#E9F9F5" stroke="#A3DED3" stroke-width="2"/>
+<text x="868" y="308" text-anchor="middle" font-size="27" font-weight="650" fill="#047668">逐一评测</text>
+<text x="868" y="345" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">核对精度和耗时</text>
+<path d="M868 376V471Q868 487 852 487H786" stroke="#047668" stroke-width="3.4" fill="none"/>
+<path d="M776 487l12 -6.959999999999999v13.919999999999998z" stroke="#047668" stroke-width="1.5" fill="#047668"/>
+<rect x="294" y="426" width="478" height="122" rx="16" fill="#FFFFFF" stroke="#A3DED3" stroke-width="2"/>
+<text x="533" y="471" text-anchor="middle" font-size="27" font-weight="650" fill="#047668">按表现分级</text>
+<rect x="335" y="488" width="116" height="43" rx="10" fill="#E9F9F5" stroke="none" stroke-width="2"/>
+<text x="393" y="518" text-anchor="middle" font-size="24" font-weight="600" fill="#047668">好</text>
+<rect x="475" y="488" width="116" height="43" rx="10" fill="#E9F9F5" stroke="none" stroke-width="2"/>
+<text x="533" y="518" text-anchor="middle" font-size="24" font-weight="600" fill="#047668">中</text>
+<rect x="615" y="488" width="116" height="43" rx="10" fill="#E9F9F5" stroke="none" stroke-width="2"/>
+<text x="673" y="518" text-anchor="middle" font-size="24" font-weight="600" fill="#047668">差</text>
+<path d="M293 487H190Q174 487 174 471V413M174 238V184" stroke="#2263B7" stroke-width="3.5" fill="none" stroke-dasharray="7 6"/>
+<path d="M174 174l-6.959999999999999 12h13.919999999999998z" stroke="#2263B7" stroke-width="1.5" fill="#2263B7"/>
+<path d="M174 402l-6.959999999999999 12h13.919999999999998z" stroke="#2263B7" stroke-width="1.5" fill="#2263B7"/>
+<rect x="19" y="238" width="310" height="159" rx="16" fill="#EDF5FF" stroke="#AFD0FA" stroke-width="2"/>
+<text x="174" y="282" text-anchor="middle" font-size="27" font-weight="650" fill="#2263B7">复查最佳有效候选</text>
+<text x="174" y="326" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">读取新的性能记录</text>
+<text x="174" y="362" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">调整下一轮优化方向</text>
+</svg>

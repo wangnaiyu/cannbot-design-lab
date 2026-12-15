@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2255" height="1175" viewBox="0 0 1000 521.0643" role="img" aria-label="第 1 至 19 轮，融合指标由 45.5 倍升至 98.2 倍。第 12 轮调用 94 次。第 20 轮调用 186 次完成修复和验证，没有再次计时。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="562" y="57" width="40" height="402" rx="6" fill="#F3F0FF" stroke="none" stroke-width="2"/>
+<rect x="906" y="57" width="40" height="402" rx="6" fill="#F3F0FF" stroke="none" stroke-width="2"/>
+<path d="M28 28H74" stroke="#2263B7" stroke-width="5" fill="none"/>
+<circle cx="51" cy="28" r="6" fill="#FFFFFF" stroke="#2263B7" stroke-width="4"/>
+<text x="91" y="37" text-anchor="start" font-size="26" font-weight="650" fill="#2263B7">融合指标</text>
+<text x="970" y="37" text-anchor="end" font-size="21.5" font-weight="500" fill="#595771">未融合 PyTorch 端到端耗时 ÷ 设备核函数耗时</text>
+<path d="M85 231.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none"/>
+<text x="73" y="239.0" text-anchor="end" font-size="21.5" font-weight="500" fill="#595771">40×</text>
+<path d="M85 181.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none" stroke-dasharray="5 7"/>
+<text x="73" y="189.0" text-anchor="end" font-size="21.5" font-weight="500" fill="#595771">60×</text>
+<path d="M85 131.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none" stroke-dasharray="5 7"/>
+<text x="73" y="139.0" text-anchor="end" font-size="21.5" font-weight="500" fill="#595771">80×</text>
+<path d="M85 81.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none" stroke-dasharray="5 7"/>
+<text x="73" y="89.0" text-anchor="end" font-size="21.5" font-weight="500" fill="#595771">100×</text>
+<path d="M109 217.25L152 190.5L195 177.75L238 175.75L281 173.5L324 160.75L367 143.75L410 128.75L453 115.25L496 100.5L539 99.75L582 97.25L625 97.0L668 92.75L711 94.0L754 94.5L797 85.0L840 85.5L883 85.5" stroke="#2263B7" stroke-width="5" fill="none"/>
+<path d="M883 85.5H926" stroke="#2263B7" stroke-width="4" fill="none" stroke-dasharray="6 7"/>
+<circle cx="109" cy="217.25" r="6.6" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="152" cy="190.5" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="195" cy="177.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="238" cy="175.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="281" cy="173.5" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="324" cy="160.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="367" cy="143.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="410" cy="128.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="453" cy="115.25" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="496" cy="100.5" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="539" cy="99.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="582" cy="97.25" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="625" cy="97.0" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="668" cy="92.75" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="711" cy="94.0" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="754" cy="94.5" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="797" cy="85.0" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="840" cy="85.5" r="4.9" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<circle cx="883" cy="85.5" r="6.6" fill="#FFFFFF" stroke="#2263B7" stroke-width="3.2"/>
+<text x="101" y="177" text-anchor="start" font-size="24" font-weight="650" fill="#2263B7">45.5×</text>
+<text x="878" y="72" text-anchor="end" font-size="24" font-weight="650" fill="#2263B7">98.2×</text>
+<path d="M926 99V161Q926 171 916 171H902" stroke="#5B34E0" stroke-width="2.4" fill="none" stroke-dasharray="4 5"/>
+<text x="890" y="179" text-anchor="end" font-size="23" font-weight="650" fill="#4825BA">未新增计时</text>
+<rect x="30" y="265" width="40" height="20" rx="4" fill="#A3A4B9" stroke="none" stroke-width="2"/>
+<text x="91" y="284" text-anchor="start" font-size="26" font-weight="650" fill="#211D3D">大模型调用次数</text>
+<text x="970" y="278" text-anchor="end" font-size="23" font-weight="600" fill="#4825BA">20 轮共 1,037 次</text>
+<path d="M85 453.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none"/>
+<text x="955" y="460.0" text-anchor="start" font-size="20" font-weight="500" fill="#595771">0</text>
+<path d="M85 390.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none" stroke-dasharray="5 7"/>
+<text x="955" y="397.0" text-anchor="start" font-size="20" font-weight="500" fill="#595771">100</text>
+<path d="M85 327.0H947" stroke="#DAD8E8" stroke-width="1.8" fill="none" stroke-dasharray="5 7"/>
+<text x="955" y="334.0" text-anchor="start" font-size="20" font-weight="500" fill="#595771">200</text>
+<path d="M97 453V432.69Q97 429.69 100 429.69H118Q121 429.69 121 432.69V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="109" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">1</text>
+<path d="M140 453V408.75Q140 405.75 143 405.75H161Q164 405.75 164 408.75V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="152" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">2</text>
+<path d="M183 453V421.35Q183 418.35 186 418.35H204Q207 418.35 207 421.35V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="195" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">3</text>
+<path d="M226 453V406.23Q226 403.23 229 403.23H247Q250 403.23 250 406.23V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="238" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">4</text>
+<path d="M269 453V449.07Q269 446.07 272 446.07H290Q293 446.07 293 449.07V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="281" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">5</text>
+<path d="M312 453V432.06Q312 429.06 315 429.06H333Q336 429.06 336 432.06V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="324" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">6</text>
+<path d="M355 453V441.51Q355 438.51 358 438.51H376Q379 438.51 379 441.51V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="367" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">7</text>
+<path d="M398 453V443.4Q398 440.4 401 440.4H419Q422 440.4 422 443.4V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="410" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">8</text>
+<path d="M441 453V431.43Q441 428.43 444 428.43H462Q465 428.43 465 431.43V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="453" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">9</text>
+<path d="M484 453V441.51Q484 438.51 487 438.51H505Q508 438.51 508 441.51V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="496" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">10</text>
+<path d="M527 453V427.02Q527 424.02 530 424.02H548Q551 424.02 551 427.02V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="539" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">11</text>
+<path d="M570 453V396.78Q570 393.78 573 393.78H591Q594 393.78 594 396.78V453Z" stroke="none" stroke-width="0" fill="#706C88"/>
+<text x="582" y="384.78" text-anchor="middle" font-size="23" font-weight="650" fill="#4825BA">94</text>
+<text x="582" y="490" text-anchor="middle" font-size="21.5" font-weight="650" fill="#4825BA">12</text>
+<path d="M613 453V412.53Q613 409.53 616 409.53H634Q637 409.53 637 412.53V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="625" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">13</text>
+<path d="M656 453V432.69Q656 429.69 659 429.69H677Q680 429.69 680 432.69V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="668" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">14</text>
+<path d="M699 453V433.95Q699 430.95 702 430.95H720Q723 430.95 723 433.95V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="711" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">15</text>
+<path d="M742 453V425.76Q742 422.76 745 422.76H763Q766 422.76 766 425.76V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="754" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">16</text>
+<path d="M785 453V437.1Q785 434.1 788 434.1H806Q809 434.1 809 437.1V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="797" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">17</text>
+<path d="M828 453V433.32Q828 430.32 831 430.32H849Q852 430.32 852 433.32V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="840" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">18</text>
+<path d="M871 453V420.72Q871 417.72 874 417.72H892Q895 417.72 895 420.72V453Z" stroke="none" stroke-width="0" fill="#ACADBF"/>
+<text x="883" y="490" text-anchor="middle" font-size="21.5" font-weight="500" fill="#595771">19</text>
+<path d="M914 453V338.82Q914 335.82 917 335.82H935Q938 335.82 938 338.82V453Z" stroke="none" stroke-width="0" fill="#706C88"/>
+<text x="926" y="326.82" text-anchor="middle" font-size="23" font-weight="650" fill="#4825BA">186</text>
+<text x="926" y="490" text-anchor="middle" font-size="21.5" font-weight="650" fill="#4825BA">20</text>
+<text x="18" y="490" text-anchor="start" font-size="22" font-weight="600" fill="#595771">轮次</text>
+</svg>

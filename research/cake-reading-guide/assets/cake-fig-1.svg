@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2395" height="1260" viewBox="0 0 1000 526.0960" role="img" aria-label="生成与演进智能体选择开发路线，组织技能，借助共享知识和评测完成一次任务。自演进智能体汇总记录，提出经人工审核的改进。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="14" y="12" width="630" height="502" rx="21" fill="#FAF9FF" stroke="#E2DDF6" stroke-width="2"/>
+<text x="43" y="54" text-anchor="start" font-size="25" font-weight="650" fill="#4825BA">单次任务</text>
+<path d="M165 45H615" stroke="#D7D1F3" stroke-width="2" fill="none"/>
+<rect x="36" y="78" width="586" height="108" rx="16" fill="#5B34E0" stroke="none" stroke-width="2"/>
+<path d="M329 96V168" stroke="#9D87EF" stroke-width="2" fill="none"/>
+<g transform="translate(93 111) scale(0.69)">
+<path d="M-12 -15L-12 15L13 0Z" stroke="#FFFFFF" stroke-width="3.2" fill="none"/>
+</g>
+<text x="197" y="121" text-anchor="middle" font-size="28" font-weight="650" fill="#FFFFFF">生成智能体</text>
+<text x="181" y="161" text-anchor="middle" font-size="23" font-weight="500" fill="#F1EEFF">从规格生成实现</text>
+<g transform="translate(387 111) scale(0.69)">
+<path d="M14 -3a15 15 0 1 0 -2 12 M14 -14v11H3" stroke="#FFFFFF" stroke-width="3.2" fill="none"/>
+</g>
+<text x="491" y="121" text-anchor="middle" font-size="28" font-weight="650" fill="#FFFFFF">演进智能体</text>
+<text x="475" y="161" text-anchor="middle" font-size="23" font-weight="500" fill="#F1EEFF">从基线继续调优</text>
+<path d="M181 187V207" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M181 217l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<path d="M475 187V207" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M475 217l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<rect x="36" y="220" width="586" height="115" rx="15" fill="#FFFFFF" stroke="#DAD3F7" stroke-width="2"/>
+<text x="181" y="268" text-anchor="middle" font-size="29" font-weight="650" fill="#4825BA">Router</text>
+<text x="181" y="305" text-anchor="middle" font-size="24" font-weight="500" fill="#211D3D">选择可用路线</text>
+<g transform="translate(329 277) scale(1)">
+<path d="M-15 0H15M6 -9L15 0L6 9" stroke="#5B34E0" stroke-width="3.2" fill="none"/>
+</g>
+<text x="475" y="268" text-anchor="middle" font-size="28" font-weight="650" fill="#4825BA">Skills Harness</text>
+<text x="475" y="305" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">调用技能并校验产物</text>
+<path d="M181 336V359" stroke="#827E9C" stroke-width="3" fill="none"/>
+<path d="M181 369l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<path d="M475 336V359" stroke="#827E9C" stroke-width="3" fill="none"/>
+<path d="M475 369l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<rect x="44" y="372" width="274" height="117" rx="15" fill="#FFFFFF" stroke="#DAD3F7" stroke-width="2"/>
+<g transform="translate(87 413) scale(0.84)">
+<path d="M0 15Q-7 8 -17 10V-14Q-8 -16 0 -10Q8 -16 17 -14V10Q7 8 0 15V-10" stroke="#047668" stroke-width="3.2" fill="none"/>
+</g>
+<text x="200" y="422" text-anchor="middle" font-size="26" font-weight="650" fill="#211D3D">CAKE Book</text>
+<text x="181" y="463" text-anchor="middle" font-size="23" font-weight="500" fill="#595771">查阅共享经验</text>
+<rect x="338" y="372" width="274" height="117" rx="15" fill="#FFFFFF" stroke="#DAD3F7" stroke-width="2"/>
+<g transform="translate(381 413) scale(0.84)">
+<path d="M-14 0L-4 10L15 -10" stroke="#047668" stroke-width="3.2" fill="none"/>
+</g>
+<text x="494" y="422" text-anchor="middle" font-size="26" font-weight="650" fill="#211D3D">CAKE-Bench</text>
+<text x="475" y="463" text-anchor="middle" font-size="23" font-weight="500" fill="#595771">验证精度与性能</text>
+<rect x="717" y="12" width="269" height="502" rx="21" fill="#F3F0FF" stroke="none" stroke-width="2"/>
+<text x="851" y="55" text-anchor="middle" font-size="25" font-weight="650" fill="#4825BA">跨任务改进</text>
+<path d="M742 79H962" stroke="#D3C8F8" stroke-width="2" fill="none"/>
+<circle cx="851" cy="132" r="31" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<g transform="translate(851 132) scale(1)">
+<path d="M-16 -7L0 -16L16 -7L0 1ZM-16 1L0 9L16 1M-16 9L0 17L16 9" stroke="#5B34E0" stroke-width="3.2" fill="none"/>
+</g>
+<text x="851" y="202" text-anchor="middle" font-size="29" font-weight="650" fill="#211D3D">自演进智能体</text>
+<text x="851" y="252" text-anchor="middle" font-size="23" font-weight="550" fill="#595771">汇总多次运行记录</text>
+<text x="851" y="288" text-anchor="middle" font-size="23" font-weight="550" fill="#595771">找出反复出现的问题</text>
+<path d="M851 313V335" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M851 345l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<rect x="735" y="362" width="233" height="127" rx="15" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="851" y="400" text-anchor="middle" font-size="26" font-weight="650" fill="#4825BA">提出改进建议</text>
+<text x="851" y="436" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">知识、技能与路由</text>
+<text x="851" y="471" text-anchor="middle" font-size="23" font-weight="500" fill="#595771">由维护者审核</text>
+<path d="M644 132H666Q679 132 679 145V147" stroke="#827E9C" stroke-width="2.5" fill="none"/>
+<path d="M679 147V417Q679 430 666 430H644M644 277H704" stroke="#827E9C" stroke-width="2.5" fill="none"/>
+<path d="M714 277l-12 -6.959999999999999v13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+</svg>

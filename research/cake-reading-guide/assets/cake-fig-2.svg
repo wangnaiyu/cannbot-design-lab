@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2390" height="1480" viewBox="0 0 1000 619.2469" role="img" aria-label="按目标芯片和算子类型筛选路线。没有匹配时交给模型，只有一条时直接选，多条时根据特征和历史实测比较。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="170" y="14" width="563" height="87" rx="16" fill="#5B34E0" stroke="none" stroke-width="2"/>
+<g transform="translate(220 57) scale(0.95)">
+<path d="M-16 -11H16M-10 0H10M-4 11H4" stroke="#FFFFFF" stroke-width="3.2" fill="none"/>
+</g>
+<text x="476" y="67" text-anchor="middle" font-size="29" font-weight="650" fill="#FFFFFF">按目标芯片和算子类型筛选路线</text>
+<path d="M452 102V137M138 166V151Q138 137 152 137H695Q709 137 709 151V166M396 137V166" stroke="#827E9C" stroke-width="3" fill="none"/>
+<path d="M138 176l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<path d="M396 176l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<path d="M709 176l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<rect x="13" y="180" width="250" height="109" rx="15" fill="#F7F7FB" stroke="#DAD8E8" stroke-width="2"/>
+<text x="138" y="224" text-anchor="middle" font-size="28" font-weight="650" fill="#211D3D">无法判断</text>
+<text x="138" y="261" text-anchor="middle" font-size="22" font-weight="500" fill="#595771">设备未知或无匹配</text>
+<rect x="283" y="180" width="226" height="109" rx="15" fill="#F7F7FB" stroke="#DAD8E8" stroke-width="2"/>
+<text x="396" y="224" text-anchor="middle" font-size="28" font-weight="650" fill="#211D3D">仅一条可用</text>
+<text x="396" y="261" text-anchor="middle" font-size="23" font-weight="500" fill="#595771">直接采用</text>
+<rect x="529" y="180" width="360" height="109" rx="15" fill="#F3F0FF" stroke="#D2C6FF" stroke-width="2"/>
+<text x="709" y="224" text-anchor="middle" font-size="28" font-weight="650" fill="#4825BA">多条可用</text>
+<text x="709" y="261" text-anchor="middle" font-size="23" font-weight="500" fill="#211D3D">结合八项特征和历史实测</text>
+<path d="M138 290V349" stroke="#827E9C" stroke-width="3" fill="none"/>
+<path d="M138 359l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<rect x="13" y="363" width="250" height="115" rx="15" fill="#FFFFFF" stroke="#DAD8E8" stroke-width="2"/>
+<text x="138" y="410" text-anchor="middle" font-size="27" font-weight="650" fill="#211D3D">记录原因</text>
+<text x="138" y="447" text-anchor="middle" font-size="23" font-weight="500" fill="#595771">交由模型判断</text>
+<path d="M396 290V523" stroke="#827E9C" stroke-width="3" fill="none"/>
+<path d="M396 533l-6.959999999999999 -12h13.919999999999998z" stroke="#827E9C" stroke-width="1.5" fill="#827E9C"/>
+<path d="M709 290V324M583 349V338Q583 324 597 324H819Q833 324 833 338V349" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M583 359l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<path d="M833 359l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<rect x="464" y="363" width="238" height="115" rx="15" fill="#FFFFFF" stroke="#BCAAFB" stroke-width="2"/>
+<text x="583" y="410" text-anchor="middle" font-size="27" font-weight="650" fill="#4825BA">优先选择</text>
+<text x="583" y="447" text-anchor="middle" font-size="22" font-weight="500" fill="#595771">采用预测最优路线</text>
+<rect x="714" y="363" width="238" height="115" rx="15" fill="#FFFFFF" stroke="#BCAAFB" stroke-width="2"/>
+<text x="833" y="410" text-anchor="middle" font-size="27" font-weight="650" fill="#4825BA">额外探索</text>
+<text x="833" y="447" text-anchor="middle" font-size="22" font-weight="500" fill="#595771">试测有潜力的路线</text>
+<path d="M583 479V523" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M583 533l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<path d="M833 479V523" stroke="#5B34E0" stroke-width="3" fill="none"/>
+<path d="M833 533l-6.959999999999999 -12h13.919999999999998z" stroke="#5B34E0" stroke-width="1.5" fill="#5B34E0"/>
+<rect x="284" y="536" width="669" height="72" rx="15" fill="#E9F9F5" stroke="#A4DED3" stroke-width="2"/>
+<text x="616" y="582" text-anchor="middle" font-size="27" font-weight="650" fill="#047668">生成代码、构建工程并在设备上评测</text>
+<path d="M954 573H965Q983 573 983 555V250Q983 234 967 234H904" stroke="#047668" stroke-width="3.5" fill="none" stroke-dasharray="8 7"/>
+<path d="M894 234l12 -6.959999999999999v13.919999999999998z" stroke="#047668" stroke-width="1.5" fill="#047668"/>
+<rect x="757" y="14" width="226" height="87" rx="16" fill="#E9F9F5" stroke="none" stroke-width="2"/>
+<text x="863" y="49" text-anchor="middle" font-size="23" font-weight="650" fill="#047668">记录实测结果</text>
+<text x="863" y="84" text-anchor="middle" font-size="23" font-weight="550" fill="#047668">与技能版本</text>
+<path d="M983 252V144Q983 131 970 131H888Q874 131 874 117V102" stroke="#047668" stroke-width="2.6" fill="none"/>
+<circle cx="874" cy="101" r="4.5" fill="#047668" stroke="none" stroke-width="2"/>
+</svg>

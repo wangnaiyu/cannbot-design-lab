@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="760" viewBox="0 0 1000 426.9663" role="img" aria-label="计算强度低时带宽限制性能，高时计算峰值限制性能。圆点表示示例实测表现，竖线标出与上限的差距。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><linearGradient id="violet" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#E9E3FF"/><stop offset="1" stop-color="#FAF9FF"/></linearGradient></defs>
+<path d="M81 359L495 88H951V359Z" stroke="none" stroke-width="0" fill="url(#violet)"/>
+<path d="M82 156H951" stroke="#DCD9ED" stroke-width="1.7" fill="none" stroke-dasharray="6 8"/>
+<path d="M82 224H951" stroke="#DCD9ED" stroke-width="1.7" fill="none" stroke-dasharray="6 8"/>
+<path d="M82 292H951" stroke="#DCD9ED" stroke-width="1.7" fill="none" stroke-dasharray="6 8"/>
+<path d="M81 32V359H958" stroke="#211D3D" stroke-width="3" fill="none"/>
+<path d="M81 20l-6.959999999999999 12h13.919999999999998z" stroke="#211D3D" stroke-width="1.5" fill="#211D3D"/>
+<path d="M970 359l-12 -6.959999999999999v13.919999999999998z" stroke="#211D3D" stroke-width="1.5" fill="#211D3D"/>
+<text x="108" y="45" text-anchor="start" font-size="26" font-weight="650" fill="#211D3D">计算性能</text>
+<text x="951" y="405" text-anchor="end" font-size="25" font-weight="600" fill="#211D3D">计算强度（每字节的运算量）</text>
+<path d="M495 96V359" stroke="#A595CF" stroke-width="2.3" fill="none" stroke-dasharray="6 7"/>
+<path d="M82 357L495 88H951" stroke="#5B34E0" stroke-width="7" fill="none"/>
+<circle cx="495" cy="88" r="9" fill="#FFFFFF" stroke="#5B34E0" stroke-width="5"/>
+<text x="315" y="129" text-anchor="middle" font-size="29" font-weight="650" fill="#4825BA">带宽限制</text>
+<text x="703" y="60" text-anchor="middle" font-size="29" font-weight="650" fill="#4825BA">计算峰值限制</text>
+<path d="M684 96V241" stroke="#047668" stroke-width="3.5" fill="none" stroke-dasharray="7 7"/>
+<path d="M670 100H698M670 241H698" stroke="#047668" stroke-width="3.5" fill="none"/>
+<circle cx="684" cy="247" r="11" fill="#047668" stroke="#FFFFFF" stroke-width="3.5"/>
+<text x="715" y="179" text-anchor="start" font-size="26" font-weight="600" fill="#047668">与上限的差距</text>
+<text x="715" y="257" text-anchor="start" font-size="24" font-weight="550" fill="#211D3D">实测表现（示例）</text>
+<text x="316" y="320" text-anchor="middle" font-size="23" font-weight="550" fill="#595771">优先检查数据搬运</text>
+<text x="723" y="315" text-anchor="middle" font-size="23" font-weight="550" fill="#595771">优先检查计算效率</text>
+</svg>
