@@ -168,3 +168,39 @@ if (dialog.showModal) {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   };
 }
+
+// Show the input that exposes a missing final block. Keep the example readable without JS.
+const lab = document.querySelector('.block-lab');
+if (lab) {
+  const options = lab.querySelectorAll('button');
+  const grid = lab.querySelector('.lab-grid');
+  const result = lab.querySelector('p');
+  function splitInput(n) {
+    const full = Math.floor(n / 32);
+    const tail = n % 32;
+    options.forEach(b => b.setAttribute('aria-pressed', Number(b.textContent) === n));
+    const groups = [];
+    for (let group = 0; group < Math.ceil(n / 32); group++) {
+      const box = document.createElement('div');
+      const size = Math.min(n - group * 32,32);
+      if (size < 32) box.className = 'tail';
+      for (let i = 0; i < 32; i++) {
+        const cell = document.createElement('i');
+        cell.toggleAttribute('data-value',i < size);
+        box.append(cell);
+      }
+      const label = document.createElement('b');
+      label.textContent = size + ' / 32';
+      box.append(label);
+      groups.push(box);
+    }
+    grid.replaceChildren(...groups);
+    const title = document.createElement('strong');
+    title.textContent = full + ' 个完整块' + (tail ? '，余 1 个数。' : '，没有余数。');
+    result.replaceChildren(title, tail
+      ? ' 只处理完整块会漏掉第 ' + n + ' 个数。还要给最后一块分配任务，并限制实际读写的长度。'
+      : ' 即使代码遗漏了末块处理逻辑，这组输入也可能通过。试试多加一个数。');
+  }
+  for (const button of options) button.onclick = () => splitInput(Number(button.textContent));
+  splitInput(33);
+}
