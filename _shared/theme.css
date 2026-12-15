@@ -44,3 +44,9 @@
 #themeToggle:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 #themeToggle svg { width:19px; height:19px; }
 ::selection { background:var(--accent); color:var(--on-accent); }
+
+/* 在手机布局和完整工具栏之间为三级路径保留一行。 */
+@media (min-width: 521px) and (max-width: 740px) {
+  .pdl-shell--bar .pdl-shell__group[aria-label="对象路径"] { gap: 0; flex-wrap: nowrap; }
+  .pdl-shell--bar .pdl-shell__group[aria-label="对象路径"] a { padding-inline: 4px; font-size: 13px; }
+}
