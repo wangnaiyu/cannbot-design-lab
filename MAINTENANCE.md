@@ -8,6 +8,19 @@
 
 卡片信息只在 [目录](_catalog.json) 中编辑。在线首页直接读取目录文件。新增页面、修改目录或共享资源后，在本仓库运行 `python3 tools/sync_catalog.py`，刷新离线目录和资源版本。发布前运行 `python3 tools/sync_catalog.py --check` 核对各页引用。Pages 打包前也会检查目录、主题按钮和资源版本。
 
+## 内容页顶部路径
+
+顶部导航按「CANNBot Design Lab / 一级分类 / 二级分类」展示完整路径。名称与顺序来自 [站点目录](_catalog.json) 的 `vocabulary.intents` 和 `subs`。各级都可点击，当前文章名显示在正文。目录中没有二级分类的栏目止于一级。
+
+| 内容 | 站点首页 | 一级分类 | 二级分类 |
+| --- | --- | --- | --- |
+| 认识 CANNBot、CAKE 论文导读 | [CANNBot Design Lab](index.html) | [业务研究](index.html?tab=research) | [领域学习](index.html?tab=research&sub=domain) |
+| CANNBot CLI 设计模式 | [CANNBot Design Lab](index.html) | [设计方案](index.html?tab=design) | [设计报告](index.html?tab=design&sub=report) |
+
+每页在 `.pdl-shell` 的「对象路径」组中依次写首页链接、分隔符、分类链接。一级链接只带 `tab`，二级同时带 `tab` 和 `sub`。宽度不超过 520px 时沿用《认识 CANNBot》的紧凑导航，收起分类并保留首页、相关条目、仓库和主题入口。独立离线包将站内路径转换为线上链接，保留筛选参数。
+
+`python3 tools/sync_catalog.py --check` 会按卡片逐页检查路径文字、顺序和链接。发布前在 951 × 854 和手机竖屏核对实际显示，分别点击分类确认首页筛选。
+
 ## Deck 放映排版
 
 以 1920 × 1080（16:9）设计。浏览器放映铺满当前可用区域，打开侧栏和调整窗口时重新排版。标题靠上、页脚靠下并避开操作条，中间按剩余高度调整图表、行距和间距，保持图形比例。避免把整页锁在居中的固定比例画框内。[《认识 CANNBot》](research/cannbot-overview/cannbot-overview.html#deck-platform)的缩略图和打印保留 16:9。修改后同时检查标准屏、较高窗口、超宽屏和手机。
