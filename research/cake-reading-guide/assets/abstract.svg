@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="512" viewBox="0 0 800 512">
+<title>EngramGateFusion 第 1、19 轮的设备耗时与第 20 轮的验收结果</title>
+<rect width="800" height="512" rx="24" fill="#17132f"/>
+<g font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" fill="#fafaff">
+<text x="48" y="57" font-size="21" fill="#b9aff7" font-weight="600" letter-spacing="1">ENGRAMGATEFUSION</text>
+<text x="752" y="57" font-size="20" text-anchor="end" fill="#b9aff7">Ascend 910B2</text>
+<g font-size="24" font-weight="600">
+<text x="48" y="124">第 1 轮</text><text x="48" y="206">第 19 轮</text>
+<text x="752" y="124" text-anchor="end">1,451.7 μs</text><text x="752" y="206" text-anchor="end">775.7 μs</text>
+</g><g stroke="#393458" stroke-dasharray="4 6" stroke-width="2"><path d="M192 78v165M293 78v165M394 78v165M495 78v165M596 78v165"/></g>
+<rect x="192" y="95" width="404" height="40" rx="6" fill="#8273d8"/><rect x="192" y="177" width="215.9" height="40" rx="6" fill="#b7a8ff"/>
+<path d="M415 197h174" stroke="#aaa0de" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M48 268H752" stroke="#47406d" stroke-width="1.5"/>
+<text x="48" y="319" font-size="21" fill="#8ae7d2" font-weight="600" letter-spacing="1">修复后验收</text>
+<text x="752" y="319" font-size="20" text-anchor="end" fill="#8ae7d2">Ascend 910C</text>
+<text x="48" y="391" font-size="24" font-weight="600">第 20 轮</text>
+<g fill="#68d4bf"><rect x="192.0" y="365" width="15" height="33" rx="3"/><rect x="212.4" y="365" width="15" height="33" rx="3"/><rect x="232.8" y="365" width="15" height="33" rx="3"/><rect x="253.2" y="365" width="15" height="33" rx="3"/><rect x="273.6" y="365" width="15" height="33" rx="3"/><rect x="294.0" y="365" width="15" height="33" rx="3"/><rect x="314.4" y="365" width="15" height="33" rx="3"/><rect x="334.79999999999995" y="365" width="15" height="33" rx="3"/><rect x="355.2" y="365" width="15" height="33" rx="3"/><rect x="375.6" y="365" width="15" height="33" rx="3"/><rect x="396.0" y="365" width="15" height="33" rx="3"/><rect x="416.4" y="365" width="15" height="33" rx="3"/><rect x="436.79999999999995" y="365" width="15" height="33" rx="3"/><rect x="457.2" y="365" width="15" height="33" rx="3"/><rect x="477.59999999999997" y="365" width="15" height="33" rx="3"/><rect x="498.0" y="365" width="15" height="33" rx="3"/><rect x="518.4" y="365" width="15" height="33" rx="3"/><rect x="538.8" y="365" width="15" height="33" rx="3"/><rect x="559.2" y="365" width="15" height="33" rx="3"/><rect x="579.5999999999999" y="365" width="15" height="33" rx="3"/></g>
+<text x="752" y="391" font-weight="600" font-size="24" text-anchor="end">20 / 20</text>
+<text x="48" y="466" font-size="21" fill="#c4bddf">20 组输入的设备总耗时　/　第 20 轮仅报告验收结果</text></g></svg>

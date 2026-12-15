@@ -66,6 +66,18 @@
       ]
     },
     {
+      "id": "cake-reading-guide",
+      "title": "CAKE 论文导读",
+      "intent": "research",
+      "sub": "domain",
+      "summary": "第 19 轮已经提速，为什么还要跑第 20 轮？沿着一次算子调优，读懂 CANNBot-CAKE 的路线选择、性能评测和跨设备验收。",
+      "cover": "abstract.svg?v=a62b7b05f1a3",
+      "topics": [
+        "operator-development",
+        "multi-agent"
+      ]
+    },
+    {
       "id": "cannbot-cli-patterns",
       "title": "CANNBot CLI 设计模式",
       "intent": "design",

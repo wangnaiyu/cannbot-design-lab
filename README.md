@@ -20,6 +20,14 @@ CANNBot Design Lab 收录昇腾智能开发的业务研究与体验设计。可�
 - [阅读 IDE、CLI 和 Web 的交互设计说明](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#experience)
 - [仓库版本与本地验证范围](https://wangnaiyu.github.io/cannbot-design-lab/research/cannbot-overview/#checks)
 
+### [CAKE 论文导读](https://wangnaiyu.github.io/cannbot-design-lab/research/cake-reading-guide/)
+
+第 19 轮已经提速，为什么还要跑第 20 轮？从 EngramGateFusion 的跨设备复验读起，对照论文、插件和开发者需要接手的决策。
+
+- [阅读 9 章导读](https://wangnaiyu.github.io/cannbot-design-lab/research/cake-reading-guide/#workflow)
+- [从封面开始放映 26 页演示](https://wangnaiyu.github.io/cannbot-design-lab/research/cake-reading-guide/#deck-scope)
+- [试着选择可交付的候选版本](https://wangnaiyu.github.io/cannbot-design-lab/research/cake-reading-guide/#deck-candidates)
+
 ## 设计方案
 
 ### [CANNBot CLI 设计模式](https://wangnaiyu.github.io/cannbot-design-lab/design/cannbot-cli-patterns/)

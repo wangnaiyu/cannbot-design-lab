@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2255" height="1000" viewBox="0 0 1000 443.4590" role="img" aria-label="四档难度中，标准用例通过率均为 100%，但平均分逐档下降。最难档的隐藏用例通过率为 94.84%，平均分为 63.34 分。">
+<style>text{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}path,line{stroke-linejoin:round;stroke-linecap:round}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="10" y="125" width="980" height="74" rx="9" fill="#F8F8FC" stroke="none" stroke-width="2"/>
+<rect x="10" y="273" width="980" height="74" rx="9" fill="#F8F8FC" stroke="none" stroke-width="2"/>
+<rect x="10" y="347" width="980" height="74" rx="9" fill="#F3F0FF" stroke="none" stroke-width="2"/>
+<path d="M500 21V420" stroke="#D4D2E4" stroke-width="2.3" fill="none"/>
+<text x="250" y="48" text-anchor="middle" font-size="29" font-weight="650" fill="#211D3D">综合平均分</text>
+<circle cx="277" cy="92" r="7" fill="#FFFFFF" stroke="#047668" stroke-width="3"/>
+<text x="329" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#047668">标准集</text>
+<circle cx="390" cy="92" r="7" fill="#5B34E0" stroke="#5B34E0" stroke-width="3"/>
+<text x="442" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#5B34E0">隐藏集</text>
+<text x="87" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">60</text>
+<path d="M87 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="159" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">80</text>
+<path d="M159 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="231" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">100</text>
+<path d="M231 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="42" y="170" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L1</text>
+<path d="M87 161H231" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M183.7 153L201.34 169" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="183.7" cy="153" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="201.34" cy="169" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="317" y="170" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">86.86</text>
+<text x="430" y="170" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">91.76</text>
+<text x="42" y="244" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L2</text>
+<path d="M87 235H231" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M166.45 227L160.12 243" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="166.45" cy="227" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="160.12" cy="243" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="317" y="244" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">82.07</text>
+<text x="430" y="244" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">80.31</text>
+<text x="42" y="318" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L3</text>
+<path d="M87 309H231" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M145.75 301L146.26 317" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="145.75" cy="301" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="146.26" cy="317" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="317" y="318" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">76.32</text>
+<text x="430" y="318" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">76.46</text>
+<text x="42" y="392" text-anchor="middle" font-size="25" font-weight="650" fill="#4825BA">L4</text>
+<path d="M87 383H231" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M137.8 375L99.02 391" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="137.8" cy="375" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="99.02" cy="391" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="317" y="392" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">74.11</text>
+<text x="430" y="392" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">63.34</text>
+<text x="750" y="48" text-anchor="middle" font-size="29" font-weight="650" fill="#211D3D">用例通过率</text>
+<circle cx="777" cy="92" r="7" fill="#FFFFFF" stroke="#047668" stroke-width="3"/>
+<text x="829" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#047668">标准集</text>
+<circle cx="890" cy="92" r="7" fill="#5B34E0" stroke="#5B34E0" stroke-width="3"/>
+<text x="942" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#5B34E0">隐藏集</text>
+<text x="587" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">90%</text>
+<path d="M587 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="659" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">95%</text>
+<path d="M659 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="731" y="100" text-anchor="middle" font-size="20" font-weight="500" fill="#595771">100%</text>
+<path d="M731 123V417" stroke="#DEDBEA" stroke-width="1.8" fill="none" stroke-dasharray="3 6"/>
+<text x="542" y="170" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L1</text>
+<path d="M587 161H731" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M731.0 153L731.0 169" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="731.0" cy="153" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="731.0" cy="169" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="817" y="170" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">100%</text>
+<text x="930" y="170" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">100%</text>
+<text x="542" y="244" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L2</text>
+<path d="M587 235H731" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M731.0 227L719.77 243" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="731.0" cy="227" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="719.77" cy="243" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="817" y="244" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">100%</text>
+<text x="930" y="244" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">99.22%</text>
+<text x="542" y="318" text-anchor="middle" font-size="25" font-weight="650" fill="#211D3D">L3</text>
+<path d="M587 309H731" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M731.0 301L705.22 317" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="731.0" cy="301" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="705.22" cy="317" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="817" y="318" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">100%</text>
+<text x="930" y="318" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">98.21%</text>
+<text x="542" y="392" text-anchor="middle" font-size="25" font-weight="650" fill="#4825BA">L4</text>
+<path d="M587 383H731" stroke="#DAD8E8" stroke-width="2.3" fill="none"/>
+<path d="M731.0 375L656.7 391" stroke="#78738E" stroke-width="3" fill="none"/>
+<circle cx="731.0" cy="375" r="7.2" fill="#FFFFFF" stroke="#047668" stroke-width="3.5"/>
+<circle cx="656.7" cy="391" r="7.2" fill="#5B34E0" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="817" y="392" text-anchor="middle" font-size="25.5" font-weight="500" fill="#211D3D">100%</text>
+<text x="930" y="392" text-anchor="middle" font-size="25.5" font-weight="650" fill="#4825BA">94.84%</text>
+</svg>
