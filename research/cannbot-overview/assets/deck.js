@@ -31,7 +31,6 @@
   const address = s => '#deck-' + s.dataset.key;
   const slideFor = hash => slides.findIndex(s => address(s) === hash);
   const graph = key => report.querySelector('[data-chart="' + key + '"]');
-  const paper = n => report.querySelector('.enlarge[href$="cake-fig-' + n + '.png"]');
   const actions = ['本页要讲清什么','开场提问','讲解要点','容易误解的地方','下一步'];
   const names = new Map();
   let trigger;
@@ -48,18 +47,17 @@
     });
   }
   function media(slide, index) {
-    slide.querySelectorAll('[data-paper],[data-graph]').forEach(slot => {
-      const n = slot.dataset.paper;
-      const original = n ? paper(n) : graph(slot.dataset.graph);
+    slide.querySelectorAll('[data-graph]').forEach(slot => {
+      const original = graph(slot.dataset.graph);
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'art' + (n ? '' : ' plot');
-      const graphic = original.querySelector(n ? 'img' : 'svg').cloneNode(true);
-      if (n) { graphic.loading = 'eager'; button.dataset.paper = n; }
-      else { distinctMarkers(graphic,'-slide-' + index); button.dataset.open = slot.dataset.graph; }
+      button.className = 'art plot';
+      button.dataset.open = slot.dataset.graph;
+      const graphic = original.querySelector('svg').cloneNode(true);
+      distinctMarkers(graphic,'-slide-' + index);
       const label = document.createElement('span');
       label.className = 'art-label';
-      label.textContent = n ? '放大论文图 ' + n + ' ↗' : '展开完整流程 ↗';
+      label.textContent = '展开完整流程 ↗';
       button.append(graphic,label);
       slot.replaceChildren(button);
     });
@@ -95,11 +93,10 @@
       openImage(preview.getAttribute('href'),preview.dataset.description,preview.dataset.caption);
       return;
     }
-    const button=e.target.closest('button[data-paper],button[data-open]');
+    const button=e.target.closest('button[data-open]');
     if (!button) return;
     trigger=button;
-    const original=button.dataset.paper ? paper(button.dataset.paper) : graph(button.dataset.open).querySelector('.expand');
-    original.click();
+    graph(button.dataset.open).querySelector('.expand').click();
   });
 
   const platform=slideFor('#deck-platform');
